@@ -1,0 +1,6 @@
+// Cloudflare deploy settings: serve the static site that tools/build_site.py writes.
+{
+  "name": "langojoe",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
