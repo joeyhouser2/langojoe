@@ -36,13 +36,27 @@ async function getJSON(url) {
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 }
+// A text is one file, or (on the hosted site) a folder: index.json with the chapter
+// titles, then one file per chapter holding its paragraphs and the dictionary entries
+// they use. Long texts then open with a small download instead of several MB.
 async function getText(id) {
   if (!cache.has(id)) {
     const meta = library.texts.find((t) => t.id === id);
     if (!meta) throw new Error(`Unknown text: ${id}`);
-    cache.set(id, await getJSON(`../data/texts/${meta.file}`));
+    cache.set(id, await getJSON(`../data/texts/${meta.dir ? `${meta.dir}/index.json` : meta.file}`));
   }
   return cache.get(id);
+}
+async function getChapter(id, text, ci) {
+  if (!text.split) return { ...text.chapters[ci], lexicon: text.lexicon };
+  const key = `${id}/${ci}`;
+  if (!cache.has(key)) {
+    const meta = library.texts.find((t) => t.id === id);
+    cache.set(key, getJSON(`../data/texts/${meta.dir}/${ci}.json`).then(
+      (c) => ({ ...c, title: text.chapters[ci].title }),
+      (err) => { cache.delete(key); throw err; }));
+  }
+  return cache.get(key);
 }
 
 /* ------------------------------------------------------------------ chrome */
@@ -178,7 +192,9 @@ async function renderSources() {
 async function renderReader(id, chapterIndex) {
   const text = await getText(id);
   const ci = Math.min(Math.max(chapterIndex, 0), text.chapters.length - 1);
-  const chapter = text.chapters[ci];
+  const chapter = await getChapter(id, text, ci);
+  const lexicon = chapter.lexicon;
+  if (ci + 1 < text.chapters.length) getChapter(id, text, ci + 1).catch(() => {}); // fetch the next one early
   const lang = text.lang;
   lastLang = lang;
   const historical = text.era === "historical";
@@ -243,7 +259,7 @@ async function renderReader(id, chapterIndex) {
   function setStatusFor(tok, status, ctxText) {
     const now = Date.now();
     for (const part of V.tokenParts(tok)) {
-      const view = senseView(text.lexicon[`${part.l}|${part.p}`], part);
+      const view = senseView(lexicon[`${part.l}|${part.p}`], part);
       vocab = V.setStatus(vocab, V.keyOf(lang, part.l, part.p), status, now, {
         lemma: part.l, pos: part.p,
         gloss: summaryGloss(view), also: alsoGlosses(view),
@@ -262,7 +278,7 @@ async function renderReader(id, chapterIndex) {
     const ctxText = V.contextAround(chapter.paragraphs[selected.para], selected.idx, text.form);
 
     const parts = V.tokenParts(tok).map((part) => {
-      const entry = text.lexicon[`${part.l}|${part.p}`] || {};
+      const entry = lexicon[`${part.l}|${part.p}`] || {};
       const morph = describeFeats(part.m);
       const view = senseView(entry, part);
       const chosen = view.primary ? view.primary.g : view.contextual;

@@ -54,6 +54,36 @@ REDIRECTS = "/ /reader/ 301\n"
 ROBOTS = "User-agent: *\nAllow: /\n"
 
 
+def chapter_keys(paragraphs) -> set[str]:
+    keys = set()
+    for para in paragraphs:
+        for tok in para:
+            for part in tok.get("parts") or [tok]:
+                if part.get("l") is not None and part.get("p"):
+                    keys.add(f"{part['l']}|{part['p']}")
+    return keys
+
+
+def split_text(text: dict, texts_dir: Path) -> str:
+    """Write <id>/index.json (everything but the chapters' contents) and <id>/<n>.json per chapter.
+
+    Each chapter file carries only the dictionary entries its words use. Returns the folder name.
+    """
+    folder = texts_dir / text["id"]
+    folder.mkdir(parents=True)
+    lexicon = text["lexicon"]
+    index = {k: v for k, v in text.items() if k not in ("chapters", "lexicon")}
+    index["split"] = True
+    index["chapters"] = [{"title": ch["title"]} for ch in text["chapters"]]
+    dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    (folder / "index.json").write_text(dump(index), encoding="utf-8")
+    for n, ch in enumerate(text["chapters"]):
+        keys = chapter_keys(ch["paragraphs"])
+        part = {"paragraphs": ch["paragraphs"], "lexicon": {k: lexicon[k] for k in sorted(keys) if k in lexicon}}
+        (folder / f"{n}.json").write_text(dump(part), encoding="utf-8")
+    return text["id"]
+
+
 def stamp_assets(reader: Path) -> str:
     """Add ?v=<content hash> to the page's script, style and module addresses.
 
@@ -86,14 +116,14 @@ def build(out: Path) -> int:
                     ignore=shutil.ignore_patterns("package.json", "node_modules"))
     library = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
     (out / "data" / "texts").mkdir(parents=True)
-    shutil.copy2(ROOT / "data" / "library.json", out / "data" / "library.json")
     if (ROOT / "data" / "sources.json").exists():
         shutil.copy2(ROOT / "data" / "sources.json", out / "data" / "sources.json")
     total = 0
-    for text in library["texts"]:
-        src = ROOT / "data" / "texts" / text["file"]
-        shutil.copy2(src, out / "data" / "texts" / text["file"])
+    for meta in library["texts"]:
+        src = ROOT / "data" / "texts" / meta["file"]
         total += src.stat().st_size
+        meta["dir"] = split_text(json.loads(src.read_text(encoding="utf-8")), out / "data" / "texts")
+    (out / "data" / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "index.html").write_text(REDIRECT, encoding="utf-8")  # fallback for hosts without _redirects
     (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     (out / "_redirects").write_text(REDIRECTS, encoding="utf-8")
