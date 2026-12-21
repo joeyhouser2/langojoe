@@ -17,6 +17,7 @@ const cache = new Map();
 let library = null;
 let vocab = load(VOCAB_KEY, {});
 let resizeHandler = null;
+let lastLang = "fr"; // language of the last text opened, for the My words link
 let prefs = Object.assign({ modern: false, scale: 1 }, load(PREFS_KEY, {}));
 
 function load(key, fallback) {
@@ -53,6 +54,7 @@ function topBar() {
   return h("header", { class: "bar" },
     h("a", { class: "wordmark", href: "#/" }, h("img", { class: "wordmark-icon", src: "icons/langojoe-192.png", alt: "" }), "LangoJoe"),
     h("a", { class: "nav", href: "#/" }, "Library"),
+    h("a", { class: "nav", href: `#/words/${lastLang}` }, "My words"),
     ...links);
 }
 
@@ -96,8 +98,14 @@ function renderLibrary() {
   fill(root, topBar(), specimen, ...blocks, siteFooter());
 }
 
+// Your donation page (Ko-fi, GitHub Sponsors, ...). Left empty, no link is shown.
+const DONATE_URL = "";
+
 function siteFooter() {
   return h("footer", { class: "site-foot" },
+    DONATE_URL ? h("p", { class: "support" },
+      "LangoJoe is free and has no ads. If it helps you read, ",
+      h("a", { href: DONATE_URL, rel: "noopener", target: "_blank" }, "support LangoJoe"), ".") : "",
     h("a", { href: "#/sources" }, "Sources and licences"),
     " \u00b7 Texts are in the public domain. Dictionary data from ",
     h("a", { href: "https://en.wiktionary.org/", rel: "noopener" }, "Wiktionary"),
@@ -156,7 +164,8 @@ async function renderSources() {
 
     h("h2", {}, "Your data"),
     h("p", {}, "Your reading progress and review cards are stored only in this browser (local storage). ",
-      "Clearing the browser's site data deletes them.")));
+      "Clearing the browser's site data deletes them. ",
+      "To keep your words or move them to another device, use Export backup on the ", h("a", { href: "#/words/fr" }, "My words"), " page.")));
 }
 
 /* ------------------------------------------------------------------ reader */
@@ -165,6 +174,7 @@ async function renderReader(id, chapterIndex) {
   const ci = Math.min(Math.max(chapterIndex, 0), text.chapters.length - 1);
   const chapter = text.chapters[ci];
   const lang = text.lang;
+  lastLang = lang;
   const historical = text.era === "historical";
   const flat = chapter.paragraphs.flat();
   let selected = null; // { el, para, idx }
@@ -451,7 +461,7 @@ function renderReview(lang) {
         entry.also ? h("p", { class: "also" }, `Also: ${entry.also}`) : null);
       if (entry.ctx) {
         const word = entry.word || "";
-        const at = word ? entry.ctx.indexOf(word) : -1;
+        const at = V.wordIndex(entry.ctx, word);
         back.append(h("p", { class: "ctx", lang }, at >= 0
           ? [entry.ctx.slice(0, at), h("mark", {}, word), entry.ctx.slice(at + word.length)]
           : entry.ctx));
@@ -469,6 +479,126 @@ function renderReview(lang) {
   step(false);
 }
 
+/* ------------------------------------------------------------------- words */
+const PAGE_SIZE = 200;
+
+function renderWords(lang) {
+  if (!LANG_REVIEW[lang]) lang = "fr";
+  lastLang = lang;
+  const name = LANG_REVIEW[lang];
+  let status = "all", query = "", shown = PAGE_SIZE;
+
+  const counts = h("p", { class: "word-counts" });
+  const list = h("ul", { class: "word-list" });
+  const more = h("p", {});
+  const flash = h("p", { class: "flash", role: "status" });
+  const search = h("input", { type: "search", class: "word-search", placeholder: `Search ${name} words or meanings`,
+    "aria-label": `Search ${name} words`,
+    oninput: (e) => { query = e.target.value; shown = PAGE_SIZE; draw(); } });
+  const filterButtons = [["all", "All"], ["learning", "Learning"], ["known", "Known"]].map(([value, label]) =>
+    h("button", { type: "button", "data-value": value, onclick: () => { status = value; shown = PAGE_SIZE; draw(); } }, label));
+
+  function setWord(key, next) {
+    const entry = vocab[key];
+    if (next === "new" && !confirm(`Remove "${entry.lemma || key}" from your words?`)) return;
+    vocab = V.setStatus(vocab, key, next, Date.now());
+    saveVocab();
+    draw();
+  }
+
+  function dueText(entry, now) {
+    if (entry.due <= now) return "review due now";
+    const days = Math.ceil((entry.due - now) / V.DAY);
+    return days <= 1 ? "next review tomorrow" : `next review in ${days} days`;
+  }
+
+  function row(entry, now) {
+    const learning = entry.status === "learning";
+    let ctx = null;
+    if (entry.ctx) {
+      const at = V.wordIndex(entry.ctx, entry.word);
+      ctx = h("p", { class: "word-ctx", lang }, at >= 0
+        ? [entry.ctx.slice(0, at), h("mark", {}, entry.word), entry.ctx.slice(at + entry.word.length)]
+        : entry.ctx);
+    }
+    return h("li", { class: `word-row ${entry.status}` },
+      h("div", {},
+        h("p", { class: "word-head" },
+          h("span", { class: "word-lemma", lang }, entry.lemma), " ",
+          h("span", { class: "word-pos" }, posLabel(entry.pos))),
+        entry.gloss ? h("p", { class: "word-gloss" }, entry.gloss) : null,
+        ctx),
+      h("div", { class: "word-side" },
+        h("span", { class: `word-status ${entry.status}` }, learning ? "Learning" : "Known"),
+        learning ? h("span", { class: "word-due" }, dueText(entry, now)) : null,
+        h("span", { class: "word-actions" },
+          h("button", { type: "button", onclick: () => setWord(entry.key, learning ? "known" : "learning") },
+            learning ? "Mark known" : "Learn again"),
+          h("button", { type: "button", onclick: () => setWord(entry.key, "new") }, "Remove"))));
+  }
+
+  function draw() {
+    if (root.firstChild && root.firstChild.matches("header.bar")) root.replaceChild(topBar(), root.firstChild); // due counts
+    const c = V.wordCounts(vocab, lang);
+    fill(counts, h("b", {}, String(c.known)), " known · ", h("b", {}, String(c.learning)), " learning");
+    for (const b of filterButtons) b.setAttribute("aria-pressed", String(b.dataset.value === status));
+    const words = V.wordList(vocab, lang, { status, query });
+    const now = Date.now();
+    if (words.length === 0) {
+      fill(list, h("li", { class: "word-none" }, c.known + c.learning === 0
+        ? `No ${name} words yet. Click a word while reading and mark it Learning or Known.`
+        : "No words match."));
+    } else {
+      fill(list, words.slice(0, shown).map((e) => row(e, now)));
+    }
+    fill(more, words.length > shown
+      ? h("button", { type: "button", class: "btn", onclick: () => { shown += PAGE_SIZE; draw(); } },
+          `Show more (${words.length - shown} left)`)
+      : null);
+  }
+
+  function exportWords() {
+    const data = JSON.stringify(V.makeBackup(vocab, Date.now()), null, 1);
+    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    const a = h("a", { href: url, download: `langojoe-words-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    flash.textContent = "Backup saved. It holds your French and German words.";
+  }
+
+  const fileInput = h("input", { type: "file", accept: ".json,application/json", hidden: true,
+    onchange: async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const r = V.mergeBackup(vocab, JSON.parse(await file.text()));
+        vocab = r.vocab; saveVocab(); draw();
+        flash.textContent = `Imported: ${r.added} new ${r.added === 1 ? "word" : "words"}, ${r.updated} updated. Nothing was removed.`;
+      } catch (err) {
+        flash.textContent = err instanceof SyntaxError ? "That file could not be read as a LangoJoe backup." : err.message;
+      }
+    } });
+
+  const otherLang = Object.keys(LANG_REVIEW).filter((l) => l !== lang);
+  fill(root, topBar(), h("section", { class: "words" },
+    h("div", { class: "words-head" },
+      h("h1", {}, `My ${name} words`),
+      h("p", { class: "words-switch" }, ...otherLang.map((l) => h("a", { href: `#/words/${l}` }, `${LANG_REVIEW[l]} words →`)))),
+    counts,
+    h("div", { class: "word-tools" }, search, h("span", { class: "word-filter" }, ...filterButtons)),
+    list, more,
+    h("div", { class: "backup" },
+      h("h2", {}, "Backup"),
+      h("p", {}, "Your words are saved only in this browser. Export a backup to keep them safe or to move them to another device, then import it there. Importing adds to the words you have and never removes any."),
+      h("p", { class: "backup-buttons" },
+        h("button", { type: "button", class: "btn", onclick: exportWords }, "Export backup"),
+        h("button", { type: "button", class: "btn", onclick: () => fileInput.click() }, "Import backup"),
+        fileInput),
+      flash)));
+  draw();
+}
+
 /* ------------------------------------------------------------------ router */
 async function route() {
   try {
@@ -477,6 +607,7 @@ async function route() {
     window.scrollTo(0, 0);
     if (parts[0] === "read" && parts[1]) await renderReader(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0);
     else if (parts[0] === "review" && parts[1]) renderReview(parts[1]);
+    else if (parts[0] === "words") renderWords(parts[1] || lastLang);
     else if (parts[0] === "sources") await renderSources();
     else renderLibrary();
   } catch (err) {

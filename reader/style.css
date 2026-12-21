@@ -200,6 +200,7 @@ a { color: var(--verdigris); }
 
 /* ---- footer and sources page ---- */
 .site-foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--margin-ink); }
+.site-foot .support { margin: 0 0 0.6rem; font-size: 1rem; color: var(--ink); }
 .prose { max-width: 48rem; margin: 2rem 0 3rem; }
 .prose h1 { font-family: var(--serif); font-weight: 500; font-size: 2rem; margin: 0 0 1rem; }
 .prose h2 { font-family: var(--serif); font-weight: 500; font-size: 1.4rem; margin: 2rem 0 0.4rem; }
@@ -209,3 +210,50 @@ table.sources { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 table.sources th, table.sources td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 table.sources th { color: var(--ink); font-weight: 600; }
 table.sources td { color: var(--margin-ink); }
+
+/* ---- my words ---- */
+.words { max-width: 52rem; margin: 2rem 0 3rem; }
+.words-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; }
+.words-head h1 { font-family: var(--serif); font-weight: 500; font-size: 2rem; margin: 0; margin-right: auto; }
+.words-switch { margin: 0; }
+.word-counts { color: var(--margin-ink); margin: 0.3rem 0 1rem; }
+.word-counts b { color: var(--ink); }
+.word-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.8rem; }
+.word-search {
+  flex: 1 1 16rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--page);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 0.4rem 0.7rem;
+}
+.word-filter { display: inline-flex; gap: 0.3rem; }
+.word-filter button, .word-actions button {
+  font: inherit; font-size: 0.9rem; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.7rem;
+}
+.word-filter button:hover, .word-actions button:hover { border-color: var(--margin-ink); }
+.word-filter button[aria-pressed="true"] { background: var(--verdigris); border-color: var(--verdigris); color: var(--on-verdigris); }
+.word-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.word-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1.5rem;
+  padding: 0.8rem 0; border-bottom: 1px solid var(--rule);
+}
+.word-row p { margin: 0; }
+.word-lemma { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
+.word-pos { color: var(--margin-ink); font-size: 0.9rem; }
+.word-gloss { margin-top: 0.1rem; }
+.word-ctx { font-family: var(--serif); font-size: 1.05rem; color: var(--margin-ink); margin-top: 0.25rem !important; }
+.word-ctx mark { background: var(--ochre-wash); color: var(--ink); padding: 0 0.1em; }
+.word-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; text-align: right; }
+.word-status { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 3px; padding: 0.05rem 0.45rem; }
+.word-status.learning { background: var(--ochre-wash); color: var(--ochre-ink); }
+.word-status.known { background: var(--verdigris); color: var(--on-verdigris); }
+.word-due { font-size: 0.85rem; color: var(--margin-ink); }
+.word-actions { display: inline-flex; gap: 0.3rem; }
+.word-actions button { font-size: 0.82rem; padding: 0.2rem 0.55rem; }
+.word-none { padding: 1.2rem 0; color: var(--margin-ink); }
+.backup { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.backup h2 { font-family: var(--serif); font-weight: 500; font-size: 1.4rem; margin: 0 0 0.3rem; }
+.backup p { color: var(--margin-ink); max-width: 40rem; }
+.backup-buttons { display: flex; gap: 0.6rem; }
+@media (max-width: 900px) {
+  .word-row { grid-template-columns: 1fr; }
+  .word-side { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
+}

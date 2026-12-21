@@ -50,6 +50,12 @@ Known, 0 to reset. Learning words appear under Review (1, 3, 7, 14, 30, 60 day l
 is stored in your browser's local storage. Review cards show the meaning that fit the passage, and
 for verse the line the word came from.
 
+**My words** lists every saved word for a language, Learning and Known, with its meaning and the
+sentence it was saved from. Search ignores accents (`etre` finds *être*). Words can be moved between
+Learning and Known or removed there. **Export backup** saves a JSON file of all words; **Import
+backup** merges one in (it never removes words, and keeps whichever copy is further along), which
+is how to move words to another browser or device.
+
 ## Hosting on the web
 
 The reader is a static site; nothing runs on the server.

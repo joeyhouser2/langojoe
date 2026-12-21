@@ -236,4 +236,51 @@ test("shipped samples: sense indexes are in range and verse is well formed", () 
   assert.ok(chosen >= 5);
 });
 
+test("wordList filters, searches without accents and sorts", () => {
+  let v = {};
+  v = V.setStatus(v, "fr:être|AUX", "known", NOW, { gloss: "to be", word: "est" });
+  v = V.setStatus(v, "fr:arbre|NOUN", "learning", NOW, { gloss: "tree" });
+  v = V.setStatus(v, "fr:Écu|NOUN", "learning", NOW);
+  v = V.setStatus(v, "de:Baum|NOUN", "known", NOW);
+  assert.deepEqual(V.wordList(v, "fr").map((e) => e.lemma), ["arbre", "Écu", "être"]);
+  assert.deepEqual(V.wordList(v, "fr", { status: "learning" }).map((e) => e.lemma), ["arbre", "Écu"]);
+  assert.deepEqual(V.wordList(v, "fr", { query: "etre" }).map((e) => e.lemma), ["être"]);
+  assert.deepEqual(V.wordList(v, "fr", { query: "TREE" }).map((e) => e.lemma), ["arbre"]);
+  assert.equal(V.wordList(v, "fr")[1].pos, "NOUN"); // lemma and pos come from the key when not saved
+  assert.deepEqual(V.wordCounts(v, "fr"), { known: 1, learning: 2 });
+  assert.deepEqual(V.wordCounts(v, "de"), { known: 1, learning: 0 });
+});
+
+test("mergeBackup adds words, keeps the further progress and rejects junk", () => {
+  let mine = {};
+  mine = V.setStatus(mine, "fr:arbre|NOUN", "learning", NOW);
+  mine = V.setStatus(mine, "fr:chat|NOUN", "known", NOW);
+  let theirs = {};
+  theirs = V.setStatus(theirs, "fr:arbre|NOUN", "known", NOW, { gloss: "tree" });
+  theirs = V.setStatus(theirs, "fr:chat|NOUN", "learning", NOW);
+  theirs = V.setStatus(theirs, "de:Haus|NOUN", "learning", NOW);
+  theirs["bad key"] = { status: "known" };
+  theirs["fr:x|NOUN"] = { status: "weird" };
+  const backup = JSON.parse(JSON.stringify(V.makeBackup(theirs, NOW)));
+  const r = V.mergeBackup(mine, backup);
+  assert.equal(r.added, 1);
+  assert.equal(r.updated, 1);
+  assert.equal(r.vocab["fr:arbre|NOUN"].status, "known");
+  assert.equal(r.vocab["fr:arbre|NOUN"].due, undefined);
+  assert.equal(r.vocab["fr:chat|NOUN"].status, "known"); // known is not pushed back to learning
+  assert.equal(r.vocab["de:Haus|NOUN"].box, 0);
+  assert.equal(r.vocab["bad key"], undefined);
+  assert.equal(r.vocab["fr:x|NOUN"], undefined);
+  assert.throws(() => V.mergeBackup(mine, { hello: 1 }), /not a LangoJoe word backup/);
+});
+
+test("wordIndex finds the saved form as a whole word", () => {
+  assert.equal(V.wordIndex("das Kind, da war es", "da"), 10);
+  assert.equal(V.wordIndex("Da ging das Kind", "Da"), 0);
+  assert.equal(V.wordIndex("l'arbre", "arbre"), 2);
+  assert.equal(V.wordIndex("dass", "da"), 0); // no whole-word match: fall back to the first one
+  assert.equal(V.wordIndex("abc", "x"), -1);
+  assert.equal(V.wordIndex("", "x"), -1);
+});
+
 console.log(`\n${passed} tests passed`);
