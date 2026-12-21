@@ -1,0 +1,20 @@
+{
+  "about": "Settings for the hosted site only (tools/build_site.py). hidden: texts left out of the online library (early hand-made samples; they stay in data/ for tests and local use). parts: what a text's parts are called on its library card, singular and plural; texts not listed say poem/poems for verse and chapter/chapters for prose.",
+  "hidden": ["voltaire-candide", "goethe-werther", "grimm-froschkoenig", "sample-soir-riviere", "sample-abendlied"],
+  "parts": {
+    "faust-1": ["scene", "scenes"],
+    "grimm-kurz": ["tale", "tales"],
+    "grimm-maerchen": ["tale", "tales"],
+    "grimm-maerchen-2": ["tale", "tales"],
+    "perrault-chaperon": ["tale", "tales"],
+    "perrault-cendrillon": ["tale", "tales"],
+    "perrault-fees": ["tale", "tales"],
+    "beaumont-belle": ["tale", "tales"],
+    "hebel-kannitverstan": ["story", "stories"],
+    "lessing-fabeln": ["fable", "fables"],
+    "lafontaine-fables": ["fable", "fables"],
+    "lafontaine-fables-2": ["fable", "fables"],
+    "hey-fabeln": ["fable", "fables"],
+    "kinderlieder-fr": ["song", "songs"]
+  }
+}

@@ -34,5 +34,16 @@ class SplitTextTest(unittest.TestCase):
             self.assertEqual(two["paragraphs"], text["chapters"][1]["paragraphs"])
 
 
+    def test_site_settings_name_real_texts(self):
+        """Every text data/site.json hides or renames exists, and part names are singular/plural pairs."""
+        site = build_site.load_site_settings()
+        ids = {t["id"] for t in json.loads((build_site.ROOT / "data" / "library.json").read_text(encoding="utf-8"))["texts"]}
+        self.assertLessEqual(site["hidden"], ids)
+        self.assertLessEqual(set(site["parts"]), ids)
+        self.assertNotIn("montaigne-au-lecteur", site["hidden"])  # the How to use page links to it
+        for names in site["parts"].values():
+            self.assertEqual(len(names), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

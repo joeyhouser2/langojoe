@@ -116,10 +116,21 @@ function renderLibrary() {
           h("div", { class: "facts" },
             t.era === "historical" ? h("span", { class: "hist" }, "original spelling ") : null,
             t.form === "poem" ? h("span", { class: "hist" }, "verse ") : null,
-            `${t.words} words, ${t.chapters} ${t.form === "poem" ? (t.chapters === 1 ? "poem" : "poems") : (t.chapters === 1 ? "chapter" : "chapters")}`,
+            `${t.words} words, ${t.chapters} ${partName(t)}`,
             t.level ? h("span", { class: "level", title: "Rough reading level" }, t.level) : null))))));
 
   fill(root, topBar(), specimen, ...blocks, siteFooter());
+}
+
+// What a text's parts are called on its card: "scenes" for Faust, "fables", "tales"...
+// (set per text in data/site.json); otherwise poems for verse, chapters for prose.
+function partNames(t) {
+  return Array.isArray(t.parts) && t.parts.length === 2 ? t.parts
+    : t.form === "poem" ? ["poem", "poems"] : ["chapter", "chapters"];
+}
+function partName(t) {
+  const [one, many] = partNames(t);
+  return t.chapters === 1 ? one : many;
 }
 
 // Your donation page (Ko-fi, GitHub Sponsors, ...). Left empty, the Support page says donations open soon.
@@ -216,6 +227,8 @@ async function renderReader(id, chapterIndex) {
   const lexicon = chapter.lexicon;
   if (ci + 1 < text.chapters.length) getChapter(id, text, ci + 1).catch(() => {}); // fetch the next one early
   const lang = text.lang;
+  const meta = library.texts.find((t) => t.id === id) || {};
+  const partLabel = text.chapters.length > 1 ? partNames({ ...meta, form: text.form })[0] : "text";
   lastLang = lang;
   const historical = text.era === "historical";
   const flat = chapter.paragraphs.flat();
@@ -271,7 +284,7 @@ async function renderReader(id, chapterIndex) {
     }
     const c = V.coverage(flat, vocab, lang);
     fill(coverageLine, 
-      h("b", {}, `${c.pctKnown}%`), ` of the words in this chapter are marked known, `,
+      h("b", {}, `${c.pctKnown}%`), ` of the words in this ${partLabel} are marked known, `,
       h("b", {}, `${c.pctSeen}%`), ` known or learning. `,
       `${c.uniqueNew} dictionary words are new to you.`);
   }
@@ -449,8 +462,8 @@ async function renderReader(id, chapterIndex) {
     } }, "Mark grammar words as known"));
 
   const nav = text.chapters.length > 1 ? h("nav", { class: "chapter-nav" },
-    ci > 0 ? h("a", { href: `#/read/${id}/${ci - 1}` }, "Previous chapter") : h("span", {}),
-    ci < text.chapters.length - 1 ? h("a", { href: `#/read/${id}/${ci + 1}` }, "Next chapter") : h("span", {})) : null;
+    ci > 0 ? h("a", { href: `#/read/${id}/${ci - 1}` }, `Previous ${partLabel}`) : h("span", {}),
+    ci < text.chapters.length - 1 ? h("a", { href: `#/read/${id}/${ci + 1}` }, `Next ${partLabel}`) : h("span", {})) : null;
 
   fill(root, 
     topBar(),

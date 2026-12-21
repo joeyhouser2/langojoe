@@ -21,7 +21,9 @@ python serve.py
 ```
 
 Your browser opens at http://127.0.0.1:8765/. The library includes the full *Candide* and *Faust I*,
-four short prose excerpts, two original verse pastiches, and a shelf of easier classics (A1 to B1):
+four short prose excerpts, two original verse pastiches, and a shelf of easier classics (A1 to B1).
+The hosted site leaves out the excerpts and pastiches except Montaigne, and names each text's parts
+(scenes, fables, tales); both are set in `data/site.json`:
 
 | French | German |
 |---|---|

@@ -107,6 +107,13 @@ def stamp_assets(reader: Path) -> str:
     return version
 
 
+def load_site_settings() -> dict:
+    """data/site.json: texts hidden from the hosted library, and what each text's parts are called."""
+    path = ROOT / "data" / "site.json"
+    site = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return {"hidden": set(site.get("hidden", [])), "parts": site.get("parts", {})}
+
+
 def build(out: Path) -> int:
     if out.resolve() == ROOT:
         raise SystemExit("Refusing to build into the project folder itself.")
@@ -115,6 +122,11 @@ def build(out: Path) -> int:
     shutil.copytree(ROOT / "reader", out / "reader",
                     ignore=shutil.ignore_patterns("package.json", "node_modules"))
     library = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
+    site = load_site_settings()
+    library["texts"] = [t for t in library["texts"] if t["id"] not in site["hidden"]]
+    for meta in library["texts"]:
+        if meta["id"] in site["parts"]:
+            meta["parts"] = site["parts"][meta["id"]]
     (out / "data" / "texts").mkdir(parents=True)
     if (ROOT / "data" / "sources.json").exists():
         shutil.copy2(ROOT / "data" / "sources.json", out / "data" / "sources.json")
