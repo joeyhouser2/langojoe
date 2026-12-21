@@ -1,72 +1,92 @@
 {
-  "candide-full": {
-    "source": "Project Gutenberg eBook #4650 (Œuvres de Voltaire, Didot)",
-    "url": "https://www.gutenberg.org/ebooks/4650"
-  },
-  "faust-1": {
-    "source": "Project Gutenberg eBook #2229",
-    "url": "https://www.gutenberg.org/ebooks/2229"
-  },
-  "lafontaine-fables": {
-    "source": "Project Gutenberg eBook #56327 (Fables de La Fontaine)",
-    "url": "https://www.gutenberg.org/ebooks/56327"
-  },
-  "lessing-fabeln": {
-    "source": "Project Gutenberg eBook #9375 (Ausgewählte Fabeln)",
-    "url": "https://www.gutenberg.org/ebooks/9375"
-  },
-  "grimm-maerchen": {
-    "source": "Project Gutenberg eBook #77905 (Deutsche Märchen gesammelt durch die Brüder Grimm, 1921)",
-    "url": "https://www.gutenberg.org/ebooks/77905"
-  },
-  "perrault-chaperon": {
-    "source": "Wikisource, Contes de Perrault (éd. 1902)",
-    "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Le_petit_Chaperon_rouge"
-  },
-  "perrault-cendrillon": {
-    "source": "Wikisource, Contes de Perrault (éd. 1902)",
-    "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Cendrillon_ou_la_petite_Pantoufle_de_verre"
-  },
-  "ronsard-mignonne": {
-    "source": "Wikisource, Les Odes (Ronsard)",
-    "url": "https://fr.wikisource.org/wiki/Les_Odes_(Ronsard)/«_Mignonne,_allons_voir_si_la_rose_»"
-  },
-  "goethe-gedichte": {
-    "source": "Wikisource (Heidenröslein, Wandrers Nachtlied, Ein Gleiches)",
-    "url": "https://de.wikisource.org/wiki/Heidenröslein"
-  },
-  "claudius-abendlied": {
-    "source": "Wikisource",
-    "url": "https://de.wikisource.org/wiki/Abendlied_(Matthias_Claudius)"
-  },
-  "hey-fabeln": {
-    "source": "Wikisource, Fünfzig Fabeln für Kinder (1920 printing)",
-    "url": "https://de.wikisource.org/wiki/Fünfzig_Fabeln_für_Kinder"
-  },
-  "grimm-kurz": {
-    "source": "Wikisource, Kinder- und Hausmärchen (1857)",
-    "url": "https://de.wikisource.org/wiki/Der_süße_Brei_(1857)"
-  },
-  "kinderlieder-fr": {
-    "source": "Wikisource: Chansons populaires enfantines; Weckerlin, Chansons et rondes enfantines (1870). Frère Jacques typed from the traditional text.",
-    "url": "https://fr.wikisource.org/wiki/Chansons_populaires_enfantines"
-  },
-  "voltaire-candide": {
-    "source": "Short excerpt, annotated by hand for LangoJoe"
-  },
-  "montaigne-au-lecteur": {
-    "source": "Short excerpt, annotated by hand for LangoJoe"
-  },
-  "goethe-werther": {
-    "source": "Short excerpt, annotated by hand for LangoJoe"
-  },
-  "grimm-froschkoenig": {
-    "source": "Short excerpt, annotated by hand for LangoJoe"
-  },
-  "sample-abendlied": {
-    "source": "Original verse written for LangoJoe"
-  },
-  "sample-soir-riviere": {
-    "source": "Original verse written for LangoJoe"
-  }
+ "candide-full": {
+  "source": "Project Gutenberg eBook #4650 (Œuvres de Voltaire, Didot)",
+  "url": "https://www.gutenberg.org/ebooks/4650"
+ },
+ "faust-1": {
+  "source": "Project Gutenberg eBook #2229",
+  "url": "https://www.gutenberg.org/ebooks/2229"
+ },
+ "lafontaine-fables": {
+  "source": "Project Gutenberg eBook #56327 (Fables de La Fontaine)",
+  "url": "https://www.gutenberg.org/ebooks/56327"
+ },
+ "lessing-fabeln": {
+  "source": "Project Gutenberg eBook #9375 (Ausgewählte Fabeln)",
+  "url": "https://www.gutenberg.org/ebooks/9375"
+ },
+ "grimm-maerchen": {
+  "source": "Project Gutenberg eBook #77905 (Deutsche Märchen gesammelt durch die Brüder Grimm, 1921)",
+  "url": "https://www.gutenberg.org/ebooks/77905"
+ },
+ "perrault-chaperon": {
+  "source": "Wikisource, Contes de Perrault (éd. 1902)",
+  "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Le_petit_Chaperon_rouge"
+ },
+ "perrault-cendrillon": {
+  "source": "Wikisource, Contes de Perrault (éd. 1902)",
+  "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Cendrillon_ou_la_petite_Pantoufle_de_verre"
+ },
+ "ronsard-mignonne": {
+  "source": "Wikisource, Les Odes (Ronsard)",
+  "url": "https://fr.wikisource.org/wiki/Les_Odes_(Ronsard)/«_Mignonne,_allons_voir_si_la_rose_»"
+ },
+ "goethe-gedichte": {
+  "source": "Wikisource (Heidenröslein, Wandrers Nachtlied, Ein Gleiches)",
+  "url": "https://de.wikisource.org/wiki/Heidenröslein"
+ },
+ "claudius-abendlied": {
+  "source": "Wikisource",
+  "url": "https://de.wikisource.org/wiki/Abendlied_(Matthias_Claudius)"
+ },
+ "hey-fabeln": {
+  "source": "Wikisource, Fünfzig Fabeln für Kinder (1920 printing)",
+  "url": "https://de.wikisource.org/wiki/Fünfzig_Fabeln_für_Kinder"
+ },
+ "grimm-kurz": {
+  "source": "Wikisource, Kinder- und Hausmärchen (1857)",
+  "url": "https://de.wikisource.org/wiki/Der_süße_Brei_(1857)"
+ },
+ "kinderlieder-fr": {
+  "source": "Wikisource: Chansons populaires enfantines; Weckerlin, Chansons et rondes enfantines (1870). Frère Jacques typed from the traditional text.",
+  "url": "https://fr.wikisource.org/wiki/Chansons_populaires_enfantines"
+ },
+ "voltaire-candide": {
+  "source": "Short excerpt, annotated by hand for LangoJoe"
+ },
+ "montaigne-au-lecteur": {
+  "source": "Short excerpt, annotated by hand for LangoJoe"
+ },
+ "goethe-werther": {
+  "source": "Short excerpt, annotated by hand for LangoJoe"
+ },
+ "grimm-froschkoenig": {
+  "source": "Short excerpt, annotated by hand for LangoJoe"
+ },
+ "sample-abendlied": {
+  "source": "Original verse written for LangoJoe"
+ },
+ "sample-soir-riviere": {
+  "source": "Original verse written for LangoJoe"
+ },
+ "lafontaine-fables-2": {
+  "source": "Project Gutenberg eBook #56327 (Fables de La Fontaine)",
+  "url": "https://www.gutenberg.org/ebooks/56327"
+ },
+ "grimm-maerchen-2": {
+  "source": "Project Gutenberg eBook #77905 (Deutsche Märchen gesammelt durch die Brüder Grimm, 1921)",
+  "url": "https://www.gutenberg.org/ebooks/77905"
+ },
+ "perrault-fees": {
+  "source": "Wikisource, Contes de Perrault (éd. 1902)",
+  "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Les_Fées"
+ },
+ "beaumont-belle": {
+  "source": "Wikisource, Contes moraux pour l’instruction de la jeunesse (Barba, 1806)",
+  "url": "https://fr.wikisource.org/wiki/Contes_moraux_pour_l’instruction_de_la_jeunesse/La_Belle_et_la_Bête"
+ },
+ "hebel-kannitverstan": {
+  "source": "Wikisource, Schatzkästlein des rheinischen Hausfreundes (1811)",
+  "url": "https://de.wikisource.org/wiki/Kannitverstan"
+ }
 }

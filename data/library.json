@@ -85,6 +85,20 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules+llm, llm:local:qwen3.8:27b[votes=2]"
     },
     {
+      "id": "hebel-kannitverstan",
+      "title": "Kannitverstan",
+      "author": "Johann Peter Hebel",
+      "lang": "de",
+      "year": 1808,
+      "era": "historical",
+      "form": "prose",
+      "level": "B1",
+      "file": "hebel-kannitverstan.json",
+      "chapters": 1,
+      "words": 840,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "grimm-froschkoenig",
       "title": "Der Froschkönig (Auszug)",
       "author": "Brüder Grimm",
@@ -97,6 +111,20 @@
       "chapters": 1,
       "words": 42,
       "annotation": "hand-annotated sample, senses:rules+hand"
+    },
+    {
+      "id": "grimm-maerchen-2",
+      "title": "Drei Märchen: Der Wolf und die sieben jungen Geißlein, Frau Holle, Dornröschen",
+      "author": "Brüder Grimm",
+      "lang": "de",
+      "year": 1812,
+      "era": "historical",
+      "form": "prose",
+      "level": "A2",
+      "file": "grimm-maerchen-2.json",
+      "chapters": 3,
+      "words": 3287,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
       "id": "grimm-maerchen",
@@ -211,6 +239,20 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
+      "id": "lafontaine-fables-2",
+      "title": "Fables choisies (suite)",
+      "author": "Jean de La Fontaine",
+      "lang": "fr",
+      "year": 1668,
+      "era": "historical",
+      "form": "poem",
+      "level": "B1",
+      "file": "lafontaine-fables-2.json",
+      "chapters": 5,
+      "words": 1150,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "perrault-cendrillon",
       "title": "Cendrillon",
       "author": "Charles Perrault",
@@ -236,6 +278,34 @@
       "file": "perrault-chaperon.json",
       "chapters": 1,
       "words": 682,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "perrault-fees",
+      "title": "Les Fées",
+      "author": "Charles Perrault",
+      "lang": "fr",
+      "year": 1697,
+      "era": "modern",
+      "form": "prose",
+      "level": "A2",
+      "file": "perrault-fees.json",
+      "chapters": 1,
+      "words": 849,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "beaumont-belle",
+      "title": "La Belle et la Bête",
+      "author": "Jeanne-Marie Leprince de Beaumont",
+      "lang": "fr",
+      "year": 1756,
+      "era": "historical",
+      "form": "prose",
+      "level": "B1",
+      "file": "beaumont-belle.json",
+      "chapters": 1,
+      "words": 5497,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {

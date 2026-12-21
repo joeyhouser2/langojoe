@@ -31,6 +31,9 @@ four short prose excerpts, two original verse pastiches, and a shelf of easier c
 | La Fontaine, *Fables*, five from Book I (1668, verse, B1) | Goethe, *Heidenröslein*, *Wandrers Nachtlied*, *Ein Gleiches* (1771 to 1780, verse, A2) |
 | Perrault, *Le petit Chaperon rouge* (1697, A2) | Claudius, *Abendlied* (1779, verse, B1) |
 | Perrault, *Cendrillon* (1697, B1) | Grimm, *Rotkäppchen*, *Die Bremer Stadtmusikanten*, *Hänsel und Gretel* (1812, A2) |
+| Perrault, *Les Fées* (1697, A2) | Grimm, *Der Wolf und die sieben jungen Geißlein*, *Frau Holle*, *Dornröschen* (1812, A2) |
+| La Fontaine, five more fables, from *Le Chêne et le Roseau* to *La Laitière et le Pot au lait* (1668 to 1678, verse, B1) | Hebel, *Kannitverstan* (1808, B1) |
+| Leprince de Beaumont, *La Belle et la Bête* (1756, 1806 edition, B1) | |
 
 Ronsard, La Fontaine and the German texts keep their period spelling; Perrault is in the 1902
 edition's modern spelling. Sources: Project Gutenberg (La Fontaine, Lessing, Grimm) and Wikisource

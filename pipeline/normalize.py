@@ -51,6 +51,13 @@ FR_VARIANTS: Dict[str, str] = {
     "manquoit": "manquait", "aimoit": "aimait", "passoit": "passait",
     "prendroit": "prendrait", "aurois": "aurais", "chantois": "chantais",
     "paîrai": "paierai",
+    # Leprince de Beaumont (1806 print) and La Fontaine, later books
+    "tems": "temps", "long-tems": "longtemps", "sur-tout": "surtout", "par-tout": "partout",
+    "enfans": "enfants", "amans": "amants", "appartemens": "appartements",
+    "complimens": "compliments", "momens": "moments", "sentimens": "sentiments",
+    "présens": "présents", "parens": "parents", "nétoyer": "nettoyer",
+    "touchoit": "touchait", "touchoient": "touchaient", "seroit": "serait",
+    "disoit": "disait", "avint": "advint",
 }
 
 # German before the 1901/1996 reforms (Goethe, Lessing, Kant, Grimm prints).
@@ -68,6 +75,10 @@ DE_VARIANTS: Dict[str, str] = {
     "teutsch": "deutsch", "teutschen": "deutschen",
     "dämmrung": "dämmerung", "freun": "freuen", "balde": "bald",
     "goldne": "goldene", "goldnen": "goldenen", "goldner": "goldener",
+    # Hebel (1808) and Grimm prints
+    "seyen": "seien", "dieß": "dies", "reichthümer": "reichtümer", "wehmüthiges": "wehmütiges",
+    "vermeynten": "vermeinten", "solcherley": "solcherlei", "lezten": "letzten", "lezte": "letzte",
+    "todtenkleid": "totenkleid", "waaren": "waren", "rauhen": "rauen", "rauh": "rau",
 }
 
 # Poetic elisions and contractions. Keys use a straight apostrophe; lookups fold
