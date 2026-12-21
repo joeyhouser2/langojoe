@@ -257,3 +257,7 @@ table.sources td { color: var(--margin-ink); }
   .word-row { grid-template-columns: 1fr; }
   .word-side { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
 }
+.origin .roots { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.origin .roots li { margin: 0.15rem 0; }
+.origin .roots-lang { color: var(--margin-ink); }
+.origin .roots i { color: var(--ink); }

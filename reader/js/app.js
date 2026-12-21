@@ -3,6 +3,7 @@ import * as V from "./vocab.js";
 import { describeFeats, posLabel } from "./morph.js";
 import { senseView, summaryGloss, alsoGlosses } from "./senses.js";
 import * as A from "./audio.js";
+import { ancientRoots } from "./roots.js";
 
 const VOCAB_KEY = "langojoe.vocab.v1";
 const PREFS_KEY = "langojoe.prefs.v1";
@@ -419,7 +420,16 @@ function originBlock(text) {
   return h("div", { class: "origin" },
     h("p", { class: "origin-label" }, "Origin"),
     h("p", {}, first),
-    rest ? h("details", {}, h("summary", {}, "More"), h("p", {}, rest)) : null);
+    rest ? h("details", {}, h("summary", {}, "More"), h("p", {}, rest)) : null,
+    rootLinks(clean));
+}
+
+function rootLinks(etymology) {
+  const roots = ancientRoots(etymology);
+  if (!roots.length) return null;
+  return h("ul", { class: "roots" }, roots.map((r) => h("li", {},
+    h("span", { class: "roots-lang" }, `${r.lang} `), h("i", {}, r.word), " \u00b7 ",
+    h("a", { href: r.href, target: "_blank", rel: "noopener" }, r.label))));
 }
 
 /* ------------------------------------------------------------------ review */

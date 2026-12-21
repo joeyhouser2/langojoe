@@ -4,6 +4,7 @@ import * as V from "../reader/js/vocab.js";
 import { describeFeats, posLabel, parseFeats } from "../reader/js/morph.js";
 import { senseView, summaryGloss, alsoGlosses, sensesOf } from "../reader/js/senses.js";
 import { readFileSync } from "node:fs";
+import { ancientRoots } from "../reader/js/roots.js";
 
 let passed = 0;
 const test = (name, fn) => { fn(); passed++; console.log("ok  ", name); };
@@ -281,6 +282,17 @@ test("wordIndex finds the saved form as a whole word", () => {
   assert.equal(V.wordIndex("dass", "da"), 0); // no whole-word match: fall back to the first one
   assert.equal(V.wordIndex("abc", "x"), -1);
   assert.equal(V.wordIndex("", "x"), -1);
+});
+
+test("ancientRoots links Greek words to Kevilex and Latin to Lectio", () => {
+  const stern = "From Middle High German stërne, from Old High German sterno. Cognate with Old English steorra; Latin stēlla and Ancient Greek ἀστήρ (astḗr).";
+  const r = ancientRoots(stern);
+  assert.deepEqual(r.map((x) => [x.lang, x.word]), [["Ancient Greek", "ἀστήρ"], ["Latin", "stēlla"], ["Old English", "steorra"]]);
+  assert.equal(r[0].href, "https://kevilex.com/dictionary?q=" + encodeURIComponent("ἀστήρ"));
+  assert.equal(r[1].href, "https://lectio.studiuminstitute.org/index.html?course=latin");
+  assert.deepEqual(ancientRoots("From Vulgar Latin *bellitās, from Latin bellus.").map((x) => x.word), ["bellus"]);
+  assert.deepEqual(ancientRoots("From Old French arbre."), []);
+  assert.deepEqual(ancientRoots(""), []);
 });
 
 console.log(`\n${passed} tests passed`);
