@@ -9,7 +9,9 @@ GitHub Pages, S3). No server code runs there; reading progress stays in each
 visitor's browser.
 """
 import argparse
+import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -22,6 +24,29 @@ REDIRECT = """<!doctype html>
 <meta http-equiv="refresh" content="0; url=reader/">
 <a href="reader/">Open LangoJoe</a>
 """
+
+
+def stamp_assets(reader: Path) -> str:
+    """Add ?v=<content hash> to the page's script, style and module addresses.
+
+    Browsers and Cloudflare's edge may keep an old app.js even after a deploy; a new
+    address for every change makes them fetch the new code. Returns the version.
+    """
+    files = sorted(p for p in reader.rglob("*") if p.suffix in {".js", ".css", ".html"})
+    digest = hashlib.sha1()
+    for p in files:
+        digest.update(p.relative_to(reader).as_posix().encode())
+        digest.update(p.read_bytes())
+    version = digest.hexdigest()[:10]
+    index = reader / "index.html"
+    html = index.read_text(encoding="utf-8")
+    html = re.sub(r'((?:src|href)="(?:js/app\.js|style\.css|fonts/fonts\.css))"', rf'\1?v={version}"', html)
+    index.write_text(html, encoding="utf-8")
+    for js in (reader / "js").glob("*.js"):
+        code = js.read_text(encoding="utf-8")
+        code = re.sub(r'(\bfrom\s+"\./[\w.-]+\.js)"', rf'\1?v={version}"', code)
+        js.write_text(code, encoding="utf-8")
+    return version
 
 
 def build(out: Path) -> int:
@@ -42,7 +67,8 @@ def build(out: Path) -> int:
         shutil.copy2(src, out / "data" / "texts" / text["file"])
         total += src.stat().st_size
     (out / "index.html").write_text(REDIRECT, encoding="utf-8")
-    print(f"Built {out} with {len(library['texts'])} texts ({total / 1e6:.1f} MB of text data).")
+    version = stamp_assets(out / "reader")
+    print(f"Built {out} with {len(library['texts'])} texts ({total / 1e6:.1f} MB of text data), version {version}.")
     return 0
 
 
