@@ -168,7 +168,10 @@ async function renderSources() {
     h("h2", {}, "Your data"),
     h("p", {}, "Your reading progress and review cards are stored only in this browser (local storage). ",
       "Clearing the browser's site data deletes them. ",
-      "To keep your words or move them to another device, use Export backup on the ", h("a", { href: "#/words/fr" }, "My words"), " page.")));
+      "To keep your words or move them to another device, use Export backup on the ", h("a", { href: "#/words/fr" }, "My words"), " page."),
+    h("p", {}, "LangoJoe has no accounts, cookies or ads, and never sends your words or reading anywhere. ",
+      "The site is hosted by Cloudflare, which may count page visits in aggregate (without cookies) to report traffic; ",
+      "your browser also downloads the texts from it as you read.")));
 }
 
 /* ------------------------------------------------------------------ reader */

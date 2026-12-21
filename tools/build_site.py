@@ -26,6 +26,34 @@ REDIRECT = """<!doctype html>
 """
 
 
+NOT_FOUND = """<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found \u00b7 LangoJoe</title>
+<link rel="icon" href="/reader/icons/langojoe.ico">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #e8ecea; color: #17222d;
+         font-family: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  @media (prefers-color-scheme: dark) { body { background: #10181f; color: #e6ecea; } a { color: #5cc0b6; } }
+  main { max-width: 30rem; padding: 2rem; }
+  h1 { font-weight: 500; font-size: 2.2rem; margin: 0 0 0.5rem; }
+  p { font-size: 1.2rem; line-height: 1.5; }
+  a { color: #2b7a73; }
+</style>
+<main>
+  <h1>Page not found</h1>
+  <p lang="fr"><i>Rien ne sert de courir\u2009; il faut partir \u00e0 point.</i></p>
+  <p>This address does not exist. <a href="/reader/">Go to the LangoJoe library</a>.</p>
+</main>
+</html>
+"""
+
+# Cloudflare static assets: send the bare domain straight to the reader.
+REDIRECTS = "/ /reader/ 301\n"
+ROBOTS = "User-agent: *\nAllow: /\n"
+
+
 def stamp_assets(reader: Path) -> str:
     """Add ?v=<content hash> to the page's script, style and module addresses.
 
@@ -66,7 +94,10 @@ def build(out: Path) -> int:
         src = ROOT / "data" / "texts" / text["file"]
         shutil.copy2(src, out / "data" / "texts" / text["file"])
         total += src.stat().st_size
-    (out / "index.html").write_text(REDIRECT, encoding="utf-8")
+    (out / "index.html").write_text(REDIRECT, encoding="utf-8")  # fallback for hosts without _redirects
+    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+    (out / "_redirects").write_text(REDIRECTS, encoding="utf-8")
+    (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     version = stamp_assets(out / "reader")
     print(f"Built {out} with {len(library['texts'])} texts ({total / 1e6:.1f} MB of text data), version {version}.")
     return 0
