@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "langojoe",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "serve.py",
+        "--no-browser"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "langojoe-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8790",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "site"
+      ],
+      "port": 8790
+    }
+  ]
+}

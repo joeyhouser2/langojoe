@@ -1,0 +1,487 @@
+import { h, fill } from "./dom.js";
+import * as V from "./vocab.js";
+import { describeFeats, posLabel } from "./morph.js";
+import { senseView, summaryGloss, alsoGlosses } from "./senses.js";
+import * as A from "./audio.js";
+
+const VOCAB_KEY = "langojoe.vocab.v1";
+const PREFS_KEY = "langojoe.prefs.v1";
+const LANG_NAMES = { fr: "Fran\u00e7ais", de: "Deutsch" };
+const LANG_REVIEW = { fr: "French", de: "German" };
+
+const root = document.getElementById("app");
+const desktopToken = new URLSearchParams(location.search).get("desktop");
+// Keep the connection open while this desktop reader window is alive.
+const desktopConnection = desktopToken && new EventSource(`/_desktop/${encodeURIComponent(desktopToken)}`);
+const cache = new Map();
+let library = null;
+let vocab = load(VOCAB_KEY, {});
+let resizeHandler = null;
+let prefs = Object.assign({ modern: false, scale: 1 }, load(PREFS_KEY, {}));
+
+function load(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: keep in memory */ }
+}
+const saveVocab = () => save(VOCAB_KEY, vocab);
+const savePrefs = () => save(PREFS_KEY, prefs);
+
+async function getJSON(url) {
+  const res = await fetch(url, { cache: "no-cache" }); // revalidate: fresh after edits, cheap when hosted
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+}
+async function getText(id) {
+  if (!cache.has(id)) {
+    const meta = library.texts.find((t) => t.id === id);
+    if (!meta) throw new Error(`Unknown text: ${id}`);
+    cache.set(id, await getJSON(`../data/texts/${meta.file}`));
+  }
+  return cache.get(id);
+}
+
+/* ------------------------------------------------------------------ chrome */
+function topBar() {
+  const now = Date.now();
+  const links = Object.keys(LANG_REVIEW).map((lang) => {
+    const n = V.dueCards(vocab, lang, now).length;
+    return h("a", { class: "nav", href: `#/review/${lang}` }, `Review ${LANG_REVIEW[lang]} `, h("span", { class: "due" }, `(${n} due)`));
+  });
+  return h("header", { class: "bar" },
+    h("a", { class: "wordmark", href: "#/" }, h("img", { class: "wordmark-icon", src: "icons/langojoe-192.png", alt: "" }), "LangoJoe"),
+    h("a", { class: "nav", href: "#/" }, "Library"),
+    ...links);
+}
+
+function showError(err) {
+  fill(root, topBar(), h("div", { class: "empty" },
+    h("h2", {}, "Something went wrong"),
+    h("p", {}, String(err.message || err)),
+    h("p", {}, "If the library will not load, start the app with python serve.py and open the address it prints.")));
+}
+
+/* ----------------------------------------------------------------- library */
+function renderLibrary() {
+  const groups = {};
+  for (const t of library.texts) (groups[t.lang] = groups[t.lang] || []).push(t);
+  const langOrder = Object.keys(groups).sort((a, b) => Object.keys(LANG_NAMES).indexOf(a) - Object.keys(LANG_NAMES).indexOf(b));
+
+  const specimen = h("div", { class: "intro" },
+    h("div", {},
+      h("h1", {}, "Read French and German classics, verse included, with the grammar explained beside every word."),
+      h("p", {}, "Click a word to see its dictionary form, what the ending means, and the meaning that fits this sentence. Older spellings and poetic elisions are expanded so you can learn from the text as it was printed.")),
+    h("div", {},
+      h("p", { class: "specimen", lang: "fr" }, "C\u2019est ", h("span", { class: "hist-word" }, "icy"), " un livre de bonne ", h("span", { class: "hist-word" }, "foy"), "."),
+      h("div", { class: "specimen-note" },
+        h("b", {}, "icy"), " is the 1580 spelling of ", h("b", {}, "ici"), " (here). ",
+        h("b", {}, "foy"), " is ", h("b", {}, "foi"), " (faith). LangoJoe keeps the printed form and shows the modern one.")));
+
+  const blocks = langOrder.map((lang) =>
+    h("section", { class: "lang-block" },
+      h("h2", { lang }, LANG_NAMES[lang] || lang),
+      h("ul", { class: "rows" }, groups[lang].map((t) =>
+        h("li", { class: "row" },
+          h("div", {},
+            h("a", { class: "title", href: `#/read/${t.id}/0`, lang }, t.title),
+            h("div", { class: "by" }, `${t.author}${t.year ? `, ${t.year}` : ""}`)),
+          h("div", { class: "facts" },
+            t.era === "historical" ? h("span", { class: "hist" }, "original spelling ") : null,
+            t.form === "poem" ? h("span", { class: "hist" }, "verse ") : null,
+            `${t.words} words, ${t.chapters} ${t.form === "poem" ? (t.chapters === 1 ? "poem" : "poems") : (t.chapters === 1 ? "chapter" : "chapters")}`,
+            t.level ? h("span", { class: "level", title: "Rough reading level" }, t.level) : null))))));
+
+  fill(root, topBar(), specimen, ...blocks, siteFooter());
+}
+
+function siteFooter() {
+  return h("footer", { class: "site-foot" },
+    h("a", { href: "#/sources" }, "Sources and licences"),
+    " \u00b7 Texts are in the public domain. Dictionary data from ",
+    h("a", { href: "https://en.wiktionary.org/", rel: "noopener" }, "Wiktionary"),
+    ", CC BY-SA 4.0.");
+}
+
+/* ----------------------------------------------------------------- sources */
+const link = (href, text) => h("a", { href, rel: "noopener" }, text || href);
+
+async function renderSources() {
+  let sources = {};
+  try { sources = await getJSON("../data/sources.json"); } catch { /* list texts without sources */ }
+  const rows = library.texts.map((t) => {
+    const src = sources[t.id] || {};
+    return h("tr", {},
+      h("td", { lang: t.lang }, h("a", { href: `#/read/${t.id}/0` }, t.title)),
+      h("td", {}, `${t.author}${t.year ? `, ${t.year}` : ""}`),
+      h("td", {}, src.url ? link(src.url, src.source) : (src.source || "")));
+  });
+  fill(root, topBar(), h("article", { class: "prose" },
+    h("h1", {}, "Sources and licences"),
+
+    h("h2", {}, "Texts"),
+    h("p", {}, "Every work in the library is in the public domain: the authors died long ago and the editions used are old. ",
+      "The transcriptions come from Project Gutenberg and Wikisource; LangoJoe removed their headers, split the works into chapters ",
+      "and poems, and added word-by-word analysis. Wikisource transcriptions are shared under ",
+      link("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"), "."),
+    h("div", { class: "table-wrap" }, h("table", { class: "sources" },
+      h("thead", {}, h("tr", {}, h("th", {}, "Text"), h("th", {}, "Author"), h("th", {}, "Source"))),
+      h("tbody", {}, rows))),
+
+    h("h2", {}, "Dictionary"),
+    h("p", {}, "Definitions, grammatical information and the Origin notes come from ",
+      link("https://en.wiktionary.org/", "Wiktionary"), ", the free dictionary written by its contributors, ",
+      "as extracted by ", link("https://kaikki.org/", "kaikki.org"), " (wiktextract by Tatu Ylonen). ",
+      "Wiktionary's text is available under the ",
+      link("https://creativecommons.org/licenses/by-sa/4.0/", "Creative Commons Attribution-ShareAlike 4.0 License"),
+      " (and the GNU Free Documentation License). LangoJoe shortened and reordered some entries and, for each word in a text, ",
+      "chose the sense that fits the passage. The dictionary data inside this site's text files (data/texts/*.json) is ",
+      "shared under the same CC BY-SA 4.0 licence."),
+    h("p", {}, "The choice of sense was made by rules and, for many words, by a language model running locally (Qwen). ",
+      "These choices have not been checked word by word."),
+
+    h("h2", {}, "Analysis"),
+    h("p", {}, "Parts of speech and word forms were tagged with ", link("https://stanfordnlp.github.io/stanza/", "Stanza"),
+      " (Stanford NLP Group, Apache License 2.0)."),
+
+    h("h2", {}, "Fonts"),
+    h("p", {}, link("https://github.com/octaviopardo/EBGaramond12", "EB Garamond"), " by Georg Duffner and Octavio Pardo, ",
+      "served from this site under the ", link("https://openfontlicense.org/", "SIL Open Font License 1.1"), " (",
+      h("a", { href: "fonts/OFL-EBGaramond.txt" }, "licence text"), ")."),
+
+    h("h2", {}, "Audio"),
+    h("p", {}, "Read-aloud uses the voices built into your browser or operating system. LangoJoe sends nothing anywhere; ",
+      "some browsers use online voices of their own."),
+
+    h("h2", {}, "Your data"),
+    h("p", {}, "Your reading progress and review cards are stored only in this browser (local storage). ",
+      "Clearing the browser's site data deletes them.")));
+}
+
+/* ------------------------------------------------------------------ reader */
+async function renderReader(id, chapterIndex) {
+  const text = await getText(id);
+  const ci = Math.min(Math.max(chapterIndex, 0), text.chapters.length - 1);
+  const chapter = text.chapters[ci];
+  const lang = text.lang;
+  const historical = text.era === "historical";
+  const flat = chapter.paragraphs.flat();
+  let selected = null; // { el, para, idx }
+
+  document.documentElement.style.setProperty("--scale", prefs.scale);
+
+  const isPoem = text.form === "poem";
+  const page = h("article", { class: "page" + (isPoem ? " poem" : ""), lang, tabindex: "0", "aria-label": `${text.title}, ${chapter.title}` });
+  let lineNo = 0;
+  const blocks = [];
+  chapter.paragraphs.forEach((para, pi) => {
+    const block = h(isPoem ? "div" : "p", { class: isPoem ? "stanza" : null });
+    blocks.push(block);
+    const newLine = () => {
+      lineNo++;
+      const el = h("span", { class: "verse", "data-n": lineNo === 1 || lineNo % 5 === 0 ? lineNo : null });
+      block.append(el);
+      return el;
+    };
+    let line = isPoem ? newLine() : block;
+    para.forEach((tok, ti) => {
+      if (tok.p === "BR") {
+        if (isPoem) line = newLine();
+        return;
+      }
+      if (!V.isWord(tok)) {
+        line.append(document.createTextNode(tok.t + (tok.s ? " " : "")));
+        return;
+      }
+      const span = h("span", { class: "w", "data-p": pi, "data-i": ti });
+      span.textContent = V.tokenText(tok, prefs.modern);
+      line.append(span);
+      if (tok.s) line.append(document.createTextNode(" "));
+    });
+    page.append(block);
+  });
+
+  const margin = h("aside", { class: "margin", hidden: true, "aria-live": "polite", "aria-label": "Word details" });
+  const grid = h("div", { class: "reader-grid" }, page, margin);
+  const coverageLine = h("p", { class: "coverage" });
+  const flash = h("p", { class: "flash", role: "status" });
+
+  const spans = () => Array.from(page.querySelectorAll(".w"));
+  const tokenOf = (el) => chapter.paragraphs[+el.dataset.p][+el.dataset.i];
+
+  function refresh() {
+    for (const el of spans()) {
+      const tok = tokenOf(el);
+      const st = V.statusOf(vocab, V.tokenKeys(lang, tok));
+      el.className = "w s-" + st + (el === (selected && selected.el) ? " sel" : "") +
+        (historical && !prefs.modern && tok.n ? " hist" : "");
+    }
+    const c = V.coverage(flat, vocab, lang);
+    fill(coverageLine, 
+      h("b", {}, `${c.pctKnown}%`), ` of the words in this chapter are marked known, `,
+      h("b", {}, `${c.pctSeen}%`), ` known or learning. `,
+      `${c.uniqueNew} dictionary words are new to you.`);
+  }
+
+  function setStatusFor(tok, status, ctxText) {
+    const now = Date.now();
+    for (const part of V.tokenParts(tok)) {
+      const view = senseView(text.lexicon[`${part.l}|${part.p}`], part);
+      vocab = V.setStatus(vocab, V.keyOf(lang, part.l, part.p), status, now, {
+        lemma: part.l, pos: part.p,
+        gloss: summaryGloss(view), also: alsoGlosses(view),
+        ctx: ctxText, word: tok.t,
+      });
+    }
+    saveVocab();
+    refresh();
+    renderPanel();
+  }
+
+  function renderPanel() {
+    if (!selected) { margin.hidden = true; return; }
+    const tok = tokenOf(selected.el);
+    const status = V.statusOf(vocab, V.tokenKeys(lang, tok));
+    const ctxText = V.contextAround(chapter.paragraphs[selected.para], selected.idx, text.form);
+
+    const parts = V.tokenParts(tok).map((part) => {
+      const entry = text.lexicon[`${part.l}|${part.p}`] || {};
+      const morph = describeFeats(part.m);
+      const view = senseView(entry, part);
+      const chosen = view.primary ? view.primary.g : view.contextual;
+      const senseList = (list) => h("ol", {}, list.map((x) => h("li", {}, x.g)));
+      return h("div", { class: "part" },
+        h("p", { class: "lemma", lang }, part.l, " ", h("span", {}, posLabel(part.p))),
+        morph ? h("p", { class: "morph" }, morph) : null,
+        chosen
+          ? h("p", { class: "here" }, h("b", {}, "Here: "), chosen,
+              view.why.length ? h("span", { class: "why" }, ` (${view.why.join(", ")})`) : null)
+          : null,
+        chosen
+          ? (view.others.length
+              ? h("details", { class: "others" }, h("summary", {}, `Other meanings (${view.others.length})`), senseList(view.others))
+              : null)
+          : (view.others.length ? senseList(view.others) : h("p", { class: "nogloss" }, "No definition yet for this word.")),
+        entry.note ? h("p", { class: "note" }, entry.note) : null,
+        entry.etymology ? originBlock(entry.etymology) : null);
+    });
+
+    const setter = (label, value, cls) => h("button", {
+      type: "button", class: cls, "aria-pressed": String(status === value),
+      onclick: () => setStatusFor(tok, status === value ? "new" : value, ctxText),
+    }, label);
+
+    const [ca, cb] = V.contextRange(chapter.paragraphs[selected.para], selected.idx, text.form);
+    const listen = A.canSpeak() ? h("div", { class: "listen" },
+      speakButton("Hear word", () => A.speak(A.spokenText([{ ...tok, s: false }]), lang, { rate: 0.8 })),
+      speakButton(isPoem ? "Hear line" : "Hear sentence",
+        () => A.speak(A.spokenText(chapter.paragraphs[selected.para].slice(ca, cb + 1)), lang)),
+      A.hasVoice(lang) ? null : h("span", { class: "why" }, ` No ${LANG_REVIEW[lang]} voice found on this device; the default voice is used.`)) : null;
+
+    fill(margin, 
+      h("p", { class: "head", lang }, tok.t),
+      listen,
+      tok.n && tok.n !== tok.t
+        ? h("p", { class: "modern" }, "Modern spelling: ", h("b", { lang }, tok.n))
+        : null,
+      tok.n && tok.n !== tok.t ? h("p", { class: "hist-note" }, "Older spelling") : null,
+      tok.parts ? h("p", { class: "modern" }, "Contraction of two words") : null,
+      ...parts,
+      h("div", { class: "setters" },
+        setter("Learning", "learning", "learning"),
+        setter("Known", "known", "known")),
+      h("p", { class: "hint" }, "Keys: 1 learning, 2 known, 0 reset, left and right arrows move between words."));
+    margin.hidden = false;
+    placeMargin();
+  }
+
+  function placeMargin() {
+    if (!selected || window.matchMedia("(max-width: 900px)").matches) {
+      margin.style.top = "";
+      return;
+    }
+    const g = grid.getBoundingClientRect();
+    const r = selected.el.getBoundingClientRect();
+    let top = r.top - g.top - 8;
+    top = Math.min(top, grid.offsetHeight - margin.offsetHeight);
+    margin.style.top = Math.max(0, top) + "px";
+  }
+
+  function select(el) {
+    selected = { el, para: +el.dataset.p, idx: +el.dataset.i };
+    refresh();
+    renderPanel();
+    // On phones the panel is a bottom sheet: keep the chosen word visible above it.
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const limit = window.innerHeight - margin.offsetHeight - 16;
+      const bottom = el.getBoundingClientRect().bottom;
+      if (bottom > limit) window.scrollBy({ top: bottom - limit + 24 });
+    }
+  }
+
+  page.addEventListener("click", (e) => {
+    const el = e.target.closest(".w");
+    if (!el) return;
+    page.focus({ preventScroll: true });
+    select(el);
+  });
+
+  page.addEventListener("keydown", (e) => {
+    const all = spans();
+    const at = selected ? all.indexOf(selected.el) : -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = all[Math.min(Math.max(at + (e.key === "ArrowRight" ? 1 : -1), 0), all.length - 1)];
+      if (next) { select(next); next.scrollIntoView({ block: "nearest" }); }
+    } else if (selected && ["0", "1", "2"].includes(e.key)) {
+      const tok = tokenOf(selected.el);
+      const ctxText = V.contextAround(chapter.paragraphs[selected.para], selected.idx, text.form);
+      setStatusFor(tok, { "0": "new", "1": "learning", "2": "known" }[e.key], ctxText);
+    } else if (e.key === "Escape") {
+      selected = null; refresh(); renderPanel();
+    }
+  });
+  if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+  resizeHandler = placeMargin;
+  window.addEventListener("resize", resizeHandler);
+
+  let reading = false;
+  const doneReading = () => {
+    reading = false;
+    if (readButton) readButton.textContent = "Read aloud";
+    blocks.forEach((b) => b.classList.remove("speaking"));
+  };
+  const readButton = A.canSpeak() ? h("button", { type: "button", class: "read-aloud", onclick: () => {
+    if (reading) { A.stop(); doneReading(); return; }
+    const start = selected ? selected.para : 0;
+    const passages = chapter.paragraphs.slice(start).map((p) => A.spokenText(p));
+    const done = doneReading;
+    reading = true; readButton.textContent = "Stop reading";
+    A.speak(passages, lang, {
+      onStep: (i) => {
+        blocks.forEach((b) => b.classList.remove("speaking"));
+        const b = blocks[start + i];
+        if (b) { b.classList.add("speaking"); b.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      },
+      onEnd: done,
+    });
+  } }, "Read aloud") : null;
+
+  const controls = h("div", { class: "controls" },
+    readButton,
+    historical ? h("label", {},
+      h("input", { type: "checkbox", checked: prefs.modern, onchange: (e) => { prefs.modern = e.target.checked; savePrefs(); renderReader(id, ci); } }),
+      "Show modern spelling") : null,
+    h("button", { type: "button", onclick: () => { prefs.scale = Math.max(0.8, +(prefs.scale - 0.1).toFixed(2)); savePrefs(); document.documentElement.style.setProperty("--scale", prefs.scale); placeMargin(); } }, "Smaller text"),
+    h("button", { type: "button", onclick: () => { prefs.scale = Math.min(1.6, +(prefs.scale + 0.1).toFixed(2)); savePrefs(); document.documentElement.style.setProperty("--scale", prefs.scale); placeMargin(); } }, "Larger text"),
+    h("button", { type: "button", onclick: () => {
+      const r = V.bulkKnownGrammar(vocab, flat, lang, Date.now());
+      vocab = r.vocab; saveVocab(); refresh(); renderPanel();
+      flash.textContent = r.changed ? `Marked ${r.changed} grammar words as known.` : "No new grammar words to mark.";
+    } }, "Mark grammar words as known"));
+
+  const nav = text.chapters.length > 1 ? h("nav", { class: "chapter-nav" },
+    ci > 0 ? h("a", { href: `#/read/${id}/${ci - 1}` }, "Previous chapter") : h("span", {}),
+    ci < text.chapters.length - 1 ? h("a", { href: `#/read/${id}/${ci + 1}` }, "Next chapter") : h("span", {})) : null;
+
+  fill(root, 
+    topBar(),
+    h("div", { class: "reader-head" },
+      h("h1", { lang }, text.title),
+      h("p", { class: "by" }, `${text.author}${text.year ? `, ${text.year}` : ""}. ${chapter.title}.`),
+      controls, coverageLine, flash),
+    grid,
+    nav ? h("div", { class: "reader-head" }, nav) : null);
+  refresh();
+}
+
+function speakButton(label, onclick) {
+  return h("button", { type: "button", class: "speak", onclick }, h("span", { "aria-hidden": "true" }, "\u{1F50A} "), label);
+}
+
+// Wiktionary etymology: first sentence shown, the rest behind "More".
+function originBlock(text) {
+  const clean = text.trim();
+  const m = clean.match(/^[\s\S]*?[.;](?=\s|$)/);
+  const first = m ? m[0] : clean;
+  const rest = clean.slice(first.length).trim();
+  return h("div", { class: "origin" },
+    h("p", { class: "origin-label" }, "Origin"),
+    h("p", {}, first),
+    rest ? h("details", {}, h("summary", {}, "More"), h("p", {}, rest)) : null);
+}
+
+/* ------------------------------------------------------------------ review */
+function renderReview(lang) {
+  const queue = V.dueCards(vocab, lang, Date.now());
+  const name = LANG_REVIEW[lang] || lang;
+
+  if (queue.length === 0) {
+    const learning = V.learningCount(vocab, lang);
+    fill(root, topBar(), h("div", { class: "empty" },
+      h("h2", {}, `No ${name} cards are due`),
+      h("p", {}, learning
+        ? `You are learning ${learning} ${name} words. They will come back here when they are due.`
+        : "Click a word while reading and mark it Learning. It will show up here for review."),
+      h("p", {}, h("a", { href: "#/" }, "Back to the library"))));
+    return;
+  }
+
+  let i = 0;
+  const wrap = h("div", { class: "card-wrap" });
+  fill(root, topBar(), wrap);
+
+  function step(revealed) {
+    if (i >= queue.length) {
+      fill(wrap, h("div", { class: "empty" },
+        h("h2", {}, "Review finished"),
+        h("p", {}, `You reviewed ${queue.length} ${name} ${queue.length === 1 ? "word" : "words"}.`),
+        h("p", {}, h("a", { href: "#/" }, "Back to the library"))));
+      root.replaceChild(topBar(), root.firstChild);
+      return;
+    }
+    const [key, entry] = queue[i];
+    const card = h("div", { class: "card" },
+      h("p", { class: "front", lang }, entry.lemma || key.split(":")[1].split("|")[0]),
+      h("p", { class: "pos" }, posLabel(entry.pos)));
+    if (revealed) {
+      const back = h("div", { class: "back" },
+        h("p", {}, h("b", {}, entry.gloss || "No definition saved for this word.")),
+        entry.also ? h("p", { class: "also" }, `Also: ${entry.also}`) : null);
+      if (entry.ctx) {
+        const word = entry.word || "";
+        const at = word ? entry.ctx.indexOf(word) : -1;
+        back.append(h("p", { class: "ctx", lang }, at >= 0
+          ? [entry.ctx.slice(0, at), h("mark", {}, word), entry.ctx.slice(at + word.length)]
+          : entry.ctx));
+      }
+      card.append(back);
+    }
+    const answer = (good) => { vocab = V.grade(vocab, key, good, Date.now()); saveVocab(); i++; step(false); };
+    const actions = h("div", { class: "card-actions" },
+      revealed
+        ? [h("button", { class: "btn", type: "button", onclick: () => answer(false) }, "Again"),
+           h("button", { class: "btn primary", type: "button", onclick: () => answer(true) }, "Good")]
+        : h("button", { class: "btn primary", type: "button", onclick: () => step(true) }, "Show answer"));
+    fill(wrap, h("p", { class: "progress" }, `Card ${i + 1} of ${queue.length}`), card, actions);
+  }
+  step(false);
+}
+
+/* ------------------------------------------------------------------ router */
+async function route() {
+  try {
+    if (!library) library = await getJSON("../data/library.json");
+    const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    window.scrollTo(0, 0);
+    if (parts[0] === "read" && parts[1]) await renderReader(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0);
+    else if (parts[0] === "review" && parts[1]) renderReview(parts[1]);
+    else if (parts[0] === "sources") await renderSources();
+    else renderLibrary();
+  } catch (err) {
+    showError(err);
+  }
+}
+window.addEventListener("hashchange", () => { A.stop(); route(); });
+route();

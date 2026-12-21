@@ -1,0 +1,3 @@
+# The reader and the offline pipeline use only the Python standard library.
+# Optional, for context-aware tagging of long texts (downloads language models on first use):
+stanza>=1.7

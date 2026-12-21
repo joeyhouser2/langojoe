@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large or rebuildable data (see README: build_lexicon, gutenberg)
+data/lexicon/*.sqlite
+data/raw/*.txt
+data/raw/kaikki/
+data/cache/
+data/work/
+
+# Build output
+site/
+*.zip
+*.zip.tmp
