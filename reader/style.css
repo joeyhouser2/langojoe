@@ -298,3 +298,14 @@ table.sources td { color: var(--margin-ink); }
   .guide-demo { grid-template-columns: 1fr; padding: 1rem; }
   .guide-demo .guide-demo-panel { position: static !important; max-height: none; box-shadow: none; border-top: 0; border-left: 3px solid var(--verdigris); }
 }
+
+/* ---- support ---- */
+.support-page { max-width: 46rem; }
+.support-box { margin-top: 1.6rem; padding: 0.3rem 1.3rem 0.6rem; background: var(--page); border-left: 3px solid var(--verdigris); }
+.support-box h2 { margin-top: 0.9rem !important; }
+.support-page ul { color: var(--margin-ink); line-height: 1.7; padding-left: 1.2rem; }
+.support-page .btn { text-decoration: none; padding: 0.55rem 1.1rem; font-size: 1rem; }
+.support-page .hint-line { font-size: 0.92rem; }
+.margin .report { margin: 0.5rem 0 0; font-size: 0.82rem; }
+.margin .report a { color: var(--margin-ink); }
+.site-foot .foot-links { margin: 0 0 0.4rem; }

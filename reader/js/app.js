@@ -71,6 +71,7 @@ function topBar() {
     h("a", { class: "nav", href: "#/" }, "Library"),
     h("a", { class: "nav", href: `#/words/${lastLang}` }, "My words"),
     h("a", { class: "nav", href: "#/guide" }, "How to use"),
+    h("a", { class: "nav", href: "#/support" }, "Support"),
     ...links);
 }
 
@@ -85,6 +86,12 @@ function showError(err) {
 function renderLibrary() {
   const groups = {};
   for (const t of library.texts) (groups[t.lang] = groups[t.lang] || []).push(t);
+  // Easiest first: A1 to C2, then by year, then by title.
+  const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const rank = (t) => (LEVELS.includes(t.level) ? LEVELS.indexOf(t.level) : LEVELS.length);
+  for (const list of Object.values(groups)) {
+    list.sort((a, b) => rank(a) - rank(b) || (a.year || 0) - (b.year || 0) || a.title.localeCompare(b.title));
+  }
   const langOrder = Object.keys(groups).sort((a, b) => Object.keys(LANG_NAMES).indexOf(a) - Object.keys(LANG_NAMES).indexOf(b));
 
   const specimen = h("div", { class: "intro" },
@@ -115,14 +122,27 @@ function renderLibrary() {
   fill(root, topBar(), specimen, ...blocks, siteFooter());
 }
 
-// Your donation page (Ko-fi, GitHub Sponsors, ...). Left empty, no link is shown.
+// Your donation page (Ko-fi, GitHub Sponsors, ...). Left empty, the Support page says donations open soon.
 const DONATE_URL = "";
+const REPO_URL = "https://github.com/joeyhouser2/langojoe";
+const SISTERS = [
+  { name: "Kevilex", href: "https://kevilex.com/", what: "Read Ancient Greek and Old English, with the dictionary entry and grammar of every word beside the text." },
+  { name: "Lectio", href: "https://lectio.studiuminstitute.org/", what: "Greek and Latin texts with English, from the Studium Institute." },
+];
+
+// A new GitHub issue with the title and body filled in. Readers need a GitHub account to send it.
+function issueLink(title, body) {
+  return `${REPO_URL}/issues/new?${new URLSearchParams({ title, body })}`;
+}
 
 function siteFooter() {
   return h("footer", { class: "site-foot" },
     DONATE_URL ? h("p", { class: "support" },
       "LangoJoe is free and has no ads. If it helps you read, ",
       h("a", { href: DONATE_URL, rel: "noopener", target: "_blank" }, "support LangoJoe"), ".") : "",
+    h("p", { class: "foot-links" },
+      h("a", { href: "#/support" }, "Support and feedback"), " \u00b7 Sister readers: ",
+      ...SISTERS.flatMap((x, i) => [i ? " and " : "", h("a", { href: x.href, target: "_blank", rel: "noopener" }, x.name)])),
     h("a", { href: "#/sources" }, "Sources and licences"),
     " \u00b7 Texts are in the public domain. Dictionary data from ",
     h("a", { href: "https://en.wiktionary.org/", rel: "noopener" }, "Wiktionary"),
@@ -323,7 +343,22 @@ async function renderReader(id, chapterIndex) {
       h("div", { class: "setters" },
         setter("Learning", "learning", "learning"),
         setter("Known", "known", "known")),
-      h("p", { class: "hint" }, "Keys: 1 learning, 2 known, 0 reset, left and right arrows move between words."));
+      h("p", { class: "hint" }, "Keys: 1 learning, 2 known, 0 reset, left and right arrows move between words."),
+      h("p", { class: "report" }, h("a", {
+        href: issueLink(`Wrong meaning: ${tok.t} (${text.title})`, [
+          `Text: ${text.title} (${id}), chapter ${ci + 1}: ${chapter.title}`,
+          `Word: ${tok.t}`,
+          ...V.tokenParts(tok).map((part) => {
+            const v = senseView(lexicon[`${part.l}|${part.p}`], part);
+            return `LangoJoe shows: ${part.l} (${posLabel(part.p)})${describeFeats(part.m) ? `, ${describeFeats(part.m)}` : ""}; here: ${(v.primary ? v.primary.g : v.contextual) || "no meaning chosen"}`;
+          }),
+          `Sentence: ${ctxText}`,
+          `Link: ${location.href}`,
+          "",
+          "What is wrong, and what should it be?",
+          "",
+        ].join("\n")),
+        target: "_blank", rel: "noopener" }, "Report this word")));
     margin.hidden = false;
     placeMargin();
   }
@@ -723,6 +758,42 @@ function renderGuide() {
       h("a", { class: "btn", href: "#/" }, "Go to the library"))));
 }
 
+/* ----------------------------------------------------------------- support */
+function renderSupport() {
+  const ask = (label, title, body) => h("li", {},
+    h("a", { href: issueLink(title, body), target: "_blank", rel: "noopener" }, label));
+  fill(root, topBar(), h("article", { class: "prose support-page" },
+    h("h1", {}, "Support LangoJoe"),
+    h("p", {}, "LangoJoe is free, with no ads and no account. It is made by one person in their spare time."),
+
+    h("section", { class: "support-box" },
+      h("h2", {}, "Donate"),
+      DONATE_URL
+        ? [h("p", {}, "If LangoJoe helps you read, a small donation pays for the domain and keeps new texts coming."),
+           h("p", {}, h("a", { class: "btn primary", href: DONATE_URL, target: "_blank", rel: "noopener" }, "Donate to LangoJoe"))]
+        : h("p", {}, "Donations open soon. Until then, the best support is telling a fellow learner about LangoJoe, and sending feedback below.")),
+
+    h("section", { class: "support-box" },
+      h("h2", {}, "Feedback"),
+      h("p", {}, "The meanings beside each word are chosen automatically, so readers who spot mistakes are the best reviewers. Each link opens a short form on GitHub (a free GitHub account is needed):"),
+      h("ul", {},
+        ask("Report a wrong meaning or grammar note", "Wrong meaning: ",
+          "Text and chapter:\nWord:\nWhat LangoJoe shows:\nWhat it should be:\n\nTip: the Report link at the bottom of the word panel fills this in for you."),
+        ask("Suggest a text to add", "Text suggestion: ",
+          "Title and author:\nLanguage and rough level (A1 to C1):\nWhere to find it (Wikisource, Project Gutenberg, ...):\n"),
+        ask("Something else (a bug, an idea, a question)", "", "")),
+      h("p", { class: "hint-line" }, "For a mistake in one word, the quickest way is the ", h("b", {}, "Report this word"), " link at the bottom of the word panel: it fills in the word, text and chapter for you.")),
+
+    h("section", { class: "support-box" },
+      h("h2", {}, "Sister readers"),
+      h("p", {}, "Reading other old languages? These sites work the same way:"),
+      h("ul", { class: "sisters" }, SISTERS.map((x) => h("li", {},
+        h("a", { href: x.href, target: "_blank", rel: "noopener" }, x.name), " \u2014 ", x.what))),
+      h("p", {}, "When a French or German word goes back to Greek, Latin or Old English, its ", h("b", {}, "Origin"), " section in the word panel links straight to them.")),
+
+    h("p", {}, "The code is open on ", h("a", { href: REPO_URL, target: "_blank", rel: "noopener" }, "GitHub"), ". See also ", h("a", { href: "#/sources" }, "sources and licences"), ".")));
+}
+
 /* ------------------------------------------------------------------ router */
 async function route() {
   try {
@@ -734,6 +805,7 @@ async function route() {
     else if (parts[0] === "words") renderWords(parts[1] || lastLang);
     else if (parts[0] === "sources") await renderSources();
     else if (parts[0] === "guide") renderGuide();
+    else if (parts[0] === "support") renderSupport();
     else renderLibrary();
   } catch (err) {
     showError(err);
