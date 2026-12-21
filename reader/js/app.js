@@ -56,6 +56,7 @@ function topBar() {
     h("a", { class: "wordmark", href: "#/" }, h("img", { class: "wordmark-icon", src: "icons/langojoe-192.png", alt: "" }), "LangoJoe"),
     h("a", { class: "nav", href: "#/" }, "Library"),
     h("a", { class: "nav", href: `#/words/${lastLang}` }, "My words"),
+    h("a", { class: "nav", href: "#/guide" }, "How to use"),
     ...links);
 }
 
@@ -75,7 +76,8 @@ function renderLibrary() {
   const specimen = h("div", { class: "intro" },
     h("div", {},
       h("h1", {}, "Read French and German classics, verse included, with the grammar explained beside every word."),
-      h("p", {}, "Click a word to see its dictionary form, what the ending means, and the meaning that fits this sentence. Older spellings and poetic elisions are expanded so you can learn from the text as it was printed.")),
+      h("p", {}, "Click a word to see its dictionary form, what the ending means, and the meaning that fits this sentence. Older spellings and poetic elisions are expanded so you can learn from the text as it was printed."),
+      h("p", { class: "new-here" }, "New here? ", h("a", { href: "#/guide" }, "See how to use LangoJoe"), ".")),
     h("div", {},
       h("p", { class: "specimen", lang: "fr" }, "C\u2019est ", h("span", { class: "hist-word" }, "icy"), " un livre de bonne ", h("span", { class: "hist-word" }, "foy"), "."),
       h("div", { class: "specimen-note" },
@@ -609,6 +611,99 @@ function renderWords(lang) {
   draw();
 }
 
+/* ------------------------------------------------------------------- guide */
+function renderGuide() {
+  const step = (n, title, ...body) => h("section", { class: "guide-step", id: `step-${n}` },
+    h("h2", {}, h("span", { class: "guide-n" }, String(n)), title), ...body);
+  const p = (...c) => h("p", {}, ...c);
+  const key = (k) => h("kbd", {}, k);
+  const fr = (t) => h("i", { lang: "fr" }, t);
+
+  // A still picture of the reader, made from the real styles and the real Montaigne data.
+  const w = (t, cls = "s-new") => h("span", { class: `w ${cls}` }, t);
+  const demoText = h("p", { class: "page guide-demo-text", lang: "fr" },
+    w("C’", "s-known"), w("est", "s-known"), " ", w("icy", "s-new hist"), " ", w("un", "s-known"), " ",
+    w("livre", "s-learning"), " ", w("de", "s-known"), " ", w("bonne"), " ", w("foy", "s-new hist sel"), ", ",
+    w("lecteur"), ".");
+  const demoPanel = h("div", { class: "margin guide-demo-panel", "aria-label": "Example word panel" },
+    h("p", { class: "head", lang: "fr" }, "foy"),
+    h("p", { class: "modern" }, "Modern spelling: ", h("b", { lang: "fr" }, "foi")),
+    h("p", { class: "hist-note" }, "Older spelling"),
+    h("div", { class: "part" },
+      h("p", { class: "lemma", lang: "fr" }, "foi ", h("span", {}, posLabel("NOUN"))),
+      h("p", { class: "morph" }, describeFeats("Gender=Fem|Number=Sing")),
+      h("p", { class: "here" }, h("b", {}, "Here: "), "faith, trust"),
+      h("p", { class: "note" }, "Printed foy in older texts.")),
+    h("div", { class: "setters" },
+      h("button", { type: "button", class: "learning", "aria-pressed": "false", tabindex: "-1" }, "Learning"),
+      h("button", { type: "button", class: "known", "aria-pressed": "false", tabindex: "-1" }, "Known")));
+  const demo = h("figure", { class: "guide-demo" },
+    h("div", {}, demoText,
+      h("ul", { class: "guide-legend" },
+        h("li", {}, h("span", { class: "w s-new" }, "underlined"), " new to you"),
+        h("li", {}, h("span", { class: "w s-learning" }, "yellow"), " learning"),
+        h("li", {}, h("span", { class: "w s-known" }, "plain"), " known"),
+        h("li", {}, h("span", { class: "w hist" }, "red dot"), " older spelling"))),
+    demoPanel,
+    h("figcaption", {}, "Clicking ", fr("foy"), " in Montaigne’s preface (1580) opens this panel."));
+
+  fill(root, topBar(), h("article", { class: "prose guide" },
+    h("h1", {}, "How to use LangoJoe"),
+    p("LangoJoe is a reader for French and German classics. You read the real text, and every word explains itself when you click it. Nothing to install and no account: your progress stays in this browser."),
+    demo,
+
+    step(1, "Pick a text",
+      p("The ", h("a", { href: "#/" }, "library"), " lists every text by language, with a rough level from ", h("b", {}, "A1"), " (first steps) to ", h("b", {}, "C1"), " (fluent). Start with an A1 song or fable even if you know some French or German: short, repetitive texts build vocabulary fast."),
+      p(h("b", {}, "original spelling"), " means the text is printed as it first appeared, with older spellings. ", h("b", {}, "verse"), " means it is a poem or song.")),
+
+    step(2, "Click any word",
+      p("A panel opens beside the text (at the bottom of the screen on a phone). It shows:"),
+      h("ul", {},
+        h("li", {}, h("b", {}, "the dictionary form"), " and word type: ", fr("bonne"), " is listed under ", fr("bon"), ", adjective;"),
+        h("li", {}, h("b", {}, "what the ending means"), ": singular feminine, 3rd person present indicative, and so on;"),
+        h("li", {}, h("b", {}, "Here:"), " the meaning that fits this sentence, with the other meanings one click away under ", h("i", {}, "Other meanings"), ";"),
+        h("li", {}, h("b", {}, "Origin"), ": where the word comes from. When it goes back to Greek, Latin or Old English, links take you to the sister readers ", h("a", { href: "https://kevilex.com/", target: "_blank", rel: "noopener" }, "Kevilex"), " and ", h("a", { href: "https://lectio.studiuminstitute.org/", target: "_blank", rel: "noopener" }, "Lectio"), ".")),
+      p("On a keyboard, ", key("←"), " and ", key("→"), " move to the previous or next word, and ", key("Esc"), " closes the panel."),
+      p(h("span", { class: "guide-note" }, "The meanings are chosen automatically and have not all been checked by a person. If one looks wrong, open Other meanings."))),
+
+    step(3, "Older spellings",
+      p("A small red dot marks a word printed in an older spelling, like ", fr("icy"), " for ", fr("ici"), " or ", fr("foy"), " for ", fr("foi"), ". The panel gives the modern form. To read the whole text in modern spelling, tick ", h("b", {}, "Show modern spelling"), " above the text; untick it to see the original again.")),
+
+    step(4, "Mark what you know",
+      p("Every word starts ", h("b", {}, "underlined"), ", which means new to you. In the panel, choose:"),
+      h("ul", {},
+        h("li", {}, h("b", {}, "Learning"), " (key ", key("1"), "): you want to learn it. It turns yellow and goes into your reviews."),
+        h("li", {}, h("b", {}, "Known"), " (key ", key("2"), "): you already know it. The underline goes away."),
+        h("li", {}, "Click the same button again, or press ", key("0"), ", to set it back to new.")),
+      p("A word is saved under its dictionary form, so marking ", fr("livre"), " also marks ", fr("livres"), ", in every text."),
+      p(h("b", {}, "Mark grammar words as known"), " marks the little words of this chapter (", fr("le, de, et, il"), "…) in one go, so the underlines show only what is worth learning. The line under the title tells you how much of the chapter you already know.")),
+
+    step(5, "Review",
+      p(h("b", {}, "Review French"), " and ", h("b", {}, "Review German"), " in the top bar show how many cards are due. A card shows the word; think of the meaning, then ", h("b", {}, "Show answer"), ". The back has the meaning and the sentence you saved it from."),
+      p("Choose ", h("b", {}, "Good"), " if you knew it and ", h("b", {}, "Again"), " if not. Each Good pushes the next review further away: 1, 3, 7, 14, 30 and 60 days. After the last step the word becomes Known. Again brings it back in a few minutes.")),
+
+    step(6, "Listen",
+      p("In the panel, ", h("b", {}, "Hear word"), " says the word slowly and ", h("b", {}, "Hear sentence"), " (", h("b", {}, "Hear line"), " in a poem) reads it in context. ", h("b", {}, "Read aloud"), " above the text reads the chapter aloud, starting at the paragraph of the word you clicked and highlighting each one as it goes."),
+      p("The voice comes from your device. If it sounds English or there is a note that no French or German voice was found, add one:"),
+      h("ul", {},
+        h("li", {}, h("b", {}, "Windows: "), "Settings → Time & language → Speech → Add voices."),
+        h("li", {}, h("b", {}, "Mac: "), "System Settings → Accessibility → Spoken Content → System voice → Manage Voices."),
+        h("li", {}, h("b", {}, "iPhone and iPad: "), "Settings → Accessibility → Spoken Content → Voices."),
+        h("li", {}, h("b", {}, "Android: "), "Settings → Accessibility → Text-to-speech output, then install the language in the speech engine.")),
+      p("Then reload this page.")),
+
+    step(7, "My words and backups",
+      p(h("a", { href: "#/words/fr" }, "My words"), " lists everything you have marked, Learning and Known, with its meaning and sentence. Search it (accents optional: ", fr("etre"), " finds ", fr("être"), "), filter it, move words between Learning and Known, or remove them."),
+      p("Your words live only in this browser. ", h("b", {}, "Export backup"), " on that page saves them to a file; ", h("b", {}, "Import backup"), " on another device or browser adds them there. Export now and then: clearing your browser’s data deletes your words.")),
+
+    step(8, "Make it comfortable",
+      p(h("b", {}, "Smaller text"), " and ", h("b", {}, "Larger text"), " above the text change the reading size, and the site follows your device’s light or dark mode.")),
+
+    h("p", { class: "guide-start" },
+      h("a", { class: "btn primary", href: "#/read/montaigne-au-lecteur/0" }, "Try it on Montaigne’s preface"), " ",
+      h("a", { class: "btn", href: "#/" }, "Go to the library"))));
+}
+
 /* ------------------------------------------------------------------ router */
 async function route() {
   try {
@@ -619,6 +714,7 @@ async function route() {
     else if (parts[0] === "review" && parts[1]) renderReview(parts[1]);
     else if (parts[0] === "words") renderWords(parts[1] || lastLang);
     else if (parts[0] === "sources") await renderSources();
+    else if (parts[0] === "guide") renderGuide();
     else renderLibrary();
   } catch (err) {
     showError(err);

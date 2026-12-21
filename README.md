@@ -50,6 +50,9 @@ Known, 0 to reset. Learning words appear under Review (1, 3, 7, 14, 30, 60 day l
 is stored in your browser's local storage. Review cards show the meaning that fit the passage, and
 for verse the line the word came from.
 
+**How to use** (`#/guide`, linked from the top bar) walks a new reader through every feature in
+eight short steps, with a still example of the word panel.
+
 When a word's origin names an Ancient Greek, Latin or Old English root, the Origin section links
 it to sister readers: a Greek root opens in the [Kevilex](https://kevilex.com/) dictionary,
 Old English roots link to Kevilex and Latin roots to [Lectio](https://lectio.studiuminstitute.org/).

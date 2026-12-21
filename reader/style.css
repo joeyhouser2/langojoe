@@ -261,3 +261,40 @@ table.sources td { color: var(--margin-ink); }
 .origin .roots li { margin: 0.15rem 0; }
 .origin .roots-lang { color: var(--margin-ink); }
 .origin .roots i { color: var(--ink); }
+
+/* ---- how to use ---- */
+.intro .new-here { margin-top: 0.8rem; color: var(--ink); }
+.guide { max-width: 50rem; }
+.guide > p:first-of-type { font-size: 1.1rem; color: var(--ink); }
+.guide-step { margin-top: 2.2rem; }
+.guide-step h2 { display: flex; align-items: baseline; gap: 0.6rem; }
+.guide-n {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%; font-size: 1rem; font-family: var(--sans);
+  background: var(--verdigris); color: var(--on-verdigris); position: relative; top: -0.15rem;
+}
+.guide ul { color: var(--margin-ink); line-height: 1.6; padding-left: 1.3rem; }
+.guide li { margin: 0.25rem 0; }
+.guide b, .guide li b { color: var(--ink); }
+.guide kbd {
+  font-family: var(--sans); font-size: 0.85em; border: 1px solid var(--rule); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 0.35em; background: var(--page); color: var(--ink);
+}
+.guide-note { font-size: 0.92rem; }
+.guide-demo {
+  display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; align-items: start;
+  margin: 1.8rem 0 0.5rem; padding: 1.4rem; border: 1px solid var(--rule); background: var(--ground);
+}
+.guide-demo .guide-demo-text { margin: 0 0 1rem; color: var(--ink); max-width: none; }
+.guide-demo .w { cursor: default; }
+.guide-demo .guide-demo-panel { position: static; width: auto; }
+.guide-demo .setters button { cursor: default; }
+.guide-legend { list-style: none; padding: 0 !important; margin: 0; font-size: 0.92rem; display: grid; gap: 0.35rem; }
+.guide-legend .w { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); padding: 0 0.15em; }
+.guide-demo figcaption { grid-column: 1 / -1; color: var(--margin-ink); font-size: 0.88rem; }
+.guide-start { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem; }
+.guide-start .btn { text-decoration: none; padding: 0.55rem 1.1rem; font-size: 1rem; }
+@media (max-width: 900px) {
+  .guide-demo { grid-template-columns: 1fr; padding: 1rem; }
+  .guide-demo .guide-demo-panel { position: static !important; max-height: none; box-shadow: none; border-top: 0; border-left: 3px solid var(--verdigris); }
+}
