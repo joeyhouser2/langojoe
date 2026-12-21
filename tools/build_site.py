@@ -64,22 +64,47 @@ def chapter_keys(paragraphs) -> set[str]:
     return keys
 
 
-def split_text(text: dict, texts_dir: Path) -> str:
+def para_hash(para: list) -> str:
+    """Same as pipeline.translate.para_hash (kept here so the build needs only the standard library)."""
+    words = "\u0001".join(t.get("t", "") for t in para)
+    return hashlib.sha1(words.encode("utf-8")).hexdigest()[:10]
+
+
+def english_for(text: dict, tr: dict | None, ci: int) -> list | None:
+    """The chapter's English, one list of [start, end, text] per paragraph; None where a paragraph
+    changed since it was translated, and None overall when nothing matches."""
+    if not tr or ci >= len(tr.get("chapters", [])):
+        return None
+    paras = text["chapters"][ci]["paragraphs"]
+    got = tr["chapters"][ci]["paragraphs"]
+    if len(got) != len(paras):
+        return None
+    out = [(g["u"] or None) if g.get("h") == para_hash(p) else None for p, g in zip(paras, got)]
+    return out if any(out) else None
+
+
+def split_text(text: dict, texts_dir: Path, tr: dict | None = None) -> str:
     """Write <id>/index.json (everything but the chapters' contents) and <id>/<n>.json per chapter.
 
-    Each chapter file carries only the dictionary entries its words use. Returns the folder name.
+    Each chapter file carries only the dictionary entries its words use, and its English
+    ("en") when data/translations has it. Returns the folder name.
     """
     folder = texts_dir / text["id"]
     folder.mkdir(parents=True)
     lexicon = text["lexicon"]
     index = {k: v for k, v in text.items() if k not in ("chapters", "lexicon")}
     index["split"] = True
+    if tr:
+        index["english"] = tr.get("model", "")
     index["chapters"] = [{"title": ch["title"]} for ch in text["chapters"]]
     dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
     (folder / "index.json").write_text(dump(index), encoding="utf-8")
     for n, ch in enumerate(text["chapters"]):
         keys = chapter_keys(ch["paragraphs"])
         part = {"paragraphs": ch["paragraphs"], "lexicon": {k: lexicon[k] for k in sorted(keys) if k in lexicon}}
+        en = english_for(text, tr, n)
+        if en:
+            part["en"] = en
         (folder / f"{n}.json").write_text(dump(part), encoding="utf-8")
     return text["id"]
 
@@ -134,7 +159,11 @@ def build(out: Path) -> int:
     for meta in library["texts"]:
         src = ROOT / "data" / "texts" / meta["file"]
         total += src.stat().st_size
-        meta["dir"] = split_text(json.loads(src.read_text(encoding="utf-8")), out / "data" / "texts")
+        tr_path = ROOT / "data" / "translations" / meta["file"]
+        tr = json.loads(tr_path.read_text(encoding="utf-8")) if tr_path.exists() else None
+        meta["dir"] = split_text(json.loads(src.read_text(encoding="utf-8")), out / "data" / "texts", tr)
+        if tr:
+            meta["english"] = True
     (out / "data" / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "index.html").write_text(REDIRECT, encoding="utf-8")  # fallback for hosts without _redirects
     (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")

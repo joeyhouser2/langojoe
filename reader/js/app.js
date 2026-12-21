@@ -16,10 +16,11 @@ const desktopToken = new URLSearchParams(location.search).get("desktop");
 const desktopConnection = desktopToken && new EventSource(`/_desktop/${encodeURIComponent(desktopToken)}`);
 const cache = new Map();
 let library = null;
+let art = null; // illustrations above chapters: reader/art/art.json, keyed "textId/chapterIndex"
 let vocab = load(VOCAB_KEY, {});
 let resizeHandler = null;
 let lastLang = "fr"; // language of the last text opened, for the My words link
-let prefs = Object.assign({ modern: false, scale: 1 }, load(PREFS_KEY, {}));
+let prefs = Object.assign({ modern: false, scale: 1, english: false }, load(PREFS_KEY, {}));
 
 function load(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -48,7 +49,12 @@ async function getText(id) {
   return cache.get(id);
 }
 async function getChapter(id, text, ci) {
-  if (!text.split) return { ...text.chapters[ci], lexicon: text.lexicon };
+  if (!text.split) {
+    // Local reader: the English comes from data/translations (the hosted build puts it in each chapter).
+    if (!cache.has(`${id}/en`)) cache.set(`${id}/en`, getJSON(`../data/translations/${id}.json`).catch(() => null));
+    const tr = await cache.get(`${id}/en`);
+    return { ...text.chapters[ci], lexicon: text.lexicon, en: localEnglish(text.chapters[ci], tr && tr.chapters[ci]) };
+  }
   const key = `${id}/${ci}`;
   if (!cache.has(key)) {
     const meta = library.texts.find((t) => t.id === id);
@@ -166,6 +172,7 @@ const link = (href, text) => h("a", { href, rel: "noopener" }, text || href);
 async function renderSources() {
   let sources = {};
   try { sources = await getJSON("../data/sources.json"); } catch { /* list texts without sources */ }
+  if (!art) art = await getJSON("art/art.json").catch(() => ({}));
   const rows = library.texts.map((t) => {
     const src = sources[t.id] || {};
     return h("tr", {},
@@ -184,6 +191,20 @@ async function renderSources() {
     h("div", { class: "table-wrap" }, h("table", { class: "sources" },
       h("thead", {}, h("tr", {}, h("th", {}, "Text"), h("th", {}, "Author"), h("th", {}, "Source"))),
       h("tbody", {}, rows))),
+
+    h("h2", {}, "Illustrations"),
+    h("p", {}, "The pictures above the chapters are public-domain paintings, engravings and drawings from the same period and region as the texts where possible, ",
+      "taken from Wikimedia Commons, the Cleveland Museum of Art and the Rijksmuseum. Each caption names the artist and links to the file's page, which gives its licence."),
+    h("div", { class: "table-wrap" }, h("table", { class: "sources" },
+      h("thead", {}, h("tr", {}, h("th", {}, "Text"), h("th", {}, "Picture"), h("th", {}, "Licence"))),
+      h("tbody", {}, Object.entries(art || {}).map(([key, a]) => {
+        const [tid, ch] = key.split("/");
+        const t = library.texts.find((x) => x.id === tid);
+        return h("tr", {},
+          h("td", {}, h("a", { href: `#/read/${tid}/${ch}` }, t ? t.title : tid)),
+          h("td", {}, link(a.source, `${a.caption} (${a.artist}, ${a.year})`)),
+          h("td", {}, a.licence));
+      })))),
 
     h("h2", {}, "Dictionary"),
     h("p", {}, "Definitions, grammatical information and the Origin notes come from ",
@@ -219,8 +240,26 @@ async function renderSources() {
       "your browser also downloads the texts from it as you read.")));
 }
 
+// Translation units of one chapter, as stored in data/translations: kept only where the paragraph
+// count matches and every unit fits its paragraph (the build also checks a hash of the words).
+function localEnglish(chapter, trChapter) {
+  if (!trChapter || trChapter.paragraphs.length !== chapter.paragraphs.length) return null;
+  const en = trChapter.paragraphs.map((p, i) =>
+    p.u.length && p.u.every(([a, b]) => a < b && b <= chapter.paragraphs[i].length) ? p.u : null);
+  return en.some(Boolean) ? en : null;
+}
+// The English unit (sentence, or stanza in verse) that holds token idx of paragraph pi.
+function englishAt(en, pi, idx) {
+  const units = en && en[pi];
+  const u = units && units.find(([a, b]) => idx >= a && idx < b);
+  return u ? u[2] : null;
+}
+const englishBlock = (text) => h("div", { class: "en", lang: "en" },
+  ...text.split("\n").flatMap((line, i) => (i ? [h("br"), line] : [line])));
+
 /* ------------------------------------------------------------------ reader */
 async function renderReader(id, chapterIndex) {
+  if (!art) art = await getJSON("art/art.json").catch(() => ({}));
   const text = await getText(id);
   const ci = Math.min(Math.max(chapterIndex, 0), text.chapters.length - 1);
   const chapter = await getChapter(id, text, ci);
@@ -237,6 +276,7 @@ async function renderReader(id, chapterIndex) {
   document.documentElement.style.setProperty("--scale", prefs.scale);
 
   const isPoem = text.form === "poem";
+  const showEnglish = Boolean(prefs.english && chapter.en);
   const page = h("article", { class: "page" + (isPoem ? " poem" : ""), lang, tabindex: "0", "aria-label": `${text.title}, ${chapter.title}` });
   let lineNo = 0;
   const blocks = [];
@@ -264,7 +304,10 @@ async function renderReader(id, chapterIndex) {
       line.append(span);
       if (tok.s) line.append(document.createTextNode(" "));
     });
-    page.append(block);
+    const enUnits = showEnglish && chapter.en[pi];
+    page.append(enUnits
+      ? h("div", { class: "pair" }, block, englishBlock(enUnits.map((u) => u[2]).join(isPoem ? "\n\n" : " ")))
+      : block);
   });
 
   const margin = h("aside", { class: "margin", hidden: true, "aria-live": "polite", "aria-label": "Word details" });
@@ -353,6 +396,9 @@ async function renderReader(id, chapterIndex) {
       tok.n && tok.n !== tok.t ? h("p", { class: "hist-note" }, "Older spelling") : null,
       tok.parts ? h("p", { class: "modern" }, "Contraction of two words") : null,
       ...parts,
+      englishAt(chapter.en, selected.para, selected.idx) ? h("details", { class: "sentence-en" },
+        h("summary", {}, isPoem ? "Translate this stanza" : "Translate this sentence"),
+        englishBlock(englishAt(chapter.en, selected.para, selected.idx))) : null,
       h("div", { class: "setters" },
         setter("Learning", "learning", "learning"),
         setter("Known", "known", "known")),
@@ -450,6 +496,9 @@ async function renderReader(id, chapterIndex) {
 
   const controls = h("div", { class: "controls" },
     readButton,
+    chapter.en ? h("label", {},
+      h("input", { type: "checkbox", checked: prefs.english, onchange: (e) => { prefs.english = e.target.checked; savePrefs(); renderReader(id, ci); } }),
+      "Show English") : null,
     historical ? h("label", {},
       h("input", { type: "checkbox", checked: prefs.modern, onchange: (e) => { prefs.modern = e.target.checked; savePrefs(); renderReader(id, ci); } }),
       "Show modern spelling") : null,
@@ -461,6 +510,12 @@ async function renderReader(id, chapterIndex) {
       flash.textContent = r.changed ? `Marked ${r.changed} grammar words as known.` : "No new grammar words to mark.";
     } }, "Mark grammar words as known"));
 
+  const pic = art[`${id}/${ci}`];
+  const figure = pic ? h("figure", { class: "plate" },
+    h("img", { src: `art/${pic.file}`, alt: pic.caption, loading: "lazy" }),
+    h("figcaption", {}, `${pic.caption}. ${pic.artist}, ${pic.year}. `,
+      h("a", { href: pic.source, target: "_blank", rel: "noopener" }, pic.licence))) : null;
+
   const nav = text.chapters.length > 1 ? h("nav", { class: "chapter-nav" },
     ci > 0 ? h("a", { href: `#/read/${id}/${ci - 1}` }, `Previous ${partLabel}`) : h("span", {}),
     ci < text.chapters.length - 1 ? h("a", { href: `#/read/${id}/${ci + 1}` }, `Next ${partLabel}`) : h("span", {})) : null;
@@ -470,7 +525,10 @@ async function renderReader(id, chapterIndex) {
     h("div", { class: "reader-head" },
       h("h1", { lang }, text.title),
       h("p", { class: "by" }, `${text.author}${text.year ? `, ${text.year}` : ""}. ${chapter.title}.`),
-      controls, coverageLine, flash),
+      figure,
+      controls,
+      showEnglish ? h("p", { class: "en-note" }, "The English is a machine translation made for this site: a help for when you are stuck, not a literary version.") : null,
+      coverageLine, flash),
     grid,
     nav ? h("div", { class: "reader-head" }, nav) : null);
   refresh();

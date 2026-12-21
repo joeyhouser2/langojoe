@@ -33,7 +33,9 @@ def files():
     library = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
     for text in library["texts"]:
         yield ROOT / "data" / "texts" / text["file"]
-        raw = ROOT / "data" / "raw" / (text["id"] + ".txt")
+        if (ROOT / "data" / "translations" / text["file"]).exists():
+            yield ROOT / "data" / "translations" / text["file"]
+        raw =ROOT / "data" / "raw" / (text["id"] + ".txt")
         if raw.exists():
             yield raw
     for raw in ("candide.txt", "faust.txt"):

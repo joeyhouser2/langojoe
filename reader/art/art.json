@@ -1,0 +1,362 @@
+{
+ "faust-1/3": {
+  "file": "faust-1-3.jpg",
+  "caption": "Faust in his study, from Delacroix's lithographs for Faust",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Faust_in_his_dressing-room_-_1933.145.3_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/4": {
+  "file": "faust-1-4.jpg",
+  "caption": "Faust and Wagner on their walk",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Faust_and_Wagner_-_1933.145.4_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/5": {
+  "file": "faust-1-5.jpg",
+  "caption": "Faust, Mephistopheles and the poodle",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Faust,_M%C3%A9phistoph%C3%A9l%C3%A9_and_the_barbet_-_1933.145.5_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/6": {
+  "file": "faust-1-6.jpg",
+  "caption": "Mephistopheles visits Faust",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_M%C3%A9phistoph%C3%A9l%C3%A9s_visits_Faust_-_1933.145.6_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/9": {
+  "file": "faust-1-9.jpg",
+  "caption": "Faust approaches Gretchen in the street",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Faust_seeks_to_allure_Marguerite_-_1933.145.9_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/16": {
+  "file": "faust-1-16.jpg",
+  "caption": "Gretchen at her spinning wheel",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Marguerite_with_the_wheel_-_1933.145.11_-_Cleveland_Museum_of_Art.jpg"
+ },
+ "faust-1/21": {
+  "file": "faust-1-21.jpg",
+  "caption": "Gretchen in the cathedral",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Marguerite_at_church_-_1933.145.14_-_Cleveland_Museum_of_Art.tif"
+ },
+ "faust-1/22": {
+  "file": "faust-1-22.jpg",
+  "caption": "Gretchen's apparition appears to Faust on Walpurgis Night",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Marguerite%27s_shadow_appears_to_Faust_-_1933.145.16_-_Cleveland_Museum_of_Art.jpg"
+ },
+ "faust-1/26": {
+  "file": "faust-1-26.jpg",
+  "caption": "Faust in Gretchen's prison",
+  "artist": "Eugène Delacroix",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Illustrations_for_Faust-_Faust_in_the_prison_of_Marguerite_-_1933.145.18_-_Cleveland_Museum_of_Art.tif"
+ },
+ "candide-full/0": {
+  "file": "candide-full-0.jpg",
+  "caption": "The Baron kicks Candide out of the castle (chapter 1)",
+  "artist": "Jean-Michel Moreau le Jeune, engraved by Dambrun",
+  "year": "1787",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Dambrun_-_Moreau.jpg"
+ },
+ "candide-full/4": {
+  "file": "candide-full-4.jpg",
+  "caption": "Lisbon during the earthquake of 1 November 1755 (chapter 5)",
+  "artist": "Unknown engraver",
+  "year": "1755",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:1755_Lisbon_earthquake.jpg"
+ },
+ "candide-full/8": {
+  "file": "candide-full-8.jpg",
+  "caption": "Cunégonde finds the dead man in her room (chapter 9)",
+  "artist": "Jean-Michel Moreau le Jeune, engraved by Trière",
+  "year": "1787",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Tri%C3%A8re_-_Moreau.jpg"
+ },
+ "candide-full/10": {
+  "file": "candide-full-10.jpg",
+  "caption": "The old woman's tale (chapter 11)",
+  "artist": "Jean-Michel Moreau le Jeune, engraved by Villerey",
+  "year": "1801",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Candide_Moreau_b_V.jpg"
+ },
+ "candide-full/18": {
+  "file": "candide-full-18.jpg",
+  "caption": "“This is the price of the sugar you eat in Europe” (chapter 19)",
+  "artist": "Jean-Michel Moreau le Jeune, engraved by Baquoy",
+  "year": "1787",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Baquoy_-_Moreau.jpg"
+ },
+ "candide-full/28": {
+  "file": "candide-full-28.jpg",
+  "caption": "Candide meets Cunégonde again at Constantinople (chapter 29)",
+  "artist": "Jean-Michel Moreau le Jeune, engraved by Delignon",
+  "year": "1787",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Candide_-_Delignon_-_Moreau.jpg"
+ },
+ "lafontaine-fables/0": {
+  "file": "lafontaine-fables-0.jpg",
+  "caption": "La Cigale et la Fourmi, from Oudry's illustrated edition",
+  "artist": "After Jean-Baptiste Oudry, engraved by Sornique",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:J.-B._Oudry_-Fables_de_La_Fontaine-_la_cigale_et_la_fourmi.jpg"
+ },
+ "lafontaine-fables/1": {
+  "file": "lafontaine-fables-1.jpg",
+  "caption": "Le Corbeau et le Renard",
+  "artist": "After Jean-Baptiste Oudry, engraved by Tardieu",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tardieu-oudry_-La_Fontaine-Le_corbeau_et_le_renard.jpg"
+ },
+ "lafontaine-fables/2": {
+  "file": "lafontaine-fables-2.jpg",
+  "caption": "La Grenouille qui se veut faire aussi grosse que le Bœuf",
+  "artist": "After Jean-Baptiste Oudry, engraved by Gaillard",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gaillard-Oudry-La_Fontaine-_La_grenouille.jpg"
+ },
+ "lafontaine-fables/3": {
+  "file": "lafontaine-fables-3.jpg",
+  "caption": "Le Rat de ville et le Rat des champs",
+  "artist": "After Jean-Baptiste Oudry, engraved by Ouvrier",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ouvrier-Oudry-La_Fontaine-Le_rat_des_villes_et_le_rat_des_champs.jpg"
+ },
+ "lafontaine-fables/4": {
+  "file": "lafontaine-fables-4.jpg",
+  "caption": "Le Loup et l'Agneau (painting)",
+  "artist": "Jean-Baptiste Oudry",
+  "year": "1740s",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Oudry_-_Le_loup_et_l%27agneau.jpg"
+ },
+ "lafontaine-fables-2/0": {
+  "file": "lafontaine-fables-2-0.jpg",
+  "caption": "Le Chêne et le Roseau",
+  "artist": "After Jean-Baptiste Oudry, engraved by Tardieu",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tardieu-Oudry-La_Fontaine-Le_ch%C3%AAne_et_le_roseau.jpg"
+ },
+ "lafontaine-fables-2/1": {
+  "file": "lafontaine-fables-2-1.jpg",
+  "caption": "Le Lion et le Rat",
+  "artist": "After Jean-Baptiste Oudry, engraved by Legrand",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Legrand-Oury-La_Fontaine-Le_lion_et_le_rat.jpg"
+ },
+ "lafontaine-fables-2/2": {
+  "file": "lafontaine-fables-2-2.jpg",
+  "caption": "Le Renard et la Cigogne",
+  "artist": "After Jean-Baptiste Oudry, engraved by Aubert",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aubert-Oudry-La_Fontaine-Le_renard_et_la_cigogne.jpg"
+ },
+ "lafontaine-fables-2/3": {
+  "file": "lafontaine-fables-2-3.jpg",
+  "caption": "Le Lièvre et la Tortue",
+  "artist": "After Jean-Baptiste Oudry, engraved by Chedel",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Chedel-Oudry-La_Fontaine-Le_li%C3%A8vre_et_la_tortue.jpg"
+ },
+ "lafontaine-fables-2/4": {
+  "file": "lafontaine-fables-2-4.jpg",
+  "caption": "La Laitière et le Pot au lait",
+  "artist": "After Jean-Baptiste Oudry, engraved by Ryland",
+  "year": "1755–59",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ryland-Oudry-La_Fontaine-La_laiti%C3%A8re_et_le_pot_au_lait.jpg"
+ },
+ "perrault-chaperon/0": {
+  "file": "perrault-chaperon-0.jpg",
+  "caption": "Le petit Chaperon rouge et le loup",
+  "artist": "Gustave Doré",
+  "year": "1862",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:GustaveDore_She_was_astonished_to_see_how_her_grandmother_looked.1.jpg"
+ },
+ "perrault-cendrillon/0": {
+  "file": "perrault-cendrillon-0.jpg",
+  "caption": "Cendrillon, from Doré's illustrations of Perrault",
+  "artist": "Gustave Doré",
+  "year": "1862",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cinderella_by_Gustav_Dore_(136548285).jpg"
+ },
+ "perrault-fees/0": {
+  "file": "perrault-fees-0.jpg",
+  "caption": "Les Fées, from Doré's illustrations of Perrault",
+  "artist": "Gustave Doré",
+  "year": "1862",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Les_F%C3%A9es_Gustav_Dor%C3%A9_illustration_for_Charles_Perrault_-_Il_libro_delle_fate,_Longanesi,_Milano,_1891.jpg"
+ },
+ "beaumont-belle/0": {
+  "file": "beaumont-belle-0.jpg",
+  "caption": "From Walter Crane's picture book of the tale (English edition)",
+  "artist": "Walter Crane",
+  "year": "1874",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Beauty_and_the_Beast-1874-0012.jpg"
+ },
+ "grimm-maerchen/0": {
+  "file": "grimm-maerchen-0.jpg",
+  "caption": "Rotkäppchen",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Rotk%C3%A4ppchen.jpg"
+ },
+ "grimm-maerchen/2": {
+  "file": "grimm-maerchen-2.jpg",
+  "caption": "Hänsel und Gretel",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_H%C3%A4nsel_und_Gretel.jpg"
+ },
+ "grimm-maerchen-2/0": {
+  "file": "grimm-maerchen-2-0.jpg",
+  "caption": "Der Wolf und die sieben jungen Geißlein",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Der_Wolf_und_die_sieben_jungen_Gei%C3%9Flein.jpg"
+ },
+ "grimm-maerchen-2/1": {
+  "file": "grimm-maerchen-2-1.jpg",
+  "caption": "Frau Holle",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Frau_Holle.jpg"
+ },
+ "grimm-maerchen-2/2": {
+  "file": "grimm-maerchen-2-2.jpg",
+  "caption": "Dornröschen",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Dornr%C3%B6schen.jpg"
+ },
+ "grimm-kurz/1": {
+  "file": "grimm-kurz-1.jpg",
+  "caption": "Die Sterntaler",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Die_Sterntaler.jpg"
+ },
+ "esope-fables/0": {
+  "file": "esope-fables-0.jpg",
+  "caption": "Le Renard et les Raisins",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham_03.jpg"
+ },
+ "esope-fables/1": {
+  "file": "esope-fables-1.jpg",
+  "caption": "La Tortue et le Lièvre",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tortoise_and_hare_rackham.jpg"
+ },
+ "esope-fables/3": {
+  "file": "esope-fables-3.jpg",
+  "caption": "La Cigale et les Fourmis",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham_35.jpg"
+ },
+ "esope-fables/9": {
+  "file": "esope-fables-9.jpg",
+  "caption": "Le Chien qui porte de la viande",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham_20.jpg"
+ },
+ "esope-fables-2/3": {
+  "file": "esope-fables-2-3.jpg",
+  "caption": "Le Loup et le Héron",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-173.jpg"
+ },
+ "esope-fables-2/7": {
+  "file": "esope-fables-2-7.jpg",
+  "caption": "Le Cheval et l’Âne",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham-21.jpg"
+ },
+ "montaigne-au-lecteur/0": {
+  "file": "montaigne-au-lecteur-0.jpg",
+  "caption": "Michel de Montaigne, two years before the Essais appeared",
+  "artist": "Anonymous, after Dumonstier",
+  "year": "1578",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Montaigne-Dumonstier.jpg"
+ },
+ "claudius-abendlied/0": {
+  "file": "claudius-abendlied-0.jpg",
+  "caption": "Moonrise over the Sea, a German evening landscape of the same era",
+  "artist": "Caspar David Friedrich",
+  "year": "1822",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg"
+ },
+ "kinderlieder-fr/0": {
+  "file": "kinderlieder-fr-0.jpg",
+  "caption": "Pierrot, the moonlit figure of “Au clair de la lune”",
+  "artist": "Jean-Antoine Watteau",
+  "year": "c. 1718–19",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jean-Antoine_Watteau_-_Pierrot,_dit_autrefois_Gilles.jpg"
+ },
+ "hebel-kannitverstan/0": {
+  "file": "hebel-kannitverstan-0.jpg",
+  "caption": "The town hall on the Dam, Amsterdam, where the story is set",
+  "artist": "Unknown printmaker (Rijksmuseum)",
+  "year": "c. 1760–1800",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_stadhuis_op_de_Dam_te_Amsterdam_Civilis_Consilu_Basilica_Amstellodami_So.e_Vue_D%27Optique_R%C3%A9presentant_L%27Hotel_de_Ville_d%27Amsterdam_(titel_op_object),_RP-P-2015-5-6-4.jpg"
+ }
+}

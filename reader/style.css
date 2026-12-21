@@ -309,3 +309,20 @@ table.sources td { color: var(--margin-ink); }
 .margin .report { margin: 0.5rem 0 0; font-size: 0.82rem; }
 .margin .report a { color: var(--margin-ink); }
 .site-foot .foot-links { margin: 0 0 0.4rem; }
+
+.plate { margin: 0.25rem 0 1rem; max-width: 36rem; }
+.plate img { display: block; max-width: 100%; max-height: 22rem; width: auto; height: auto; border-radius: 3px; box-shadow: 0 1px 6px rgba(0,0,0,0.18); }
+.plate figcaption { color: var(--margin-ink); font-size: 0.85rem; margin-top: 0.4rem; line-height: 1.4; }
+
+/* English beside the text: under each paragraph or stanza, quieter than the original */
+.pair { margin: 0 0 1.4em; }
+.pair > p, .pair > .stanza { margin-bottom: 0.35em; }
+.page .en {
+  font-family: var(--sans, system-ui, sans-serif); font-size: calc(0.95rem * var(--scale)); line-height: 1.5;
+  color: var(--margin-ink); border-left: 2px solid var(--rule); padding: 0.1em 0 0.1em 0.75em; hyphens: manual;
+}
+.page.poem .en { font-size: calc(0.95rem * var(--scale)); line-height: 1.55; }
+.en-note { color: var(--margin-ink); font-size: 0.85rem; margin: 0.25rem 0 0; }
+.margin .sentence-en { margin: 0.75rem 0; }
+.margin .sentence-en summary { cursor: pointer; color: var(--verdigris, inherit); }
+.margin .sentence-en .en { margin-top: 0.4rem; color: var(--margin-ink); line-height: 1.5; }
