@@ -88,5 +88,21 @@
  "hebel-kannitverstan": {
   "source": "Wikisource, Schatzkästlein des rheinischen Hausfreundes (1811)",
   "url": "https://de.wikisource.org/wiki/Kannitverstan"
+ },
+ "esope-fables": {
+  "source": "Wikisource, Fables d’Ésope, translated by Émile Chambry (Les Belles Lettres, 1927)",
+  "url": "https://fr.wikisource.org/wiki/Fables_d%E2%80%99%C3%89sope_(trad._Chambry,_1927)"
+ },
+ "esope-fables-2": {
+  "source": "Wikisource, Fables d’Ésope, translated by Émile Chambry (Les Belles Lettres, 1927)",
+  "url": "https://fr.wikisource.org/wiki/Fables_d%E2%80%99%C3%89sope_(trad._Chambry,_1927)"
+ },
+ "hey-fabeln-2": {
+  "source": "Wikisource, Fünfzig Fabeln für Kinder (1920 printing)",
+  "url": "https://de.wikisource.org/wiki/Fünfzig_Fabeln_für_Kinder"
+ },
+ "grimm-kurz-2": {
+  "source": "Wikisource, Kinder- und Hausmärchen (1857)",
+  "url": "https://de.wikisource.org/wiki/Der_alte_Gro%C3%9Fvater_und_der_Enkel_(1857)"
  }
 }

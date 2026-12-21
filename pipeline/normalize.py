@@ -79,6 +79,8 @@ DE_VARIANTS: Dict[str, str] = {
     "seyen": "seien", "dieß": "dies", "reichthümer": "reichtümer", "wehmüthiges": "wehmütiges",
     "vermeynten": "vermeinten", "solcherley": "solcherlei", "lezten": "letzten", "lezte": "letzte",
     "todtenkleid": "totenkleid", "waaren": "waren", "rauhen": "rauen", "rauh": "rau",
+    "fiengen": "fingen", "vergiengen": "vergingen", "gethan": "getan", "todtenbettchen": "totenbettchen",
+    "secunden": "sekunden", "secunde": "sekunde", "nüßchen": "nüsschen", "munterm": "munterem",
 }
 
 # Poetic elisions and contractions. Keys use a straight apostrophe; lookups fold

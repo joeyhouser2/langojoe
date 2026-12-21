@@ -28,7 +28,9 @@ The hosted site leaves out the excerpts and pastiches except Montaigne, and name
 | French | German |
 |---|---|
 | *Chansons enfantines*: seven traditional songs, from *Au clair de la lune* to *Savez-vous planter les choux* (A1) | Hey, *Fabeln für Kinder*, 10 rhymed fables (1833, A1) |
-| | Grimm, *Der süße Brei*, *Die Sterntaler* (1857 text, A1) |
+| Ésope, twelve fables in Chambry's prose translation, from *Le Renard et les Raisins* to *Le Laboureur et ses Enfants* (1927, A1) | Grimm, *Der süße Brei*, *Die Sterntaler* (1857 text, A1) |
+| Ésope, twelve more, from *Le Loup et le Chien* to *La Grenouille médecin et le Renard* (1927, A1) | Hey, *Fabeln für Kinder*, 10 more rhymed fables (1833, A1) |
+| | Grimm, *Der alte Großvater und der Enkel*, *Der goldene Schlüssel*, *Das eigensinnige Kind*, *Das Hirtenbüblein* (1857 text, A1) |
 | Ronsard, *Mignonne, allons voir si la rose* (1550, verse, B1) | Lessing, *Fabeln*, 12 fables (1759, B1) |
 | La Fontaine, *Fables*, five from Book I (1668, verse, B1) | Goethe, *Heidenröslein*, *Wandrers Nachtlied*, *Ein Gleiches* (1771 to 1780, verse, A2) |
 | Perrault, *Le petit Chaperon rouge* (1697, A2) | Claudius, *Abendlied* (1779, verse, B1) |
@@ -39,7 +41,7 @@ The hosted site leaves out the excerpts and pastiches except Montaigne, and name
 
 Ronsard, La Fontaine and the German texts keep their period spelling; Perrault is in the 1902
 edition's modern spelling. Sources: Project Gutenberg (La Fontaine, Lessing, Grimm) and Wikisource
-(Perrault, Ronsard, Goethe, Claudius, Hey, the short Grimm tales, the songs, from Weckerlin 1870
+(Perrault, Ronsard, Goethe, Claudius, Hey, the short Grimm tales, Ésope in Émile Chambry's 1927 translation, the songs, from Weckerlin 1870
 and *Chansons populaires enfantines*). *Frère Jacques* was typed from the traditional text because
 the Wikisource edition has its words only inside the score. In Hey's fables the speaker
 abbreviations (Kn., V.) are written out (Knabe:, Vogel:). The full works and the new classics have model-selected word

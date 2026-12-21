@@ -15,6 +15,10 @@
     "lafontaine-fables": ["fable", "fables"],
     "lafontaine-fables-2": ["fable", "fables"],
     "hey-fabeln": ["fable", "fables"],
-    "kinderlieder-fr": ["song", "songs"]
+    "kinderlieder-fr": ["song", "songs"],
+    "esope-fables": ["fable", "fables"],
+    "esope-fables-2": ["fable", "fables"],
+    "hey-fabeln-2": ["fable", "fables"],
+    "grimm-kurz-2": ["tale", "tales"]
   }
 }

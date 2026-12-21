@@ -155,6 +155,34 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
+      "id": "hey-fabeln-2",
+      "title": "Fabeln für Kinder (Fortsetzung)",
+      "author": "Wilhelm Hey",
+      "lang": "de",
+      "year": 1833,
+      "era": "historical",
+      "form": "poem",
+      "level": "A1",
+      "file": "hey-fabeln-2.json",
+      "chapters": 10,
+      "words": 778,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "grimm-kurz-2",
+      "title": "Vier kurze Märchen: Der alte Großvater und der Enkel, Der goldene Schlüssel, Das eigensinnige Kind, Das Hirtenbüblein",
+      "author": "Brüder Grimm",
+      "lang": "de",
+      "year": 1857,
+      "era": "historical",
+      "form": "prose",
+      "level": "A1",
+      "file": "grimm-kurz-2.json",
+      "chapters": 4,
+      "words": 818,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "grimm-kurz",
       "title": "Zwei kurze Märchen: Der süße Brei, Die Sterntaler",
       "author": "Brüder Grimm",
@@ -335,6 +363,34 @@
       "chapters": 1,
       "words": 28,
       "annotation": "hand-annotated sample, senses:rules+hand"
+    },
+    {
+      "id": "esope-fables",
+      "title": "Fables d’Ésope (choix)",
+      "author": "Ésope, trad. Émile Chambry",
+      "lang": "fr",
+      "year": 1927,
+      "era": "modern",
+      "form": "prose",
+      "level": "A1",
+      "file": "esope-fables.json",
+      "chapters": 12,
+      "words": 1267,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "esope-fables-2",
+      "title": "Fables d’Ésope (suite)",
+      "author": "Ésope, trad. Émile Chambry",
+      "lang": "fr",
+      "year": 1927,
+      "era": "modern",
+      "form": "prose",
+      "level": "A1",
+      "file": "esope-fables-2.json",
+      "chapters": 12,
+      "words": 1053,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     }
   ]
 }
