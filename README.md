@@ -215,6 +215,28 @@ Add `--form poem` to `process_text`:
 * Review cards show the verse line.
 * Use `--chapter-pattern` to split an anthology into poems at their title lines.
 
+## English translations
+
+Texts with a file in `data/translations/` get a **Show English** switch in the reader (off by
+default), which puts an English version under each paragraph or stanza, and the word panel gets
+**Translate this sentence**. The English is a machine translation made for this site by a local
+model, a help for when you are stuck, not a literary version.
+
+    python -m pipeline.translate data/texts/esope-fables.json --backend local --model qwen3.8:27b
+
+Sentences (whole stanzas in verse) go to the model in small batches; answers are cached in
+`data/cache/translations.jsonl`, so a rerun only asks for what is missing. Each paragraph is
+stored with a hash of its words, and the site build leaves out English whose paragraph has
+since changed.
+
+## Pictures
+
+`python tools/fetch_art.py` downloads the chapter pictures listed in its table from Wikimedia
+Commons, keeping only files marked public domain or CC0. It saves 900 px copies in `reader/art/`
+and writes `art.json`; the reader shows each picture under its chapter title with artist, year
+and licence, and the Sources page lists them all. Commons rate-limits downloads, so run it again
+later to fetch any it reports as failed.
+
 ## Adding a real text
 
 You need two things once per language: a dictionary and (recommended) a tagger.

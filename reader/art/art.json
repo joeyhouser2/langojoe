@@ -239,6 +239,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Rotk%C3%A4ppchen.jpg"
  },
+ "grimm-maerchen/1": {
+  "file": "grimm-maerchen-1.jpg",
+  "caption": "Die Bremer Stadtmusikanten",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Die_Bremer_Stadtmusikanten.jpg"
+ },
  "grimm-maerchen/2": {
   "file": "grimm-maerchen-2.jpg",
   "caption": "Hänsel und Gretel",
@@ -271,6 +279,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Dornr%C3%B6schen.jpg"
  },
+ "grimm-kurz/0": {
+  "file": "grimm-kurz-0.jpg",
+  "caption": "Der süße Brei",
+  "artist": "Otto Ubbelohde",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Der_s%C3%BC%C3%9Fe_Brei.jpg"
+ },
  "grimm-kurz/1": {
   "file": "grimm-kurz-1.jpg",
   "caption": "Die Sterntaler",
@@ -302,6 +318,14 @@
   "year": "1912",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham_35.jpg"
+ },
+ "esope-fables/7": {
+  "file": "esope-fables-7.jpg",
+  "caption": "Borée et le Soleil",
+  "artist": "Arthur Rackham",
+  "year": "1912",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fable-Esope-Rackham_06.jpg"
  },
  "esope-fables/9": {
   "file": "esope-fables-9.jpg",
