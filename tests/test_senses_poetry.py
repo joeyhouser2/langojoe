@@ -385,6 +385,15 @@ class LLMTests(unittest.TestCase):
         groups = llm_senses.group_passages(llm_senses.build_passages(t), max_items=2)
         self.assertEqual([sum(len(p.items) for p in g) for g in groups], [2, 1])
 
+    def test_very_long_passage_is_split_but_keeps_its_context(self):
+        p = llm_senses.build_passages(llm_text())[0]
+        long = llm_senses.Passage(p.para, p.a, p.b, [p.items[0]] * 9)
+        groups = llm_senses.group_passages([long], max_items=2)
+        self.assertEqual([sum(len(q.items) for q in g) for g in groups], [4, 4, 1])
+        self.assertTrue(all((q.a, q.b) == (p.a, p.b) for g in groups for q in g))
+        whole = llm_senses.Passage(p.para, p.a, p.b, [p.items[0]] * 8)
+        self.assertEqual(len(llm_senses.group_passages([whole], max_items=2)), 1)
+
     def test_client_requires_api_key(self):
         import os
         old = os.environ.pop("ANTHROPIC_API_KEY", None)

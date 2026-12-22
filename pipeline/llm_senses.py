@@ -189,11 +189,22 @@ def build_passages(text: Dict[str, Any], include_pos=DEFAULT_POS) -> List[Passag
     return out
 
 
+def split_long(p: Passage, max_items: int) -> List[Passage]:
+    """Ask about a very long passage in several requests, each with the whole passage as context.
+
+    A La Fontaine fable can be a single stanza with 90 words to decide; in one request the candidate
+    senses overflow a local model's context. Passages up to 4 * max_items words stay whole."""
+    if len(p.items) <= 4 * max_items:
+        return [p]
+    size = 2 * max_items
+    return [Passage(p.para, p.a, p.b, p.items[i:i + size]) for i in range(0, len(p.items), size)]
+
+
 def group_passages(passages: List[Passage], max_items: int = 25) -> List[List[Passage]]:
     groups: List[List[Passage]] = []
     cur: List[Passage] = []
     count = 0
-    for p in passages:
+    for p in (part for whole in passages for part in split_long(whole, max_items)):
         if cur and count + len(p.items) > max_items:
             groups.append(cur)
             cur, count = [], 0
