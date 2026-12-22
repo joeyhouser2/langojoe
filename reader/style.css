@@ -347,3 +347,22 @@ table.sources td { color: var(--margin-ink); }
 .margin .sentence-en { margin: 0.75rem 0; }
 .margin .sentence-en summary { cursor: pointer; color: var(--verdigris, inherit); }
 .margin .sentence-en .en { margin-top: 0.4rem; color: var(--margin-ink); line-height: 1.5; }
+
+/* ---- listen mode ---- */
+a.btn { text-decoration: none; display: inline-block; }
+.listen-page { max-width: 46rem; margin: 2rem 0 3rem; }
+.listen-page h1 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin: 0; }
+.listen-page .by { color: var(--margin-ink); margin: 0.15rem 0 1.5rem; }
+.listen-now { min-height: 13rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.listen-src { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.45; margin: 0; white-space: pre-line; }
+.listen-en { color: var(--margin-ink); font-size: 1.15rem; line-height: 1.5; margin: 1rem 0 0; white-space: pre-line; }
+.listen-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1.25rem 0 0.25rem; }
+.listen-buttons .btn { font-size: 1.05rem; padding: 0.6rem 1.2rem; }
+.listen-play { min-width: 7rem; }
+.listen-count, .listen-note { color: var(--margin-ink); font-size: 0.92rem; }
+.listen-count { margin: 0; }
+.listen-options { margin: 0.75rem 0 1rem; }
+.listen-options select { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.4rem; }
+.listen-all summary { cursor: pointer; }
+.listen-all li button { font: inherit; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); background: none; border: 0; padding: 0.25rem 0.4rem; text-align: left; cursor: pointer; white-space: pre-line; border-radius: 4px; }
+.listen-all li.on button { background: var(--ochre-wash); }

@@ -168,7 +168,8 @@ def _unit_ranges(para: List[dict], poem: bool) -> List[Tuple[int, int]]:
     return ranges
 
 
-def build_passages(text: Dict[str, Any], include_pos=DEFAULT_POS) -> List[Passage]:
+def build_passages(text: Dict[str, Any], include_pos=DEFAULT_POS, only: Optional[set] = None) -> List[Passage]:
+    """`only`: ids of the token dicts to ask about (default: all)."""
     poem = text.get("form") == "poem"
     lexicon = text["lexicon"]
     out: List[Passage] = []
@@ -178,6 +179,8 @@ def build_passages(text: Dict[str, Any], include_pos=DEFAULT_POS) -> List[Passag
                 items = []
                 for i in range(a, b):
                     tok = para[i]
+                    if only is not None and id(tok) not in only:
+                        continue
                     if tok.get("p") in NON_LEXICAL or tok.get("parts") or tok["p"] not in include_pos:
                         continue
                     senses = senses_of(lexicon.get(f"{tok['l']}|{tok['p']}"))
@@ -364,11 +367,11 @@ def annotate_with_llm(
     model: str = DEFAULT_MODEL, include_pos=DEFAULT_POS, max_items: int = 25,
     dry_run: bool = False, log: Callable[[str], None] = print,
     allow_gloss: bool = True, as_object: bool = False, protect_rules: bool = False,
-    votes: int = 1,
+    votes: int = 1, only: Optional[set] = None,
 ) -> Dict[str, int]:
     """Ask the model to choose senses. With votes > 1 an answer needs every vote to agree."""
     votes = max(1, votes)
-    groups = group_passages(build_passages(text, include_pos), max_items)
+    groups = group_passages(build_passages(text, include_pos, only), max_items)
     stats = {"groups": len(groups), "items": sum(len(p.items) for g in groups for p in g),
              "requests": len(groups) * votes, "calls": 0, "cached": 0, "failed": 0,
              "applied": 0, "kept_rules": 0, "abstained": 0, "chars": 0}

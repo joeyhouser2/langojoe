@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import llm_senses, senses
+from . import corrections, llm_senses, senses
 from .analyze import CONTRACTIONS, Analyzer, make_analyzer
 from .library import update_manifest, write_text
 from .lexicon import Lexicon
@@ -214,13 +214,16 @@ def process(
             if not lines:
                 continue
             toks = _process_unit(lines, lang, era, analyzer, variants, poetic, known)
-            for t in toks:
-                for part in t.get("parts") or [t]:
-                    if wants_lexicon_entry(part.get("l", ""), part.get("p", "")):
-                        keys.add((part["l"], part["p"]))
             paragraphs.append(toks)
         if paragraphs:
             chapters.append({"title": ch_title, "paragraphs": paragraphs})
+
+    corrections.apply({"id": text_id, "lang": lang, "chapters": chapters}, lexicon, corrections.load())
+    for ch in chapters:
+        for t in (t for para in ch["paragraphs"] for t in para):
+            for part in t.get("parts") or [t]:
+                if wants_lexicon_entry(part.get("l", ""), part.get("p", "")):
+                    keys.add((part["l"], part["p"]))
 
     entries: Dict[str, Any] = {}
     for lemma, pos in sorted(keys):

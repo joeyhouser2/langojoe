@@ -1,7 +1,7 @@
 // Read aloud with the browser's own voices (Web Speech API). Nothing is sent to
 // a server by this code; some browsers use online voices of their own.
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
-const LOCALES = { fr: "fr-FR", de: "de-DE" };
+const LOCALES = { fr: "fr-FR", de: "de-DE", en: "en-US" };
 
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== "undefined";
 
@@ -50,6 +50,25 @@ export function speak(passages, lang, { rate = 0.9, onStep, onEnd } = {}) {
     u.rate = rate;
     if (onStep) u.onstart = live(() => onStep(i));
     if (i === list.length - 1 && onEnd) { u.onend = live(onEnd); u.onerror = live(onEnd); }
+    synth.speak(u);
+  });
+}
+
+// Say one short text; resolves true when it has been spoken, false when stopped or refused.
+// Some browsers lose the end event, so a generous timer keeps a listener from getting stuck.
+export function say(text, lang, { rate = 0.9 } = {}) {
+  if (!canSpeak()) return Promise.resolve(false);
+  const mine = run;
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LOCALES[lang] || lang;
+    const voice = voiceFor(lang);
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    const timer = setTimeout(() => done(true), 6000 + (text.length * 200) / rate);
+    const done = (ok) => { clearTimeout(timer); resolve(ok && mine === run); };
+    u.onend = () => done(true);
+    u.onerror = () => done(false);
     synth.speak(u);
   });
 }

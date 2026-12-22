@@ -4,6 +4,7 @@ import { describeFeats, posLabel } from "./morph.js";
 import { senseView, summaryGloss, alsoGlosses } from "./senses.js";
 import * as A from "./audio.js";
 import { ancientRoots } from "./roots.js";
+import * as L from "./listen.js";
 
 const VOCAB_KEY = "langojoe.vocab.v1";
 const PREFS_KEY = "langojoe.prefs.v1";
@@ -509,6 +510,7 @@ async function renderReader(id, chapterIndex) {
 
   const controls = h("div", { class: "controls" },
     readButton,
+    A.canSpeak() ? h("a", { class: "btn", href: `#/listen/${id}/${ci}` }, "Listen mode") : null,
     chapter.en ? h("label", {},
       h("input", { type: "checkbox", checked: prefs.english, onchange: (e) => { prefs.english = e.target.checked; savePrefs(); renderReader(id, ci); } }),
       "Show English") : null,
@@ -736,6 +738,8 @@ function renderWords(lang) {
       h("h1", {}, `My ${name} words`),
       h("p", { class: "words-switch" }, ...otherLang.map((l) => h("a", { href: `#/words/${l}` }, `${LANG_REVIEW[l]} words →`)))),
     counts,
+    A.canSpeak() && V.wordCounts(vocab, lang).learning
+      ? h("p", {}, h("a", { class: "btn", href: `#/listen/words/${lang}` }, "Listen to the words you are learning")) : null,
     h("div", { class: "word-tools" }, search, h("span", { class: "word-filter" }, ...filterButtons)),
     list, more,
     h("div", { class: "backup" },
@@ -747,6 +751,140 @@ function renderWords(lang) {
         fileInput),
       flash)));
   draw();
+}
+
+/* ------------------------------------------------------------------ listen */
+let stopListening = () => {};
+let listenOn = false; // carry on playing when one chapter leads to the next
+
+// Hands-free listening: each sentence (couplet in verse) in the original, in English, then again slowly.
+async function renderListen(id, where) {
+  const opts = prefs.listen = Object.assign({}, L.LISTEN_DEFAULTS, prefs.listen);
+  const words = id === "words";
+  let lang = where, title, sub, list, back, next = null;
+  if (words) {
+    list = L.wordPassages(V.wordList(vocab, lang, { status: "learning" }));
+    title = `${LANG_REVIEW[lang]} words you are learning`;
+    sub = `${list.length} ${list.length === 1 ? "word" : "words"}`;
+    back = h("a", { href: `#/words/${lang}` }, "Back to My words");
+  } else {
+    const text = await getText(id);
+    const ci = Math.min(Math.max(where, 0), text.chapters.length - 1);
+    const chapter = await getChapter(id, text, ci);
+    lang = text.lang;
+    lastLang = lang;
+    list = L.passages(chapter, text.form);
+    title = text.title;
+    sub = `${text.author}. ${chapter.title}.`;
+    back = h("a", { href: `#/read/${id}/${ci}` }, "Read this text");
+    if (ci + 1 < text.chapters.length) next = `#/listen/${id}/${ci + 1}`;
+  }
+  const saveOpts = () => { prefs.listen = opts; savePrefs(); };
+  let at = 0, playing = false, turn = 0, lock = null;
+
+  const now = h("div", { class: "listen-now", "aria-live": "off" });
+  const count = h("p", { class: "listen-count" });
+  const playButton = h("button", { type: "button", class: "btn primary listen-play", onclick: () => (playing ? pause() : play()) }, "Play");
+  const rows = list.map((p, i) => h("li", {}, h("button", { type: "button", lang, onclick: () => go(i, true) }, p.src)));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function show() {
+    const p = list[at];
+    fill(now,
+      h("p", { class: "listen-src", lang }, p.src),
+      p.en ? h("p", { class: "listen-en", lang: "en" }, p.en) : null);
+    count.textContent = `${at + 1} of ${list.length}`;
+    rows.forEach((r, i) => r.classList.toggle("on", i === at));
+    playButton.textContent = playing ? "Pause" : "Play";
+  }
+  // Keep the screen on while playing: phones silence browser voices when they lock.
+  async function holdScreen(on) {
+    try {
+      if (on && !lock && navigator.wakeLock) lock = await navigator.wakeLock.request("screen");
+      if (!playing && lock) { const l = lock; lock = null; await l.release(); }
+    } catch { lock = null; }
+  }
+  function halt() { turn++; playing = false; A.stop(); holdScreen(false); }
+  function pause() { halt(); listenOn = false; show(); }
+  function go(i, start) {
+    const on = start || playing;
+    halt();
+    at = Math.min(Math.max(i, 0), list.length - 1);
+    if (on) play(); else show();
+  }
+  async function play() {
+    const mine = ++turn;
+    const live = () => mine === turn;
+    fill(flash);
+    playing = true;
+    show();
+    holdScreen(true);
+    while (live()) {
+      const said = L.steps(list[at], lang, opts);
+      for (const [n, s] of said.entries()) {
+        if (n) await wait(400);
+        for (const piece of L.pieces(s.text)) {
+          if (!live()) return;
+          if (!(await A.say(piece, s.lang, { rate: s.rate }))) {
+            if (live()) { pause(); fill(flash, "This browser could not speak just now. Press Play to try again."); }
+            return;
+          }
+        }
+      }
+      if (!live()) return;
+      await wait(opts.gap * 1000);
+      if (!live()) return;
+      if (at + 1 < list.length) { at++; show(); continue; }
+      if (words) { at = 0; show(); continue; } // a word drill goes round until stopped
+      halt();
+      if (next && opts.next) { listenOn = true; location.hash = next; return; }
+      at = 0; show();
+      return;
+    }
+  }
+  stopListening = () => { halt(); stopListening = () => {}; };
+
+  const flash = h("p", { class: "flash", role: "status" });
+  const tick = (key, label) => h("label", {},
+    h("input", { type: "checkbox", checked: opts[key], onchange: (e) => { opts[key] = e.target.checked; saveOpts(); } }), label);
+  const pick = (key, label, choices) => h("label", {}, label,
+    h("select", { onchange: (e) => { opts[key] = +e.target.value; saveOpts(); } },
+      choices.map(([v, name]) => h("option", { value: String(v), selected: opts[key] === v }, name))));
+  const voiceNote = h("p", { class: "listen-note" });
+  const checkVoices = () => {
+    const missing = [lang, "en"].filter((l) => !A.hasVoice(l)).map((l) => (l === "en" ? "English" : LANG_REVIEW[l]));
+    voiceNote.textContent = missing.length
+      ? `This device has no ${missing.join(" or ")} voice, so it will be read with the wrong accent. You can add voices in your system's language or text-to-speech settings.`
+      : "";
+  };
+
+  const shell = (...body) => fill(root, topBar(), h("section", { class: "listen-page" },
+    h("h1", { lang: words ? null : lang }, title), h("p", { class: "by" }, sub), ...body));
+  if (!A.canSpeak() || !list.length) {
+    shell(h("p", {}, A.canSpeak() ? "Nothing to listen to here yet. Mark some words as Learning while you read." : "This browser cannot read aloud."), h("p", {}, back));
+    return;
+  }
+  shell(
+    now,
+    h("div", { class: "listen-buttons" },
+      h("button", { type: "button", class: "btn", onclick: () => go(at - 1) }, "Back"),
+      playButton,
+      h("button", { type: "button", class: "btn", onclick: () => go(at + 1) }, "Next"),
+      count),
+    flash, voiceNote,
+    h("div", { class: "controls listen-options" },
+      tick("english", "Say the English"),
+      tick("repeat", "Repeat slowly"),
+      next ? tick("next", "Go on to the next part") : null,
+      pick("rate", "Speed ", [[0.6, "Very slow"], [0.7, "Slow"], [0.85, "Normal"], [1, "Fast"]]),
+      pick("gap", "Pause ", [[0.5, "Short"], [1, "Normal"], [3, "Long, to repeat aloud"]])),
+    h("p", { class: "listen-note" }, "Keep this page open while you listen: phones usually stop browser voices when the screen locks, so the screen stays on while it plays."),
+    h("p", {}, back),
+    h("details", { class: "listen-all" }, h("summary", {}, words ? "All words" : "Full text"), h("ol", {}, rows)));
+  show();
+  checkVoices();
+  A.onVoices(checkVoices);
+  if (listenOn) { listenOn = false; play(); }
 }
 
 /* ------------------------------------------------------------------- guide */
@@ -822,6 +960,8 @@ function renderGuide() {
 
     step(6, "Listen",
       p("In the panel, ", h("b", {}, "Hear word"), " says the word slowly and ", h("b", {}, "Hear sentence"), " (", h("b", {}, "Hear line"), " in a poem) reads it in context. ", h("b", {}, "Read aloud"), " above the text reads the chapter aloud, starting at the paragraph of the word you clicked and highlighting each one as it goes."),
+      p(h("b", {}, "Listen mode"), " above the text is for listening hands-free. It says each sentence in French or German, then in English, then again slowly, and goes on to the next part by itself. You can turn the English or the repeat off, change the speed, and leave a longer pause to say the sentence yourself. ",
+        h("a", { href: "#/words/fr" }, "My words"), " has the same for the words you are learning."),
       p("The voice comes from your device. If it sounds English or there is a note that no French or German voice was found, add one:"),
       h("ul", {},
         h("li", {}, h("b", {}, "Windows: "), "Settings → Time & language → Speech → Add voices."),
@@ -887,6 +1027,8 @@ async function route() {
     if (parts[0] === "read" && parts[1]) await renderReader(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0);
     else if (parts[0] === "review" && parts[1]) renderReview(parts[1]);
     else if (parts[0] === "words") renderWords(parts[1] || lastLang);
+    else if (parts[0] === "listen" && parts[1] === "words") await renderListen("words", parts[2] || lastLang);
+    else if (parts[0] === "listen" && parts[1]) await renderListen(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0);
     else if (parts[0] === "sources") await renderSources();
     else if (parts[0] === "guide") renderGuide();
     else if (parts[0] === "support") renderSupport();
@@ -895,5 +1037,5 @@ async function route() {
     showError(err);
   }
 }
-window.addEventListener("hashchange", () => { A.stop(); route(); });
+window.addEventListener("hashchange", () => { stopListening(); A.stop(); route(); });
 route();

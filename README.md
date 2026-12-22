@@ -229,6 +229,32 @@ Sentences (whole stanzas in verse) go to the model in small batches; answers are
 stored with a hash of its words, and the site build leaves out English whose paragraph has
 since changed.
 
+## Listen mode
+
+**Listen mode** above a text plays it hands-free with the browser's own voices: each sentence (two
+lines at a time in verse) in the original, then in English, then the original again more slowly.
+My words has the same for the words being learned. Nothing is recorded or sent anywhere, so the
+sound depends on the voices installed on the device, and phones usually stop it when the screen
+locks; the page keeps the screen on while it plays. The logic is in `reader/js/listen.js`.
+
+## Checking the grammar
+
+The tagger makes mistakes a learner cannot spot. Two steps correct them, and `process_text` applies
+both, so reprocessing a text keeps its corrections:
+
+* **Rules** in `pipeline/corrections.py` fix habits that are always wrong for a reader, such as the
+  French model filing *je* under *moi* and *mon* under *son*.
+* **`data/corrections.json`** holds single words. `pipeline/check_tags.py` finds candidates: it
+  looks up every reading the dictionary allows for a form and asks a local model, without showing
+  the tagger's answer, which one fits. Where it disagrees with the tagger it is asked again.
+
+      python -m pipeline.check_tags data/texts/hey-fabeln.json --model qwen3.8:27b
+      # read data/work/tag-review/hey-fabeln.json, set "ok": false on wrong suggestions, then
+      python -m pipeline.check_tags data/texts/hey-fabeln.json --accept
+      python -m pipeline.corrections data/texts/hey-fabeln.json --backend local --model qwen3.8:27b
+
+  The last step also chooses meanings for the words that changed; all others keep theirs.
+
 ## Pictures
 
 `python tools/fetch_art.py` downloads the chapter pictures listed in its table from Wikimedia

@@ -45,7 +45,7 @@ TAG_TO_FEAT = {
     "nominative": "Case=Nom", "accusative": "Case=Acc", "dative": "Case=Dat",
     "genitive": "Case=Gen", "vocative": "Case=Voc",
     "first-person": "Person=1", "second-person": "Person=2", "third-person": "Person=3",
-    "present": "Tense=Pres", "past": "Tense=Past", "imperfect": "Tense=Imp",
+    "present": "Tense=Pres", "past": "Tense=Past", "preterite": "Tense=Past", "imperfect": "Tense=Imp",
     "pluperfect": "Tense=Pqp", "future": "Tense=Fut",
     "indicative": "Mood=Ind", "subjunctive": "Mood=Sub", "imperative": "Mood=Imp",
     "conditional": "Mood=Cnd", "infinitive": "VerbForm=Inf",

@@ -5,6 +5,7 @@ import { describeFeats, posLabel, parseFeats } from "../reader/js/morph.js";
 import { senseView, summaryGloss, alsoGlosses, sensesOf } from "../reader/js/senses.js";
 import { readFileSync } from "node:fs";
 import { ancientRoots } from "../reader/js/roots.js";
+import * as L from "../reader/js/listen.js";
 
 let passed = 0;
 const test = (name, fn) => { fn(); passed++; console.log("ok  ", name); };
@@ -293,6 +294,36 @@ test("ancientRoots links Greek words to Kevilex and Latin to Lectio", () => {
   assert.deepEqual(ancientRoots("From Vulgar Latin *bellitās, from Latin bellus.").map((x) => x.word), ["bellus"]);
   assert.deepEqual(ancientRoots("From Old French arbre."), []);
   assert.deepEqual(ancientRoots(""), []);
+});
+
+test("listen mode pairs sentences and couplets with their English", () => {
+  const w = (t, sp = true, n) => ({ t, s: sp, l: t, p: "NOUN", ...(n ? { n } : {}) });
+  const br = { t: "\n", p: "BR" }, dot = { t: ".", s: true, p: "PUNCT" };
+  const prose = { paragraphs: [[w("Un", true), w("chat", false), dot, w("Il", true), w("dort", false), dot], [w("Fin", false), dot]],
+    en: [[[0, 3, "A cat."], [3, 6, "It sleeps."]], null] };
+  assert.deepEqual(L.passages(prose, "prose").map((x) => [x.src, x.en]), [["Un chat.", "A cat."], ["Il dort.", "It sleeps."], ["Fin.", null]]);
+  const verse = { paragraphs: [[w("icy", false, "ici"), br, w("deux", false), br, w("trois", false)]], en: [[[0, 5, "here\ntwo\nthree"]]] };
+  const v = L.passages(verse, "poem");
+  assert.deepEqual(v.map((x) => [x.src, x.say, x.en]), [["icy\ndeux", "ici, deux", "here\ntwo"], ["trois", "trois", "three"]]);
+  verse.en = [[[0, 5, "here\ntwo and three"]]]; // line counts differ: keep the stanza whole
+  assert.equal(L.passages(verse, "poem").length, 1);
+});
+
+test("listen mode says original, English, then the original slower", () => {
+  const o = { ...L.LISTEN_DEFAULTS, rate: 0.8 };
+  const p = { say: "Il dort.", en: "It\nsleeps." };
+  assert.deepEqual(L.steps(p, "fr", o).map((x) => [x.text, x.lang, x.rate]), [["Il dort.", "fr", 0.8], ["It sleeps.", "en", 1], ["Il dort.", "fr", 0.6]]);
+  assert.equal(L.steps(p, "fr", { ...o, english: false, repeat: false }).length, 1);
+  assert.equal(L.steps({ say: "Il dort.", en: null }, "fr", o).length, 2);
+});
+
+test("long sentences are spoken in pieces without losing words", () => {
+  const long = "Un renard affamé, voyant des grappes, ".repeat(12).trim();
+  const got = L.pieces(long);
+  assert.ok(got.length > 1 && got.every((x) => x.length <= 180));
+  assert.equal(got.join(" "), long);
+  assert.equal(L.pieces("x".repeat(400)).join("").length, 400);
+  assert.deepEqual(L.pieces("Oui."), ["Oui."]);
 });
 
 console.log(`\n${passed} tests passed`);
