@@ -218,7 +218,7 @@ Add `--form poem` to `process_text`:
 ## English translations
 
 Texts with a file in `data/translations/` get a **Show English** switch in the reader (off by
-default), which puts an English version under each paragraph or stanza, and the word panel gets
+default), which puts an English version to the right of each paragraph or line of verse (below it on phones), and the word panel gets
 **Translate this sentence**. The English is a machine translation made for this site by a local
 model, a help for when you are stuck, not a literary version.
 

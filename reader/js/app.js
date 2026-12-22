@@ -305,13 +305,22 @@ async function renderReader(id, chapterIndex) {
       if (tok.s) line.append(document.createTextNode(" "));
     });
     const enUnits = showEnglish && chapter.en[pi];
-    page.append(enUnits
-      ? h("div", { class: "pair" }, block, englishBlock(enUnits.map((u) => u[2]).join(isPoem ? "\n\n" : " ")))
-      : block);
+    const enLines = isPoem && enUnits ? enUnits.flatMap((u) => u[2].split("\n")) : [];
+    const verses = Array.from(block.children);
+    if (enLines.length && enLines.length === verses.length) {
+      // Verse: each English line sits beside its own line, so long stanzas cannot drift apart.
+      block.classList.add("lines");
+      verses.forEach((v, i) => v.after(h("span", { class: "en", lang: "en" }, enLines[i])));
+      page.append(block);
+    } else {
+      page.append(enUnits
+        ? h("div", { class: "pair" }, block, englishBlock(enUnits.map((u) => u[2]).join(isPoem ? "\n\n" : " ")))
+        : block);
+    }
   });
 
   const margin = h("aside", { class: "margin", hidden: true, "aria-live": "polite", "aria-label": "Word details" });
-  const grid = h("div", { class: "reader-grid" }, page, margin);
+  const grid = h("div", { class: "reader-grid" + (showEnglish ? " with-en" : "") }, page, margin);
   const coverageLine = h("p", { class: "coverage" });
   const flash = h("p", { class: "flash", role: "status" });
 
@@ -422,8 +431,12 @@ async function renderReader(id, chapterIndex) {
     placeMargin();
   }
 
+  // Where the word panel is a sheet along the bottom; the English column needs its place sooner.
+  // Keep in step with the same widths in style.css.
+  const isSheet = () => window.matchMedia(showEnglish ? "(max-width: 1359px)" : "(max-width: 900px)").matches;
+
   function placeMargin() {
-    if (!selected || window.matchMedia("(max-width: 900px)").matches) {
+    if (!selected || isSheet()) {
       margin.style.top = "";
       return;
     }
@@ -438,8 +451,8 @@ async function renderReader(id, chapterIndex) {
     selected = { el, para: +el.dataset.p, idx: +el.dataset.i };
     refresh();
     renderPanel();
-    // On phones the panel is a bottom sheet: keep the chosen word visible above it.
-    if (window.matchMedia("(max-width: 900px)").matches) {
+    // When the panel is a bottom sheet, keep the chosen word visible above it.
+    if (isSheet()) {
       const limit = window.innerHeight - margin.offsetHeight - 16;
       const bottom = el.getBoundingClientRect().bottom;
       if (bottom > limit) window.scrollBy({ top: bottom - limit + 24 });

@@ -314,9 +314,30 @@ table.sources td { color: var(--margin-ink); }
 .plate img { display: block; max-width: 100%; max-height: 22rem; width: auto; height: auto; border-radius: 3px; box-shadow: 0 1px 6px rgba(0,0,0,0.18); }
 .plate figcaption { color: var(--margin-ink); font-size: 0.85rem; margin-top: 0.4rem; line-height: 1.4; }
 
-/* English beside the text: under each paragraph or stanza, quieter than the original */
+/* English to the right of the text, paragraph by paragraph (verse: line by line); below it on phones */
 .pair { margin: 0 0 1.4em; }
 .pair > p, .pair > .stanza { margin-bottom: 0.35em; }
+.stanza.lines > .en { display: block; }
+@media (min-width: 701px) {
+  .with-en .page { max-width: 64rem; }
+  .pair, .stanza.lines {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 1.75rem; align-items: first baseline;
+  }
+  .pair > p, .pair > .stanza { margin-bottom: 0; }
+}
+/* Text, English and word panel only fit side by side on wide screens */
+@media (min-width: 1360px) {
+  .shell:has(.with-en) { max-width: 92rem; }
+  .with-en { max-width: none; }
+}
+@media (min-width: 901px) and (max-width: 1359px) {
+  .with-en { padding-right: 0; padding-bottom: 20rem; }
+  .with-en .margin {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto;
+    max-height: 45vh; overflow-y: auto; border-left: 0; border-top: 3px solid var(--verdigris);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15); columns: 2; column-gap: 2.5rem; padding: 1rem 2rem;
+  }
+}
 .page .en {
   font-family: var(--sans, system-ui, sans-serif); font-size: calc(0.95rem * var(--scale)); line-height: 1.5;
   color: var(--margin-ink); border-left: 2px solid var(--rule); padding: 0.1em 0 0.1em 0.75em; hyphens: manual;
