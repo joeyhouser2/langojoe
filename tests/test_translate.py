@@ -108,6 +108,28 @@ class TranslateTest(unittest.TestCase):
             index = json.loads((Path(d) / "t" / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(index["english"], "f")
 
+    def test_cut_off_answers_are_not_accepted(self):
+        source = "« Ei was, du Rotkopf,« sagte der Esel, »zieh lieber mit uns fort, wir gehen nach Bremen."
+        self.assertTrue(translate.cut_off(source, "Well, you redhead,"))
+        self.assertFalse(translate.cut_off(source, "Well, you redhead, said the donkey, come away with us to Bremen."))
+        self.assertFalse(translate.cut_off("« Hé !", "Hey"))
+
+    def test_corrected_lines_replace_only_their_unit(self):
+        with tempfile.TemporaryDirectory() as d:
+            tr, _ = translate.translate(PROSE, FakeModel(), cache=llm_senses.Cache(Path(d) / "c.jsonl"),
+                                        label="f", log=lambda *_: None)
+        h = tr["chapters"][0]["paragraphs"][0]["h"]
+        fixes = [{"h": h, "a": 3, "b": 6, "en": "It leaves."}, {"h": "gone", "a": 0, "b": 3, "en": "No."}]
+        self.assertEqual(translate.apply_fixes(tr, fixes), 1)
+        self.assertEqual([u[2] for u in tr["chapters"][0]["paragraphs"][0]["u"]], ["EN 0", "It leaves."])
+
+    def test_every_stored_fix_is_in_the_translations(self):
+        for tid, fixes in translate.load_fixes().items():
+            tr = json.loads((translate.OUT_DIR / f"{tid}.json").read_text(encoding="utf-8"))
+            have = {(p["h"], u[0], u[1]): u[2] for c in tr["chapters"] for p in c["paragraphs"] for u in p["u"]}
+            for f in fixes:
+                self.assertEqual(have.get((f["h"], f["a"], f["b"])), f["en"], tid)
+
 
 if __name__ == "__main__":
     unittest.main()

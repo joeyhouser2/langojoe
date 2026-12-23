@@ -14,6 +14,9 @@ words: when a text is reprocessed and a paragraph changes, its old translation n
 and is dropped (tools/build_site.py and the reader check it). Answers are cached in
 data/cache/translations.jsonl, so re-running costs nothing.
 
+Lines corrected by hand live in data/translation_fixes.json and are put back after every run;
+--fixes-only applies them to the stored translations without asking a model.
+
 These are machine translations meant as a crutch for learners: plain, faithful English rather
 than a literary version.
 """
@@ -32,6 +35,7 @@ from .llm_senses import LANG_NAMES, LLMError, _json_payload, _unit_ranges
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "translations"
 DEFAULT_CACHE = ROOT / "data" / "cache" / "translations.jsonl"
+FIXES = ROOT / "data" / "translation_fixes.json"
 MAX_UNITS = 8          # units per request
 MAX_CHARS = 1800       # and roughly this much source text
 
@@ -130,6 +134,29 @@ def parse(raw: str, n: int) -> Optional[List[str]]:
     return out
 
 
+def cut_off(source: str, english: str) -> bool:
+    """A model answering in JSON sometimes stops at a closing quotation mark inside the sentence."""
+    return len(source) > 25 and len(english) < 0.5 * len(source)
+
+
+def apply_fixes(tr: Dict[str, Any], fixes: List[Dict[str, Any]]) -> int:
+    """Replace units by their hand-corrected English, found by paragraph hash and token range."""
+    todo = {(f["h"], f["a"], f["b"]): f["en"] for f in fixes}
+    n = 0
+    for ch in tr["chapters"]:
+        for para in ch["paragraphs"]:
+            for unit in para["u"]:
+                en = todo.get((para["h"], unit[0], unit[1]))
+                if en is not None:
+                    unit[2] = en
+                    n += 1
+    return n
+
+
+def load_fixes(path: Path = FIXES) -> Dict[str, List[Dict[str, Any]]]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def translate(text: Dict[str, Any], client, *, cache: llm_senses.Cache, label: str,
               dry_run: bool = False, existing: Optional[Dict[str, Any]] = None,
               log=print) -> Tuple[Dict[str, Any], Dict[str, int]]:
@@ -141,20 +168,25 @@ def translate(text: Dict[str, Any], client, *, cache: llm_senses.Cache, label: s
         stats["requests"] = len(groups)
         return {}, stats
 
+    def usable(raw: str, group) -> Optional[List[str]]:
+        got = parse(raw, len(group))
+        return None if got is None or any(cut_off(it[4], en) for it, en in zip(group, got)) else got
+
     def ask(group) -> Optional[List[str]]:
         prompt = make_prompt(group, text)
         key = llm_senses.cache_key(label, SYSTEM + "\n" + prompt)
         raw = cache.get(key)
-        if raw is not None and parse(raw, len(group)) is not None:
+        got = usable(raw, group) if raw is not None else None
+        if got is not None:
             stats["cached"] += 1
-            return parse(raw, len(group))
+            return got
         try:
             raw = client(SYSTEM, prompt)
         except LLMError as exc:
             log(f"  request failed: {exc}")
             return None
         stats["requests"] += 1
-        got = parse(raw, len(group))
+        got = usable(raw, group)
         if got is not None:
             cache.put(key, raw)
         return got
@@ -205,8 +237,19 @@ def main() -> None:
     ap.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--fixes-only", action="store_true", help="only apply data/translation_fixes.json")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+
+    fixes = load_fixes()
+    if args.fixes_only:
+        for path in args.files:
+            tr = json.loads((args.out_dir / path.name).read_text(encoding="utf-8"))
+            n = apply_fixes(tr, fixes.get(tr["id"], []))
+            (args.out_dir / path.name).write_text(json.dumps(tr, ensure_ascii=False, separators=(",", ":")),
+                                                  encoding="utf-8")
+            print(f"{path.name}: {n} of {len(fixes.get(tr['id'], []))} corrected lines applied")
+        return
 
     client, label = None, "dry-run"
     if not args.dry_run:
@@ -225,6 +268,7 @@ def main() -> None:
         if args.dry_run:
             print(f"{path.name}: {stats['units']} units, {stats['requests']} requests")
             continue
+        apply_fixes(tr, fixes.get(text["id"], []))
         args.out_dir.mkdir(parents=True, exist_ok=True)
         out = args.out_dir / f"{text['id']}.json"
         out.write_text(json.dumps(tr, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

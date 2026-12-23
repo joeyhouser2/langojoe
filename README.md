@@ -229,6 +229,11 @@ Sentences (whole stanzas in verse) go to the model in small batches; answers are
 stored with a hash of its words, and the site build leaves out English whose paragraph has
 since changed.
 
+Lines corrected by hand are in `data/translation_fixes.json`. They are put back after every run;
+after editing the file, apply it with:
+
+    python -m pipeline.translate data/texts/faust-1.json --fixes-only
+
 ## Listen mode
 
 **Listen mode** above a text plays it hands-free with the browser's own voices: each sentence (two
