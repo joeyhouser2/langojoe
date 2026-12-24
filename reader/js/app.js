@@ -20,6 +20,7 @@ let library = null;
 let art = null; // illustrations above chapters: reader/art/art.json, keyed "textId/chapterIndex"
 let vocab = load(VOCAB_KEY, {});
 let resizeHandler = null;
+let notePlace = null; // set by the reader page: saves where you are, for Continue reading
 let lastLang = "fr"; // language of the last text opened, for the My words link
 let prefs = Object.assign({ modern: false, scale: 1, english: false }, load(PREFS_KEY, {}));
 
@@ -32,6 +33,23 @@ function save(key, value) {
 }
 const saveVocab = () => save(VOCAB_KEY, vocab);
 const savePrefs = () => save(PREFS_KEY, prefs);
+
+// The last text opened: { id, ci: chapter, p: paragraph at the top of the screen, part: chapter title }
+const PLACE_KEY = "langojoe.place";
+let placeTimer = null;
+window.addEventListener("scroll", () => {
+  if (placeTimer || !notePlace) return;
+  placeTimer = setTimeout(() => { placeTimer = null; if (notePlace) notePlace(); }, 400);
+}, { passive: true });
+
+function continueLink() {
+  const place = load(PLACE_KEY, null);
+  const t = place && library.texts.find((x) => x.id === place.id);
+  if (!t) return null;
+  return h("p", { class: "continue" }, "Continue reading: ",
+    h("a", { href: `#/read/${encodeURIComponent(t.id)}/${place.ci || 0}${place.p ? `/${place.p}` : ""}`, lang: t.lang }, t.title),
+    t.chapters > 1 && place.part ? [", ", h("span", { lang: t.lang }, place.part)] : null);
+}
 
 async function getJSON(url) {
   const res = await fetch(url, { cache: "no-cache" }); // revalidate: fresh after edits, cheap when hosted
@@ -127,7 +145,7 @@ function renderLibrary() {
             `${t.words} words, ${t.chapters} ${partName(t)}`,
             t.level ? h("span", { class: "level", title: "Rough reading level" }, t.level) : null))))));
 
-  fill(root, topBar(), specimen, ...blocks, siteFooter());
+  fill(root, topBar(), continueLink(), specimen, ...blocks, siteFooter());
 }
 
 // What a text's parts are called on its card: "scenes" for Faust, "fables", "tales"...
@@ -265,7 +283,7 @@ const englishBlock = (text) => h("div", { class: "en", lang: "en" },
   ...text.split("\n").flatMap((line, i) => (i ? [h("br"), line] : [line])));
 
 /* ------------------------------------------------------------------ reader */
-async function renderReader(id, chapterIndex) {
+async function renderReader(id, chapterIndex, startAt = 0) {
   if (!art) art = await getJSON("art/art.json").catch(() => ({}));
   const text = await getText(id);
   const ci = Math.min(Math.max(chapterIndex, 0), text.chapters.length - 1);
@@ -558,6 +576,14 @@ async function renderReader(id, chapterIndex) {
     grid,
     nav ? h("div", { class: "reader-head" }, nav) : null);
   refresh();
+
+  if (startAt > 0 && blocks[startAt]) blocks[startAt].scrollIntoView({ block: "start" });
+  notePlace = () => {
+    if (!page.isConnected) return;
+    const at = blocks.findIndex((b) => b.getBoundingClientRect().bottom > 80);
+    save(PLACE_KEY, { id, ci, p: at < 0 ? blocks.length - 1 : at, part: chapter.title });
+  };
+  notePlace();
 }
 
 function speakButton(label, onclick) {
@@ -942,7 +968,8 @@ function renderGuide() {
 
     step(1, "Pick a text",
       p("The ", h("a", { href: "#/" }, "library"), " lists every text by language, with a rough level from ", h("b", {}, "A1"), " (first steps) to ", h("b", {}, "C1"), " (fluent). Start with an A1 song or fable even if you know some of the language: short, repetitive texts build vocabulary fast."),
-      p(h("b", {}, "original spelling"), " means the text is printed as it first appeared, with older spellings. ", h("b", {}, "verse"), " means it is a poem or song.")),
+      p(h("b", {}, "original spelling"), " means the text is printed as it first appeared, with older spellings. ", h("b", {}, "verse"), " means it is a poem or song."),
+      p("When you come back, ", h("b", {}, "Continue reading"), " at the top of the library takes you to where you stopped.")),
 
     step(2, "Click any word",
       p("A panel opens beside the text (at the bottom of the screen on a phone). It shows:"),
@@ -1035,8 +1062,9 @@ async function route() {
   try {
     if (!library) library = await getJSON("../data/library.json");
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    notePlace = null;
     window.scrollTo(0, 0);
-    if (parts[0] === "read" && parts[1]) await renderReader(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0);
+    if (parts[0] === "read" && parts[1]) await renderReader(decodeURIComponent(parts[1]), parseInt(parts[2] || "0", 10) || 0, parseInt(parts[3] || "0", 10) || 0);
     else if (parts[0] === "review" && parts[1]) renderReview(parts[1]);
     else if (parts[0] === "words") renderWords(parts[1] || lastLang);
     else if (parts[0] === "listen" && parts[1] === "words") await renderListen("words", parts[2] || lastLang);
