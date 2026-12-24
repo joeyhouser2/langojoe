@@ -1,0 +1,524 @@
+# Words the Polish Wiktionary extract lacks, written by hand for the texts in this library.
+# lemma | part of speech | meaning | other printed forms
+# No meaning: only adds forms to a word the dictionary has. A "-" among the forms: the headword
+# itself is also a form of a commoner word (wojska: "armies"), so only the listed forms are claimed.
+kleik|noun|gruel, thin porridge for the sick|kleiczek
+nietknięty|adj|untouched, intact|nietknięte
+dziateczki|noun|little children, dear children|
+nieładnie|adv|not nicely; that is not nice|
+kocina|noun|little cat, poor kitty|kociny
+pieszczotka|noun|caress, petting|pieszczotek
+ułagadzać|verb|to soothe, to ease|ułagadza
+rozradzać|verb|to make multiply, to make grow|rozradza
+Tadeuszek|name|little Tadeusz (diminutive of Tadeusz)|
+nawsadzać|verb|to put a lot of things in, to stuff in|nawsadzał
+możyć|verb|to make drowsy; (with hunger) to starve|
+ponarzucać|verb|to throw a lot of something|ponarzucał
+gniazdeczko|noun|little nest (diminutive of gniazdo)|gniazdeczku gniazdeczka
+przyświecać|verb|to shine, to give light|przyświeca
+podlatywać|verb|to fly up|podlatywał
+wyśpiewywać|verb|to sing away, to sing heartily|wyśpiewywał wyśpiewuje
+poróżnienie|noun|quarrel, falling-out|poróżnienia
+hu|intj|hoo! whoo! (sound of wind or an owl)|
+oszronieć|verb|to be covered with frost|oszroniała
+siedmiobarwny|adj|seven-coloured|
+ogród||| ogroda
+nieboga|noun|poor thing, poor dear|niebogo
+zarodzić|verb|to bear a crop, to be fruitful|zarodziła
+Wiernuś|name|"Faithful", a dog's name|wiernusiem
+ciołeczek|noun|little bull calf (diminutive of ciołek)|
+pif|intj|bang! (sound of a shot)|
+paf|intj|bang! (sound of a shot)|
+szust|intj|whoosh! (a sudden quick movement)|
+ham|intj|woof! (a dog's bark)|
+porykiwać|verb|to low, to bellow now and then|porykują poryka
+obszczekiwać|verb|to bark at|obszczekuj
+pucu|intj|scrub-a-dub! (sound of washing)|
+chlastu|intj|splash!|
+piec||| pieczonej
+drogi||| najdroższą
+rączyna|noun|poor little hand|rączyną
+Stefek|name|Stevie (diminutive of Stefan)|stefkiem
+sztych|noun|point of a blade, thrust; "na sztych": at sword's point|sztyk
+Psotek|name|"Little prankster", a cat's name|kotka-psotka
+umaczać|verb|to dip, to wet|umaczał
+podrpać|verb|to tear, to scratch up|podrpał
+buch|intj|thud! bang!|
+kiełbik|noun|little gudgeon (a small fish)|kiełbika
+okuniek|noun|little perch (a fish)|okuńka
+nadrwić|verb|to mock, to make fun of|nadrwiła
+chomikowy|adj|of a hamster|chomikowej
+ganek||| ganka
+rozkwitnąć||| rozkwitnione
+rozszumieć|verb|(with się) to begin to rustle loudly|rozszumiał
+rozhoworzyć|verb|(with się) to get talking|rozhoworzył
+przedwiekowy|adj|age-old, ancient|przedwiekowe
+Krakowy|adj|of Krak (the legendary founder of Kraków)|
+krakusowy|adj|of Krakus (the legendary founder of Kraków)|krakusowe
+Rytygier|name|Rüdiger, a German prince in the legend of Wanda|
+sprosić|verb|to invite (many people)|sproszeni
+stary||| najstarszemu
+postrzyc|verb|to cut (someone's) hair|postrzyżonemu
+poustawiać|verb|to set out, to arrange|poustawiano
+wchód|noun|entrance, way in (old word)|
+ustanek|noun|a stop, a break; "bez ustanku": without stopping|ustanku
+mospan|noun|my good sir (from "mości panie")|mospanie
+popiec|verb|to burn (all over)|popiekła
+gwizd|noun|whistle, whistling|gwiźnie
+hardzie|adv|proudly, haughtily|
+coś||| czymsiś
+podziwienie|noun|wonder, admiration|podziwieniem
+zrodzić|verb|to give birth to, to produce|zrodzon zrodzone
+niezabawem|adv|soon, before long|
+dojrzeć||| dojźrzenia
+nieznośny||| nieznośno
+ugrzęznąć||| ugrzązł
+potrzaskiwać|verb|to crackle, to crack now and then|potrzaskują
+krótki||| najkrótszą
+cudowisko|noun|marvel, strange wonder|cudowiskach cudowiska
+ułapić|verb|to catch, to grab|ułapił
+cudowny||| najcudowniejszą
+nań|pron|on him, on it; for him, at him (na + niego)|
+obwijać|verb|to wrap; "nie obwijać w bawełnę": not to mince words|obwijają obwija
+dopatrzeć|verb|to spot, to make out|
+ba|intj|why! indeed! oh yes|ba-i
+niemczycha|noun|German woman (familiar)|
+pozarzynać|verb|to cut (many), to slaughter|pozarzynał
+koszulina|noun|poor little shirt|koszulinę koszulinie
+pasik|noun|little belt; narrow stripe|
+nienoszony|adj|not worn before, brand new|nienoszone
+szmyrgnąć|verb|to dart, to slip quickly|szmyrgnął
+powyrastać|verb|to grow up (of many)|powyrastały
+nastraszyć|verb|to frighten|
+pomrukiwać|verb|to mutter, to murmur|pomrukiwał
+zwodnictwo|noun|deception, trickery|
+kręto|adv|in a winding way|
+posiać||| posianem
+wydumać|verb|to think up|
+zciemnieć|verb|to grow dark (modern ściemnieć)|zciemniało
+poschły|adj|dried up, withered|poschłe
+przedni|adj|excellent, choice; front|najprzedniejszej najprzedniejsza
+cienki||| najcieńszego
+pozłocisty|adj|gilded, golden|pozłocistych
+poprzestraszać|verb|to frighten (many)|poprzestraszane
+zatęsknić|verb|to begin to long for, to miss|zatęsknił
+gałganek|noun|little rag|gałganków
+przykupić|verb|to buy in addition|przykupili
+mienić||| mieniał
+kasztanowaty|adj|chestnut-coloured|kasztanowate
+posprowadzać|verb|to bring together (many things)|posprowadzał
+brzydnąć||| brzydło
+tęsknica|noun|longing, yearning (poetic)|
+przygarbiony|adj|stooped, bent|przygarbiona
+zasmolony|adj|grimy, black with soot|zasmolonej
+najeżony|adj|bristling, standing on end|najeżoną
+wlepiać|verb|to fix (one's eyes) on|wlepiając
+szydersko|adv|mockingly|
+zasromać|verb|(with się) to feel ashamed|zasromał
+pełniuteńki|adj|completely full, full to the brim|pełniuteńkie
+oćwiczyć|verb|to thrash, to flog|
+popatrzyć|verb|to have a look|popatrzyła popatrzyli
+dworny|noun|courtier, manor servant|dworni
+wrzasnąć||| wrzasło
+wyżółknąć|verb|to turn yellow|wyżółkł
+wyżółkły|adj|yellowed, sallow|wyżółkłych
+poratować|verb|to help out, to rescue|poratuj
+Lutek|name|a boy's name (diminutive of Ludwik)|lutka lutkowi
+chłopczysko|noun|good old lad|
+majstrowski|adj|of the master craftsman|majstrowskie
+Napoleon||| napoljon
+grenadierski|adj|of a grenadier|grenadierskie
+ho|intj|ho! oho!|
+Ordynacka|name|a street in Warsaw|ordynackiej ordynacką
+przydybać|verb|to catch, to come upon|przydybie
+Tamka|name|a street in Warsaw|tamką tamki tamkę
+ordynacki|adj|of the entailed estate (of the Ostrogski castle)|ordynackiego
+sklepiony|adj|vaulted, arched|sklepionej
+jakiś||| jakiemsiś jakimsiś jakowaś jakowyś
+łojowy|adj|made of tallow|łojowej
+kaczuchna|noun|dear little duck|kaczuchno
+jaśniewielmożny|adj|most noble, right honourable (title)|jaśniewielmożna
+kieska|noun|purse, money bag|kieskę kieską
+dogramolić|verb|(with się) to scramble as far as|dogramolił
+Świętojerska|name|a street in Warsaw|świętojerską
+paletot|noun|overcoat|
+pogwizdywać|verb|to whistle softly|pogwizduje pogwizdywał
+kaducznie|adv|devilishly, terribly|
+napatrzyć|verb|(with się) to look one's fill, to see plenty of|napatrzył
+Somosierra|name|Somosierra, a mountain pass in Spain; the Polish cavalry's battle of 1808|sommosierrą
+Virtuti|name|"Virtuti Militari", Poland's highest military honour (Latin: for military valour)|militari
+darmocha|noun|something for free, a freebie|
+wrychle|adv|soon, quickly (old word)|
+płatnerski|adj|of an armourer|płatnerskiej płatnerskiego
+imćpan|noun|the honourable gentleman, Master (old title)|imćpana imćpanu
+czeladź||| czeladzie
+przekować|verb|to reforge, to hammer into shape|
+zbroica|noun|suit of armour|
+wyimaginowany|adj|imaginary; fanciful|wyimaginowanym
+husarski|adj|of a hussar, of the winged cavalry|husarskim
+przesławny|adj|most famous, glorious|przesławnej przesławną
+niepomału|adv|not a little, greatly|
+czarnowłosy|adj|black-haired|
+złocistoloki|adj|golden-curled|złocistoloka
+fecht|noun|fencing; "w fechty": into fencing, into fighting moves|fechty
+pobiegać|verb|to run about for a while; (old) to keep running|pobiegamy pobiegała
+tatuńcio|noun|daddy dear|tatuńciu tatuńciowi tatuńcia
+święty||| najświętsza najświętszej
+zuchowato|adv|boldly, like a brave fellow|
+zaświszczeć|verb|to whistle, to start whistling|zaświszczy
+zadźwięczeć|verb|to ring out, to clang|zadźwięczą zadźwięczał
+czarnokudły|adj|with shaggy black hair|
+Miszka|name|a bear's name (Russian diminutive of Mikhail)|
+spozierać|verb|to look, to gaze (old word)|spozierajmy spozierasz spozierały
+niemiara|noun|a great amount; "co niemiara": no end of|
+zwalisko|noun|ruin, heap of rubble|zwalisk zwaliska
+ehe|intj|aha! well, well!|
+zazierać|verb|to peek in, to look into|zazierałem
+wejście||| wnijścia
+nieużyteczny|adj|useless|nieużyteczne
+okuty|adj|fitted with metal, bound with iron|okutą
+rzewliwie|adv|tearfully, touchingly|
+straszny||| najstraszniejsze najstraszniejszych
+załkać|verb|to sob, to burst into sobs|załkała
+Maciek|name|Matt (diminutive of Maciej)|maćkuuuu maaaćku
+Halusia|name|dear little Halina or Halszka (pet name)|halusiu
+Halszka|name|old diminutive of Elżbieta (Elizabeth)|haaalszko
+grzebieniasty|adj|crested|
+płomienisty|adj|flaming, fiery|
+skamieniały|adj|turned to stone, petrified|skamieniałe
+konwulsyjnie|adv|convulsively|
+Ostroga|name|a surname; Ostrożyna: his wife|ostrożyno ostrożyna -
+przeciwko||| przeciwka
+Walek|name|diminutive of Walenty (Valentine)|walkiem -
+przedsień|noun|entrance hall, porch|przedsieniu przedsienia
+Melchior||| melchrze
+Ezechiel|name|Ezekiel|
+Strubicz|name|a surname|strubiczu strubiczem
+zaziemski|adj|from beyond the earth, unearthly|zaziemskich zaziemskiego
+dominus|noun|master, sir (Latin)|
+Hermenegildus|name|Hermenegild (Latin form of the name)|
+Fabuła|name|a surname|fabuli -
+poprzek|noun|"na poprzek": across, crosswise|
+łukowy|adj|arched|łukowym
+człeczek|noun|little man|
+gorejący|adj|blazing, burning|gorejące
+mimowiednie|adv|unknowingly, without meaning to|
+waćpan|noun|sir, you (old polite address); waćpaństwo: you, ladies and gentlemen|waćpaństwo waćpaństwu
+szkodliwy||| najszkodliwszy
+żywy||| żywie
+spokojność|noun|peace, calm (old word)|spokojności
+obwieszony|adj|hung all over with|obwieszonego
+zajęknąć|verb|(with się) to stammer, to falter|zajęknie
+niemłody|adj|no longer young|
+ukarać||| ukaran
+osądzić||| osądzon
+solennie|adv|solemnly|
+dziękczynnie|adv|thankfully, in thanksgiving|
+przezacny|adj|most worthy, most honourable|
+winny||| niewinien
+chrypliwy|adj|hoarse, husky|chrypliwe
+syk|noun|hiss, hissing|
+Dunaj|name|Danube; also two old streets in Warsaw (Wide and Narrow Dunaj)|dunaje -
+niechrzczony|adj|unbaptised|niechrzczonej
+przeróżność|noun|all sorts of things|przeróżności
+skrzypeczki|noun|little fiddle|
+siwobrody|adj|grey-bearded|
+samodziałowy|adj|of homespun cloth|samodziałową
+naczepić|verb|to fasten on, to stick on|
+żałościwy|adj|mournful, sorrowful|żałościwe
+białokory|adj|white-barked|białokore
+usiany|adj|strewn, studded|usiane
+uśpiony|adj|sleeping, lulled to sleep|uśpionej
+kryształowo|adv|like crystal|
+drabiasty|adj|(of a cart) with ladder-like sides|
+wyrzezać|verb|to cut out, to carve out|wyrzezane
+zaszurgać|verb|to shuffle, to scrape|zaszurgał
+skrzypnąć|verb|to creak|skrzypnęły
+cudny||| najcudniejszą
+osrebrzać|verb|to silver, to cover with silver light|osrebrzał
+przesmutny|adj|very sad|przesmutne
+cnić|verb|"cni mi się": I feel lonely, I long for|cniło
+opierścieniony|adj|adorned with rings; ringed|opierścienioną
+oszołamiający|adj|stunning, bewildering|oszołamiającą
+zawahać|verb|(with się) to hesitate|zawahał
+ścieżaj|noun|"na ścieżaj": wide open|
+litania||| litaniją
+przyśpiewywać|verb|to sing along, to hum along|przyśpiewują
+radosny||| radośne
+rozynek|noun|raisin (modern rodzynek)|rozynki
+obskoczyć|verb|to surround, to jump round|obskoczą
+wyprzęgać|verb|to unharness|wyprzęga
+słupiec|noun|small post|słupca
+hi|intj|hee! (laughing)|
+kondel|noun|cur, mongrel dog|
+rureczka|noun|little tube|rureczki
+krogulczy|adj|of a hawk, hooked like a hawk's|krogulcze
+Mefistofel|name|Mephistopheles, the devil|mefistofelesem mefistofilu mefistofil
+acerbum|adj|bitter, harsh (Latin: "dictum acerbum", harsh words)|
+nobile|adj|noble (Latin)|
+verbum|noun|word (Latin: "verbum nobile", word of honour)|
+twardy||| najtwardsze
+wymurować|verb|to build in brick or stone|wymuruj
+popas|noun|stop on a journey to rest and feed the horses|
+Krępak|name|the Carpathians (old name)|krępaku
+ćwieczek|noun|small nail, tack|
+makowy|adj|of a poppy|makowych
+ziareczko|noun|tiny grain|ziareczek
+bretnal|noun|long nail, spike|bretnale
+otrząsnąć|verb|to shake off; (with się) to shake oneself|otrząsł
+dbrum|intj|splash! brrr!|
+raźnie|adv|briskly, cheerfully|
+gorący||| najgorętszą
+czartowski|adj|devilish, of the devil|czartowska
+Belzebub|name|Beelzebub|belzebuba
+przysiąc||| przysiąż
+samka|noun|(here) one's lady, wife; a female|samki
+Szymonowa|name|Szymon's wife|
+okukać|verb|to call "cuckoo" at, to cuckoo over|okukała
+siadywać|verb|to sit (often, usually)|siadywał
+przepasany|adj|tied round the waist, girded|przepasanej
+potrzódka|noun|helper who minds the geese or small stock|
+grlić|verb|to coo|grlało
+ćwirkotać|verb|to chirp, to twitter|ćwirkotały
+derkotać|verb|to rasp, to creak (as a corncrake does)|
+zapłocie|noun|place behind the fence|zapłociach
+stójka|noun|village night watchman; watch duty|stójki stójką
+dzieciaczyna|noun|poor little child|
+podczołgiwać|verb|(with się) to crawl up to|podczołgiwał
+zagięty|adj|bent, crooked|zagiętą
+kredensowy|adj|of the pantry|kredensowych kredensowym
+przelatywać|verb|to fly past|przelatujesz
+zarzechotać|verb|to croak; to cackle|zarzechotały
+gniewliwie|adv|angrily, crossly|
+powtórnie|adv|again, a second time|
+eh|intj|eh! oh well!|
+wytrzeszczony|adj|(of eyes) wide open, staring|wytrzeszczonymi
+zalękły|adj|frightened, scared|zalękłymi
+zamorusany|adj|grubby, smeared with dirt|
+niewiedzący|adj|not knowing|
+zalęknąć|verb|(with się) to take fright|zalękło
+kilimek|noun|small woven rug or blanket|kilimkiem kilimku
+bielejący|adj|turning white|bielejących
+quel|det|what! what a… (French: "Quel beau pays que l'Italie", what a beautiful country Italy is)|
+beau|adj|beautiful (French)|
+pays|noun|country (French)|
+que|conj|(French; here not translated)|
+Italie|name|Italy (French)|
+est|verb|is (French: "On est heureux", one is happy)|
+heureux|adj|happy (French)|
+chercher|verb|to seek (French)|
+là-bas|adv|over there (French)|
+des|det|some (French)|
+talents|noun|talents (French)|
+protéger|verb|to protect, to support (French)|
+senatorski|adj|of a senator; Senatorska: a street in Warsaw|senatorskiej
+ciemnogranatowy|adj|dark navy blue|ciemnogranatowe
+wyszarzany|adj|shabby, worn|
+Mieczkowski|name|a surname: a well-known Warsaw photographer|mieczkowskiego
+Modrzejewska|name|Helena Modrzejewska (Modjeska), the great actress|modrzejewskiej
+Filka|name|a girl's name (diminutive of Filomena or Felicja)|filką
+wiorstowy|adj|marking a verst (about 1 km), of a milestone|wiorstowymi
+przyśpieszać|verb|to speed up|przyśpieszał
+katarynkowy|adj|of a barrel organ|katarynkowych
+subtelny||| najsubtelniejsze
+przeradzać|verb|(with się) to turn into|przeradza
+zapobiec||| zapobieżenia
+zapisany|adj|written down, recorded|zapisanym
+kontraktowy|adj|of a contract|kontraktowych
+wywoskować|verb|to wax, to polish with wax|wywoskowano
+najemnica|noun|hired woman|
+turkoczący|adj|clattering, rattling|turkoczącej
+pochwytywać|verb|to catch, to seize|pochwytywała
+wysnuwać|verb|to draw out, to draw (conclusions)|wysnuwała
+przygłuszony|adj|muffled|
+martwość|noun|deadness, numbness|martwości
+rozmaity||| najrozmaitszych
+doktorowa|noun|the doctor's wife|
+stójkowy|noun|policeman on the beat (under Russian rule)|stójkowym
+X|name|X (a name the author keeps to himself)|x
+ordynaryjny|adj|coarse, common|ordynaryjne
+dahomejski|adj|of Dahomey (a kingdom in West Africa)|dahomejskim
+wrzaskliwie|adv|shrilly, noisily|
+famulus|noun|servant, assistant|famulusa
+zieloność|noun|greenness, green|
+przewodniczka|noun|guide (female)|przewodniczek
+doścignąć|verb|to catch up with, to reach|dościgły
+rozśmiać|verb|(with się) to burst out laughing|rozśmiało
+zawyć|verb|to howl|zawył
+pomyślić|verb|to think (old form of pomyśleć)|pomyślił
+Giraj|name|Giray, the family of the Crimean khans|girajów
+różnofarbny|adj|many-coloured|różnofarbnych
+Baltasar|name|Belshazzar, the Babylonian king who saw writing on the wall|baltasara
+wojski|noun|the Wojski, an old land office: guardian of the gentry's families in wartime (in Pan Tadeusz, the steward Hreczecha)|wojskiego
+wojska|noun|the Wojski's wife|wojskiej -
+nowogródzki|adj|of Nowogródek|
+płaczący|adj|weeping|płaczącej
+utęskniony|adj|full of longing; longed for|utęsknioną
+rozciągniony|adj|stretched out|rozciągnionych
+wyzłacany|adj|gilded|wyzłacanych
+podmurowany|adj|with a stone or brick foundation|
+biały||| bielsze
+orzący|adj|ploughing|orzących
+czarnoziemny|adj|of black earth|czarnoziemne
+dwukonny|adj|drawn by two horses|dwukonną
+powicie|noun|swaddling clothes; birth|powicia
+czamarka|noun|braided Polish frock coat|czamarce
+Rejtan|name|Tadeusz Rejtan, a deputy who protested against the partition of Poland (1773)|
+żałośny|adj|mournful, grieving|
+Fedon|name|Phaedo, Plato's dialogue on the death of Socrates|
+Katon|name|Cato, the Roman champion of liberty|katona
+Korsak|name|Jakub Jasiński's comrade Tadeusz Korsak, killed defending Praga in 1794|
+nieodstępny|adj|inseparable, never leaving one's side|
+kurantowy|adj|chiming, that plays tunes|
+niestary|adj|not old|niestare
+ziółko||| ziołki
+porżnąć|verb|to cut up|porznięty
+nierozwity|adj|not unwound, still in curl papers|
+niebytność|noun|absence|niebytności
+pudermantel|noun|dressing gown worn while powdering the hair|pudermanie
+rozkrzyżować|verb|to spread out (one's arms)|rozkrzyżował
+nabadać|verb|(with się) to ask plenty of questions|nabadał
+kościuszkowski|adj|of Kościuszko|kościuszkowskie
+stryjaszek|noun|dear uncle (father's brother)|stryjaszka stryjaszkiem
+grablisko|noun|rake handle; big rake|grabliska
+niezwyczajny|adj|unusual; not used to|niezwyczajnej
+tyrolski|adj|Tyrolean|tyrolskich
+skoszony|adj|mown|skoszonej
+Protazy|name|Protazy, the court usher (Woźny)|protazym
+powynosić|verb|to carry out (many things)|
+obszerność|noun|spaciousness|obszerności
+Horeszko|name|the Horeszko family|horeszków
+zamieszka|noun|riot, disturbance|zamieszków
+ziemstwo|noun|the land court|ziemstwie
+gubernski|adj|of the province (guberniya) under Russian rule|guberskim
+Półkozic|name|"Half-goat", the Horeszko coat of arms|
+królewic|noun|king's son, prince|
+zacnie|adv|nobly, honourably|
+młódź|noun|the young, young people|młodź
+mościwy|adj|gracious (old title)|mościwego
+zacz|pron|"co zacz": who is he, what sort of person (old phrase)|
+Wespazjan|name|the emperor Vespasian|wespazyjanus
+wymowny||| najwymowniejsza
+zacność|noun|nobility, worth|
+szczodrota|noun|generosity, bounty|szczodroty
+brząknąć|verb|to clink, to jingle|brząknął
+zgorszenie|noun|scandal, outrage|zgorszenia
+paniczyk|noun|young gentleman, dandy|paniczyki
+broszurka|noun|small pamphlet|broszurki
+mądry||| mędrsi
+maszkarada|noun|masquerade|
+zapustny|adj|of carnival time|zapustna
+oszmiański|adj|of Oszmiana (now Ashmyany)|oszmiańskim
+podczaszyc|noun|the Cup-bearer's son|podczaszyca
+dwukolny|adj|two-wheeled|dwukolna
+dryndulka|noun|light, rickety carriage|
+karyjulka|noun|light two-wheeled carriage (French "carriole")|
+niemczysko|noun|big old German|
+harcbajtel|noun|bag for the tail of a wig (from German)|harbajtelem
+ekwipaż|noun|carriage, turnout|
+owoczesny|adj|of that time|owoczesnych
+wymowny||| wymówni
+oślepienie|noun|blindness, dazzlement|
+dawny||| najdawniejszym
+markiż|noun|marquis|markiża
+prawodawstwo|noun|lawmaking, legislation|prawodawstwa
+kramarnia|noun|stall, shop|kramarniach
+nieczynność|noun|inactivity, idleness|nieczynności
+zyz|noun|squint; "zyzem": with a sidelong look|zyzem
+smacznie||| smaczno
+Bonaparte|name|Napoleon Bonaparte|bonaparta bonapart bonapartą
+armistycjum|noun|armistice|
+awanpost|noun|outpost|awanpostach
+ura|intj|hurrah! (Russian)|
+Płut|name|Major Płut, a character in Pan Tadeusz|płuta
+zawczoraj|adv|the day before yesterday|zawczora
+Suworow|name|Alexander Suvorov, the Russian general|suwarowa
+gors|noun|low-cut front of a dress, bosom|
+pozwijać|verb|to roll up, to curl (many)|pozwijane
+pośliznąć|verb|(with się) to slip|pośliznęła
+brabancki|adj|of Brabant|brabanckich
+rozsądzać|verb|to judge, to settle|rozsądzali
+rejent|noun|the Notary (Rejent), a character in Pan Tadeusz|rejentem rejentowi rejencie rejenta
+pomrok|noun|gloom, dusk|pomroku
+jasnozłoty|adj|light golden|
+rówiennica|noun|girl of the same age, equal|rówiennicą
+czerstwość|noun|robust health, vigour|
+Soplica|name|the Soplica family|soplicowie soplicą
+roratny|adj|of the dawn Mass in Advent|roratne
+żaczek|noun|little pupil, schoolboy|
+niesrogi|adj|not stern|
+uprzyjemnić|verb|to make pleasant|
+Bolesta|name|the Notary's name in Pan Tadeusz| -
+wyczha|intj|tally-ho! (a hunting cry to set on the dogs)|
+odsadzić|verb|to move away; (with się) to pull ahead|odsadzili
+zagorzalec|noun|hothead, fanatic|
+Pstręk|name|"pstręk": gadfly; here a nickname or sound|
+odstrychnąć|verb|(with się) to turn away, to draw apart|odstrychnęli
+oblec||| oblekły
+chwytny|adj|good at catching, quick to seize|
+faworytny|adj|favourite|
+ogon||| ogona
+kusość|noun|having a docked tail, shortness|
+Telimena|name|Telimena, a lady in Pan Tadeusz|telimenie
+solwować|verb|to adjourn (a court session)|solwuję
+Worończański|adj|of Worończa, a village near Nowogródek|worończańskim
+Hreczecha|name|the Wojski's surname|
+Krajczanka|name|the Carver's daughter|krajczance
+Hreczeszanka|name|Hreczecha's daughter|hreczeszance
+odwiązać|verb|to untie|odwiązał
+słucki|adj|of Słuck, a town famous for its sashes|
+odwiązywać|verb|to untie, to be untying|
+trybunalski|adj|of the high court (Tribunal)|trybunalska
+Ogiński|name|a Lithuanian noble family|
+Wizgird|name|a surname|wizgirdem
+Rymsza|name|a surname|rymszą
+Wysogird|name|a surname|wysogirdem
+Radziwiłł||| radziwił
+Giedroyć|name|a Lithuanian noble family|giedroić
+Rdułtowski|name|a surname|rdułtowskim
+Juraha|name|a surname|
+Maleski|name|a surname|
+wprząc|verb|to harness, to yoke|wprzągłszy
+Marengo|name|Marengo, Napoleon's victory in Italy (1800)|
+Austerlitz|name|Austerlitz, Napoleon's victory of 1805|
+lombardzki|adj|of Lombardy|lombardzkim
+Kapitol|name|the Capitol in Rome|kapitolu
+Jabłonowski|name|Władysław Jabłonowski, a general of the Polish Legions, who died in Haiti|
+przekraść|verb|(with się) to steal through, to sneak across|przekradł
+Obolewski|name|a surname|
+Rożycki|name|a surname|
+Bernatowicz|name|a surname|bernatowicze
+wypruty|adj|unstitched, ripped out|wyprutą
+żołnierszczyzna|noun|soldier's manner, something of the soldier|żołnierszczyzny
+słowik||| słowicy
+szpak||| szpacy
+wdzięcznie|adv|gracefully, charmingly; gratefully|
+hesperyjski|adj|of the Hesperides (whose garden bore golden apples)|hesperyskim
+ulubować|verb|(with sobie) to take a liking to, to choose|ulubuj
+nieprzykry|adj|not unpleasant, not burdensome|nieprzykrą
+skwapliwy|adj|over-hasty, eager|ukwapliwy
+miły||| najmilszej
+Urszula|name|Ursula, the poet's little daughter who died|orszuli orszulo
+otchnąć|verb|to breathe on|otchniona
+płonny||| płone
+płono|adv|in vain|
+członeczek|noun|little limb|członeczków
+uploteczka|noun|little braid ribbon|uploteczki
+obiecować|verb|to promise (old form of obiecywać)|obiecowała
+giezłeczko|noun|little shift, little shirt (old word)|giezłeczkoć
+tkaneczka|noun|little cap or band of cloth|tkaneczkę
+bryłeczka|noun|little lump, clod|bryłeczkę
+zamknąć||| zamkniona
+zniknienie|noun|disappearance, vanishing|zniknienim
+woźny|noun|court usher (here Protazy, in Pan Tadeusz)|woźnego woźnemu woźnym
+zasnuty|adj|covered over, veiled|zasnute
+straszliwie|adv|terribly, dreadfully|straszliwiej
+foliant|noun|folio, big old book|foliantu
+szeplenić|verb|to lisp|szepleniąc
+Giedymin|name|Gediminas, Grand Duke of Lithuania; here a surname|gedymin
+frędzla|noun|fringe, tassel|frędzlą
+liznąć|verb|to lick, to have a lick|liznie liźnie
+wymościć|verb|to line, to pad (a cart with hay)|wymościmy
+legia|noun|legion; "Legia honorowa": the Legion of Honour|legią
+przyodziewa|noun|clothes, clothing (old word)|
+sam|adj|same (ten sam, ta sama: the same)|

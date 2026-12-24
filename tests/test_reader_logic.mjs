@@ -4,7 +4,7 @@ import * as V from "../reader/js/vocab.js";
 import { describeFeats, posLabel, parseFeats } from "../reader/js/morph.js";
 import { senseView, summaryGloss, alsoGlosses, sensesOf } from "../reader/js/senses.js";
 import { readFileSync } from "node:fs";
-import { ancientRoots } from "../reader/js/roots.js";
+import { ancientRoots, readOrigin } from "../reader/js/roots.js";
 import * as L from "../reader/js/listen.js";
 
 let passed = 0;
@@ -324,6 +324,16 @@ test("long sentences are spoken in pieces without losing words", () => {
   assert.equal(got.join(" "), long);
   assert.equal(L.pieces("x".repeat(400)).join("").length, 400);
   assert.deepEqual(L.pieces("Oui."), ["Oui."]);
+});
+
+test("etymology trees become words, a line of ancestors and clean roots", () => {
+  const o = readOrigin("Etymology tree\nAncient Greek σχολή (skholḗ)bor.\nLatin scholabor.\nOld Polish szkoła\nPolish szkoła\nInherited from Old Polish szkoła.", "Polish", "szkoła");
+  assert.equal(o.prose, "Inherited from Old Polish szkoła.");
+  assert.equal(o.line, "Ancient Greek σχολή (skholḗ) → Latin schola → Old Polish szkoła → Polish szkoła");
+  assert.deepEqual(ancientRoots(o.roots).map((r) => r.word), ["σχολή", "schola"]);
+  const two = readOrigin("Etymology tree\nPolish łóżko\n▲\nPolish -ko\nPolish łóżeczko\nFrom łóżko + -ko.", "Polish", "łóżeczko");
+  assert.deepEqual([two.prose, two.line], ["From łóżko + -ko.", ""]);
+  assert.equal(readOrigin("From Latin bonus.", "French", "bon").prose, "From Latin bonus.");
 });
 
 console.log(`\n${passed} tests passed`);

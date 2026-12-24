@@ -30,8 +30,8 @@ OUT_DIR = ROOT / "data" / "work" / "tag-review"
 DEFAULT_CACHE = ROOT / "data" / "cache" / "tag-checks.jsonl"
 OPEN = {"NOUN", "PROPN", "VERB", "AUX", "ADJ", "ADV", "INTJ"}
 CONTENT = {"NOUN", "VERB", "ADJ"}
-INFLECTED = {"singular", "plural", "nominative", "genitive", "dative", "accusative", "form-of"}
-LIGHT_VERBS = {"être", "avoir", "sein", "haben", "werden"}
+INFLECTED = {"singular", "plural", "nominative", "genitive", "dative", "accusative", "instrumental", "locative", "form-of"}
+LIGHT_VERBS = {"être", "avoir", "sein", "haben", "werden", "być", "mieć"}
 SKIP_TAGS = {"auxiliary", "table-tags", "inflection-template", "class", "romanization", "misspelling"}
 MAX_WORDS = 10         # questions per request
 VOTES = 2
@@ -51,7 +51,7 @@ def word_class(upos: str) -> str:
 def surfaces(tok: dict, lang: str, starts: bool) -> List[str]:
     """Spellings to look up. German capitals tell nouns from the rest, except at a line start."""
     form = tok.get("n") or tok["t"]
-    if lang == "fr" or (starts and form[:1].isupper()):
+    if lang in ("fr", "pl") or (starts and form[:1].isupper()):
         return list(dict.fromkeys([form, form.lower()]))
     return [form]
 
@@ -215,7 +215,7 @@ def check(text: Dict[str, Any], lex: Lexicon, client, *, cache: llm_senses.Cache
         raw = cache.get(key)
         try:
             if raw is None:
-                raw = client(SYSTEM, prompt)
+                raw = client(llm_senses.system_for(SYSTEM, text["lang"]), prompt)
                 stats["requests"] += 1
                 parse(raw, orders)
                 cache.put(key, raw)

@@ -25,16 +25,17 @@ CLAUSE_BREAKS = {",", ";", ":", ".", "!", "?", "\u2026", "(", ")"}
 GENDER_OF = {"Masc": "masculine", "Fem": "feminine", "Neut": "neuter"}
 GENDER_TAGS = set(GENDER_OF.values())
 REFLEXIVE_TAGS = {"reflexive", "pronominal"}
-REFLEXIVE_LEMMAS = {"se", "sich"}
+REFLEXIVE_LEMMAS = {"se", "sich", "się"}
 ARCHAIC_TAGS = {"archaic", "obsolete", "dated", "poetic", "historical"}
 DOMAIN_TAGS = {
     "nautical", "chemistry", "mathematics", "music", "anatomy", "law", "medicine",
     "botany", "zoology", "military", "heraldry", "geology", "physics", "computing",
 }
-CASE_WORDS = {"dative": "Dat", "accusative": "Acc", "genitive": "Gen"}
+CASE_WORDS = {"dative": "Dat", "accusative": "Acc", "genitive": "Gen",
+              "instrumental": "Ins", "locative": "Loc"}
 CASE_NAME = {v: k for k, v in CASE_WORDS.items()}
 GOVERNED_POS = {"NOUN", "PROPN", "PRON", "DET", "ADJ"}
-_GLOSS_CASE = re.compile(r"\((?:\+|with)\s*(dative|accusative|genitive)\)", re.I)
+_GLOSS_CASE = re.compile(r"\((?:\+|with)\s*(dative|accusative|genitive|instrumental|locative)\)", re.I)
 
 
 def parse_feats(feats: Optional[str]) -> Dict[str, str]:

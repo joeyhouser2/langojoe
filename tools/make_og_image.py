@@ -39,7 +39,7 @@ def main() -> None:
     d.text((228, 70), "LangoJoe", font=font("eb-garamond-latin.woff2", 112, 500), fill=INK)
 
     body = font("eb-garamond-latin.woff2", 46)
-    d.text((80, 250), "Read French and German classics,", font=body, fill=INK)
+    d.text((80, 250), "French, German and Polish classics,", font=body, fill=INK)
     d.text((80, 306), "with every word explained beside the text.", font=body, fill=INK)
 
     # The library's specimen: older spellings marked with a red dot.

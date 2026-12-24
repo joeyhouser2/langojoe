@@ -20,6 +20,7 @@ class Analysis:
     upos: str
     feats: str = ""
     alts: List[str] = field(default_factory=list)  # other candidate lemmas (dictionary mode)
+    parts: List[tuple] = field(default_factory=list)  # (lemma, upos, feats) of a word written as two
 
 
 def _is_punct(s: str) -> bool:
@@ -93,9 +94,10 @@ class StanzaAnalyzer(Analyzer):
         import stanza  # imported lazily so the rest of the package works without it
 
         try:
+            # the copy on disk: a check online can unpack it again while another process reads it
             self.nlp = stanza.Pipeline(
                 lang=lang, processors="tokenize,pos,lemma",
-                tokenize_pretokenized=True, verbose=False,
+                tokenize_pretokenized=True, verbose=False, download_method=None,
             )
         except Exception:
             stanza.download(lang, verbose=False)

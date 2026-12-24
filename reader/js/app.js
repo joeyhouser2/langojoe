@@ -3,13 +3,13 @@ import * as V from "./vocab.js";
 import { describeFeats, posLabel } from "./morph.js";
 import { senseView, summaryGloss, alsoGlosses } from "./senses.js";
 import * as A from "./audio.js";
-import { ancientRoots } from "./roots.js";
+import { ancientRoots, readOrigin } from "./roots.js";
 import * as L from "./listen.js";
 
 const VOCAB_KEY = "langojoe.vocab.v1";
 const PREFS_KEY = "langojoe.prefs.v1";
-const LANG_NAMES = { fr: "Fran\u00e7ais", de: "Deutsch" };
-const LANG_REVIEW = { fr: "French", de: "German" };
+const LANG_NAMES = { fr: "Fran\u00e7ais", de: "Deutsch", pl: "Polski" };
+const LANG_REVIEW = { fr: "French", de: "German", pl: "Polish" };
 
 const root = document.getElementById("app");
 const desktopToken = new URLSearchParams(location.search).get("desktop");
@@ -69,9 +69,10 @@ async function getChapter(id, text, ci) {
 /* ------------------------------------------------------------------ chrome */
 function topBar() {
   const now = Date.now();
-  const links = Object.keys(LANG_REVIEW).map((lang) => {
+  // One "Review" with a link per language, so the bar stays on one line.
+  const links = Object.entries(LANG_REVIEW).flatMap(([lang, name], i) => {
     const n = V.dueCards(vocab, lang, now).length;
-    return h("a", { class: "nav", href: `#/review/${lang}` }, `Review ${LANG_REVIEW[lang]} `, h("span", { class: "due" }, `(${n} due)`));
+    return [i ? " \u00b7 " : "", h("a", { href: `#/review/${lang}`, title: `Review ${name}: ${n} due` }, name, n ? h("span", { class: "due" }, ` (${n} due)`) : null)];
   });
   return h("header", { class: "bar" },
     h("a", { class: "wordmark", href: "#/" }, h("img", { class: "wordmark-icon", src: "icons/langojoe-192.png", alt: "" }), "LangoJoe"),
@@ -79,7 +80,7 @@ function topBar() {
     h("a", { class: "nav", href: `#/words/${lastLang}` }, "My words"),
     h("a", { class: "nav", href: "#/guide" }, "How to use"),
     h("a", { class: "nav", href: "#/support" }, "Support"),
-    ...links);
+    h("span", { class: "nav review-nav" }, "Review: ", ...links));
 }
 
 function showError(err) {
@@ -103,7 +104,7 @@ function renderLibrary() {
 
   const specimen = h("div", { class: "intro" },
     h("div", {},
-      h("h1", {}, "Read French and German classics, verse included, with the grammar explained beside every word."),
+      h("h1", {}, "Read French, German and Polish classics, verse included, with the grammar explained beside every word."),
       h("p", {}, "Click a word to see its dictionary form, what the ending means, and the meaning that fits this sentence. Older spellings and poetic elisions are expanded so you can learn from the text as it was printed."),
       h("p", { class: "new-here" }, "New here? ", h("a", { href: "#/guide" }, "See how to use LangoJoe"), ".")),
     h("div", {},
@@ -186,7 +187,7 @@ async function renderSources() {
 
     h("h2", {}, "Texts"),
     h("p", {}, "Every work in the library is in the public domain: the authors died long ago and the editions used are old. ",
-      "The transcriptions come from Project Gutenberg and Wikisource; LangoJoe removed their headers, split the works into chapters ",
+      "The transcriptions come from Project Gutenberg, Wikisource and, for Polish, the free library Wolne Lektury; LangoJoe removed their headers, split the works into chapters ",
       "and poems, and added word-by-word analysis. Wikisource transcriptions are shared under ",
       link("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"), "."),
     h("div", { class: "table-wrap" }, h("table", { class: "sources" },
@@ -382,7 +383,7 @@ async function renderReader(id, chapterIndex) {
               : null)
           : (view.others.length ? senseList(view.others) : h("p", { class: "nogloss" }, "No definition yet for this word.")),
         entry.note ? h("p", { class: "note" }, entry.note) : null,
-        entry.etymology ? originBlock(entry.etymology) : null);
+        entry.etymology ? originBlock(entry.etymology, lang, part.l) : null);
     });
 
     const setter = (label, value, cls) => h("button", {
@@ -404,7 +405,7 @@ async function renderReader(id, chapterIndex) {
         ? h("p", { class: "modern" }, "Modern spelling: ", h("b", { lang }, tok.n))
         : null,
       tok.n && tok.n !== tok.t ? h("p", { class: "hist-note" }, "Older spelling") : null,
-      tok.parts ? h("p", { class: "modern" }, "Contraction of two words") : null,
+      tok.parts ? h("p", { class: "modern" }, lang === "pl" ? "Two words written as one" : "Contraction of two words") : null,
       ...parts,
       englishAt(chapter.en, selected.para, selected.idx) ? h("details", { class: "sentence-en" },
         h("summary", {}, isPoem ? "Translate this stanza" : "Translate this sentence"),
@@ -554,16 +555,17 @@ function speakButton(label, onclick) {
 }
 
 // Wiktionary etymology: first sentence shown, the rest behind "More".
-function originBlock(text) {
-  const clean = text.trim();
-  const m = clean.match(/^[\s\S]*?[.;](?=\s|$)/);
-  const first = m ? m[0] : clean;
-  const rest = clean.slice(first.length).trim();
+function originBlock(text, lang, lemma) {
+  const { prose, line, roots } = readOrigin(text, LANG_REVIEW[lang], lemma);
+  if (!prose) return null;
+  const m = prose.match(/^[\s\S]*?[.;](?=\s|$)/);
+  const first = m ? m[0] : prose;
+  const rest = prose.slice(first.length).trim();
   return h("div", { class: "origin" },
     h("p", { class: "origin-label" }, "Origin"),
     h("p", {}, first),
-    rest ? h("details", {}, h("summary", {}, "More"), h("p", {}, rest)) : null,
-    rootLinks(clean));
+    rest || line ? h("details", {}, h("summary", {}, "More"), rest ? h("p", {}, rest) : null, line ? h("p", {}, line) : null) : null,
+    rootLinks(roots));
 }
 
 function rootLinks(etymology) {
@@ -715,7 +717,7 @@ function renderWords(lang) {
     const a = h("a", { href: url, download: `langojoe-words-${new Date().toISOString().slice(0, 10)}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    flash.textContent = "Backup saved. It holds your French and German words.";
+    flash.textContent = "Backup saved. It holds your words in every language.";
   }
 
   const fileInput = h("input", { type: "file", accept: ".json,application/json", hidden: true,
@@ -925,18 +927,18 @@ function renderGuide() {
 
   fill(root, topBar(), h("article", { class: "prose guide" },
     h("h1", {}, "How to use LangoJoe"),
-    p("LangoJoe is a reader for French and German classics. You read the real text, and every word explains itself when you click it. Nothing to install and no account: your progress stays in this browser."),
+    p("LangoJoe is a reader for French, German and Polish classics. You read the real text, and every word explains itself when you click it. Nothing to install and no account: your progress stays in this browser."),
     demo,
 
     step(1, "Pick a text",
-      p("The ", h("a", { href: "#/" }, "library"), " lists every text by language, with a rough level from ", h("b", {}, "A1"), " (first steps) to ", h("b", {}, "C1"), " (fluent). Start with an A1 song or fable even if you know some French or German: short, repetitive texts build vocabulary fast."),
+      p("The ", h("a", { href: "#/" }, "library"), " lists every text by language, with a rough level from ", h("b", {}, "A1"), " (first steps) to ", h("b", {}, "C1"), " (fluent). Start with an A1 song or fable even if you know some of the language: short, repetitive texts build vocabulary fast."),
       p(h("b", {}, "original spelling"), " means the text is printed as it first appeared, with older spellings. ", h("b", {}, "verse"), " means it is a poem or song.")),
 
     step(2, "Click any word",
       p("A panel opens beside the text (at the bottom of the screen on a phone). It shows:"),
       h("ul", {},
         h("li", {}, h("b", {}, "the dictionary form"), " and word type: ", fr("bonne"), " is listed under ", fr("bon"), ", adjective;"),
-        h("li", {}, h("b", {}, "what the ending means"), ": singular feminine, 3rd person present indicative, and so on;"),
+        h("li", {}, h("b", {}, "what the ending means"), ": singular feminine, 3rd person present indicative, and so on; in Polish also the case and whether the verb is perfective;"),
         h("li", {}, h("b", {}, "Here:"), " the meaning that fits this sentence, with the other meanings one click away under ", h("i", {}, "Other meanings"), ";"),
         h("li", {}, h("b", {}, "Origin"), ": where the word comes from. When it goes back to Greek, Latin or Old English, links take you to the sister readers ", h("a", { href: "https://kevilex.com/", target: "_blank", rel: "noopener" }, "Kevilex"), " and ", h("a", { href: "https://lectio.studiuminstitute.org/", target: "_blank", rel: "noopener" }, "Lectio"), ".")),
       p("On a keyboard, ", key("←"), " and ", key("→"), " move to the previous or next word, and ", key("Esc"), " closes the panel."),
@@ -955,14 +957,14 @@ function renderGuide() {
       p(h("b", {}, "Mark grammar words as known"), " marks the little words of this chapter (", fr("le, de, et, il"), "…) in one go, so the underlines show only what is worth learning. The line under the title tells you how much of the chapter you already know.")),
 
     step(5, "Review",
-      p(h("b", {}, "Review French"), " and ", h("b", {}, "Review German"), " in the top bar show how many cards are due. A card shows the word; think of the meaning, then ", h("b", {}, "Show answer"), ". The back has the meaning and the sentence you saved it from."),
+      p(h("b", {}, "Review"), " in the top bar has a link for each language and shows how many cards are due. A card shows the word; think of the meaning, then ", h("b", {}, "Show answer"), ". The back has the meaning and the sentence you saved it from."),
       p("Choose ", h("b", {}, "Good"), " if you knew it and ", h("b", {}, "Again"), " if not. Each Good pushes the next review further away: 1, 3, 7, 14, 30 and 60 days. After the last step the word becomes Known. Again brings it back in a few minutes.")),
 
     step(6, "Listen",
       p("In the panel, ", h("b", {}, "Hear word"), " says the word slowly and ", h("b", {}, "Hear sentence"), " (", h("b", {}, "Hear line"), " in a poem) reads it in context. ", h("b", {}, "Read aloud"), " above the text reads the chapter aloud, starting at the paragraph of the word you clicked and highlighting each one as it goes."),
-      p(h("b", {}, "Listen mode"), " above the text is for listening hands-free. It says each sentence in French or German, then in English, then again slowly, and goes on to the next part by itself. You can turn the English or the repeat off, change the speed, and leave a longer pause to say the sentence yourself. ",
+      p(h("b", {}, "Listen mode"), " above the text is for listening hands-free. It says each sentence in the original, then in English, then again slowly, and goes on to the next part by itself. You can turn the English or the repeat off, change the speed, and leave a longer pause to say the sentence yourself. ",
         h("a", { href: "#/words/fr" }, "My words"), " has the same for the words you are learning."),
-      p("The voice comes from your device. If it sounds English or there is a note that no French or German voice was found, add one:"),
+      p("The voice comes from your device. If it sounds English or there is a note that no French, German or Polish voice was found, add one:"),
       h("ul", {},
         h("li", {}, h("b", {}, "Windows: "), "Settings → Time & language → Speech → Add voices."),
         h("li", {}, h("b", {}, "Mac: "), "System Settings → Accessibility → Spoken Content → System voice → Manage Voices."),
@@ -1013,7 +1015,7 @@ function renderSupport() {
       h("p", {}, "Reading other old languages? These sites work the same way:"),
       h("ul", { class: "sisters" }, SISTERS.map((x) => h("li", {},
         h("a", { href: x.href, target: "_blank", rel: "noopener" }, x.name), " \u2014 ", x.what))),
-      h("p", {}, "When a French or German word goes back to Greek, Latin or Old English, its ", h("b", {}, "Origin"), " section in the word panel links straight to them.")),
+      h("p", {}, "When a word goes back to Greek, Latin or Old English, its ", h("b", {}, "Origin"), " section in the word panel links straight to them.")),
 
     h("p", {}, "The code is open on ", h("a", { href: REPO_URL, target: "_blank", rel: "noopener" }, "GitHub"), ". See also ", h("a", { href: "#/sources" }, "sources and licences"), ".")));
 }

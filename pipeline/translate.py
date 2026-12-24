@@ -68,13 +68,35 @@ def para_hash(para: List[dict]) -> str:
     return hashlib.sha1(words.encode("utf-8")).hexdigest()[:10]
 
 
+def split_verse(para: List[dict], a: int, b: int, most: int = 14) -> List[Tuple[int, int]]:
+    """Cut a long verse paragraph (Pan Tadeusz has some of 60 lines) where a sentence ends with a line.
+
+    Each piece ends with its line break, so the pieces cover the paragraph and keep whole lines."""
+    out, start, lines, good = [], a, 0, None
+    for i in range(a, b):
+        if para[i].get("p") != "BR":
+            continue
+        lines += 1
+        if para[i - 1].get("t") in {".", "!", "?", "\u2026", ";", ":", "\u00bb", "\u201d", ")"}:
+            good = i + 1
+        left = sum(t.get("p") == "BR" for t in para[i + 1:b]) + 1
+        if lines >= most - 4 and left >= 4 and good and (good == i + 1 or lines >= most):
+            out.append((start, good))
+            start, lines, good = good, sum(t.get("p") == "BR" for t in para[good:i + 1]), None
+    out.append((start, b))
+    return out
+
+
 def units(text: Dict[str, Any]) -> List[Tuple[int, int, int, int, str]]:
     """(chapter, paragraph, start, end, source text) for every unit worth translating."""
     poem = text.get("form") == "poem"
     out = []
     for ci, ch in enumerate(text["chapters"]):
         for pi, para in enumerate(ch["paragraphs"]):
-            for a, b in _unit_ranges(para, poem):
+            ranges = _unit_ranges(para, poem)
+            if poem and text["lang"] == "pl":  # French and German keep the units their stored English has
+                ranges = [r for a, b in ranges for r in split_verse(para, a, b)]
+            for a, b in ranges:
                 src = unit_text(para, a, b)
                 if any(ch_.isalpha() for ch_ in src):
                     out.append((ci, pi, a, b, src))
@@ -181,7 +203,7 @@ def translate(text: Dict[str, Any], client, *, cache: llm_senses.Cache, label: s
             stats["cached"] += 1
             return got
         try:
-            raw = client(SYSTEM, prompt)
+            raw = client(llm_senses.system_for(SYSTEM, text["lang"]), prompt)
         except LLMError as exc:
             log(f"  request failed: {exc}")
             return None

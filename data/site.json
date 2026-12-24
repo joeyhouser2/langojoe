@@ -19,6 +19,19 @@
     "esope-fables": ["fable", "fables"],
     "esope-fables-2": ["fable", "fables"],
     "hey-fabeln-2": ["fable", "fables"],
-    "grimm-kurz-2": ["tale", "tales"]
+    "grimm-kurz-2": ["tale", "tales"],
+    "jachowicz-bajki": ["fable", "fables"],
+    "niewiadomska-legendy": ["legend", "legends"],
+    "kraszewski-dziad-i-baba": ["tale", "tales"],
+    "fredro-bajki": ["fable", "fables"],
+    "krasicki-bajki": ["fable", "fables"],
+    "kraszewski-kwiat-paproci": ["tale", "tales"],
+    "oppman-legendy": ["legend", "legends"],
+    "andersen-zapalki": ["tale", "tales"],
+    "mickiewicz-ballady": ["ballad", "ballads"],
+    "sienkiewicz-janko": ["story", "stories"],
+    "prus-katarynka": ["story", "stories"],
+    "mickiewicz-sonety": ["sonnet", "sonnets"],
+    "pan-tadeusz-1": ["book", "books"]
   }
 }

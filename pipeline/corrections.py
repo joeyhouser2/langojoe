@@ -63,7 +63,7 @@ def rule_lemma(tok: dict, lang: str, lex: Optional[Lexicon]) -> str:
             return FR_PRONOUNS.get(form, lemma)
         if pos == "DET" and lemma == "son":
             return FR_POSSESSIVES.get(form, lemma)
-    else:
+    elif lang == "de":
         if pos == "PRON" and form in DE_PRONOUNS:
             return DE_PRONOUNS[form]
         if pos in ("DET", "PRON") and form in DE_ALL and lemma in DE_ALL:

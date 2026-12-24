@@ -1,6 +1,6 @@
 # LangoJoe
 
-A reading tool for French and German classics, verse included, in the spirit of
+A reading tool for French, German and Polish classics, verse included, in the spirit of
 [Kevilex](https://www.kevilex.com/): click any word to see its dictionary form, what its ending
 means, and **the meaning that fits this sentence**, in the margin beside the text. It is built
 around historical spelling and poetry: Montaigne's "icy", Goethe's "daß" and a poet's "ew'gen"
@@ -39,6 +39,22 @@ The hosted site leaves out the excerpts and pastiches except Montaigne, and name
 | La Fontaine, five more fables, from *Le Chêne et le Roseau* to *La Laitière et le Pot au lait* (1668 to 1678, verse, B1) | Hebel, *Kannitverstan* (1808, B1) |
 | Leprince de Beaumont, *La Belle et la Bête* (1756, 1806 edition, B1) | |
 
+The Polish shelf, below French and German in the library:
+
+| Level | Polish |
+|---|---|
+| A1 | Jachowicz, *Bajki*, 8 rhymed fables; Konopnicka, 10 poems for children |
+| A2 | Konopnicka, *Stefek Burczymucha* and 5 more; Andersen, *Dziewczynka z zapałkami* (tr. Niewiadomska); Niewiadomska, *Legendy polskie* (Lech, Krakus, Wanda, Popiel, Piast); Kraszewski, *Dziad i baba* |
+| B1 | Fredro, 5 fables; Krasicki, 14 fables (1779); Kraszewski, *Kwiat paproci*; Oppman, 3 legends of Warsaw |
+| B2 | Mickiewicz, *Powrót taty*, *Pani Twardowska*; Sienkiewicz, *Janko Muzykant*; Prus, *Katarynka* |
+| C1 | Mickiewicz, 4 *Sonety krymskie* and *Pan Tadeusz*, Book 1; Kochanowski, *Fraszki* and *Treny* (16th century) |
+
+The Polish texts come from [Wolne Lektury](https://wolnelektury.pl/), whose editions of these public-domain
+works may be reused freely. What Polish needs beyond the other two languages is in `pipeline/polish.py`:
+endings that are words of their own (zrobiłem is zrobił + em), dictionary forms checked against Wiktionary's
+tables, spellings from before 1936 and plainer wording for prepositions. `data/lexicon_extra/pl.txt` holds
+meanings written by hand for about 450 words Wiktionary's extract lacks.
+
 Ronsard, La Fontaine and the German texts keep their period spelling; Perrault is in the 1902
 edition's modern spelling. Sources: Project Gutenberg (La Fontaine, Lessing, Grimm) and Wikisource
 (Perrault, Ronsard, Goethe, Claudius, Hey, the short Grimm tales, Ésope in Émile Chambry's 1927 translation, the songs, from Weckerlin 1870
@@ -50,7 +66,7 @@ senses (local Qwen3.8 27B, two votes). Python 3.9 or newer is sufficient to read
 In the reader: click a word, or use the left and right arrow keys. The word panel can say the word
 or its line or sentence aloud, and **Read aloud** reads the chapter from the selected stanza or
 paragraph, in modern spelling. This uses the voices built into the browser: Chrome and Edge usually
-include online French and German voices; otherwise install the French and German speech packs in
+include online French, German and Polish voices; otherwise install the speech packs in
 Windows Settings, Time & language, Speech. The panel's **Origin** section is Wiktionary's
 etymology for the word. Press 1 for Learning, 2 for
 Known, 0 to reset. Learning words appear under Review (1, 3, 7, 14, 30, 60 day ladder). Progress
@@ -75,7 +91,7 @@ is how to move words to another browser or device.
 The reader is a static site; nothing runs on the server.
 
 ```
-python tools/build_site.py      # writes site/ (reader + texts, about 15 MB, no lexicons)
+python tools/build_site.py      # writes site/ (reader + texts, about 29 MB, no lexicons)
 ```
 
 Upload `site/` to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3). Reading progress
@@ -272,7 +288,7 @@ later to fetch any it reports as failed.
 
 You need two things once per language: a dictionary and (recommended) a tagger.
 
-1. **Dictionary.** From the French or German page under https://kaikki.org/dictionary/ download the
+1. **Dictionary.** From the French, German or Polish page under https://kaikki.org/dictionary/ download the
    postprocessed JSONL file (the link is at the bottom of each language page; kaikki.org marks
    these downloads as deprecated, so check the page for the current location). Then:
    ```
@@ -325,8 +341,8 @@ context. Lexicon entries hold `senses: [{g, tags}]`.
 ## Tests
 
 ```
-python -m unittest discover -s tests      # pipeline, senses, poetry, LLM layer, local backend (138 tests)
-node tests/test_reader_logic.mjs          # reader logic (22 tests)
+python -m unittest discover -s tests      # pipeline, senses, poetry, LLM layer, local backend, Polish (165 tests)
+node tests/test_reader_logic.mjs          # reader logic (30 tests)
 python -m pipeline.schema data/texts/*.json
 python tools/make_samples.py              # regenerate the sample texts
 ```

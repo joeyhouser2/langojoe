@@ -41,7 +41,7 @@ API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
 DEFAULT_MODEL = "claude-sonnet-5-5"
 DEFAULT_POS = ("NOUN", "VERB", "ADJ", "ADV")
-LANG_NAMES = {"fr": "French", "de": "German"}
+LANG_NAMES = {"fr": "French", "de": "German", "pl": "Polish"}
 SENT_END = {".", "!", "?", "\u2026"}
 CLOSERS = {'"', "\u00bb", "\u201d", "\u2019", ")", "\u201c"}
 POS_WORDS = {"NOUN": "noun", "VERB": "verb", "ADJ": "adjective", "ADV": "adverb",
@@ -54,6 +54,12 @@ SYSTEM = (
     "in that exact passage. Spelling may be historical and verse may use rare or figurative senses. "
     "You answer with JSON only."
 )
+
+
+def system_for(system: str, lang: str) -> str:
+    """The instructions for one language. French and German share theirs, so their cached answers stay valid."""
+    return system.replace("French and German", LANG_NAMES[lang]) if lang not in ("fr", "de") else system
+
 
 Client = Callable[[str, str], str]  # (system, prompt) -> response text
 
@@ -388,7 +394,7 @@ def annotate_with_llm(
             fresh = raw is None
             if fresh:
                 try:
-                    raw = client(SYSTEM, prompt)  # type: ignore[misc]
+                    raw = client(system_for(SYSTEM, text["lang"]), prompt)  # type: ignore[misc]
                     stats["calls"] += 1
                 except LLMError as exc:
                     stats["failed"] += 1

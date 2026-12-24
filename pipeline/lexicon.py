@@ -44,6 +44,7 @@ TAG_TO_FEAT = {
     "masculine": "Gender=Masc", "feminine": "Gender=Fem", "neuter": "Gender=Neut",
     "nominative": "Case=Nom", "accusative": "Case=Acc", "dative": "Case=Dat",
     "genitive": "Case=Gen", "vocative": "Case=Voc",
+    "instrumental": "Case=Ins", "locative": "Case=Loc",
     "first-person": "Person=1", "second-person": "Person=2", "third-person": "Person=3",
     "present": "Tense=Pres", "past": "Tense=Past", "preterite": "Tense=Past", "imperfect": "Tense=Imp",
     "pluperfect": "Tense=Pqp", "future": "Tense=Fut",
@@ -84,6 +85,8 @@ GENDER_TAGS = {"masculine", "feminine", "neuter"}
 MAX_SENSES = 8
 _HEAD_GENDER = re.compile(r"\s(m|f|n)(?=[\s,(;]|$)")
 _GENDER_WORD = {"m": "masculine", "f": "feminine", "n": "neuter"}
+# Polish: kotek, leczenie and aktorka are words to learn, not just forms of kot, leczyć and aktor.
+_DERIVED_WORD = re.compile(r"^(?:diminutive|augmentative|verbal noun|female equivalent|frequentative|emphatic form|endearing form) of ")
 _SKIP_FORM_TAGS = {"table-tags", "inflection-template", "class", "romanization"}
 
 
@@ -117,6 +120,18 @@ def head_gender(obj: dict) -> List[str]:
     return sorted(found)
 
 
+EXTRA_DIR = Path(__file__).resolve().parent.parent / "data" / "lexicon_extra"
+
+
+def extra_words(lang: str) -> Iterator[Tuple[str, str, str, List[str]]]:
+    """(lemma, pos, meaning, printed forms) from data/lexicon_extra/<lang>.txt: words the extract lacks."""
+    path = EXTRA_DIR / f"{lang}.txt"
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.strip() and not line.startswith("#"):
+            lemma, pos, gloss, forms = [x.strip() for x in line.split("|")]
+            yield lemma, pos, gloss, forms.split()
+
+
 def build(jsonl_path: Path, db_path: Path, log=print) -> Dict[str, int]:
     """Create (or replace) the SQLite lexicon from a Wiktextract JSONL file."""
     db_path = Path(db_path)
@@ -144,7 +159,7 @@ def build(jsonl_path: Path, db_path: Path, log=print) -> Dict[str, int]:
         e_rows.clear(); f_rows.clear(); v_rows.clear()
 
     for n, obj in enumerate(iter_jsonl(Path(jsonl_path)), 1):
-        word = obj.get("word")
+        word = (obj.get("word") or "").split("/languages ")[0]  # long pages are split: "i/languages M to Z"
         pos = obj.get("pos")
         if not word or not pos:
             continue
@@ -164,9 +179,10 @@ def build(jsonl_path: Path, db_path: Path, log=print) -> Dict[str, int]:
                     if VARIANT_TAGS & set(tags) and target:
                         v_rows.append((word.lower(), target.lower(), json.dumps(tags)))
                         counts["variants"] += 1
-            if sense.get("form_of") or sense.get("alt_of"):
-                continue
             g = sense.get("glosses") or []
+            derived = db_path.stem == "pl" and g and _DERIVED_WORD.match(g[-1])
+            if (sense.get("form_of") or sense.get("alt_of")) and not derived:
+                continue
             if g:
                 merged = list(dict.fromkeys(list(tags) + gender))[:MAX_SENSES]
                 senses.append({"g": g[-1], "tags": merged})
@@ -186,6 +202,15 @@ def build(jsonl_path: Path, db_path: Path, log=print) -> Dict[str, int]:
         if n % 50000 == 0:
             flush()
             log(f"  processed {n:,} lines")
+    for lemma, pos, gloss, forms in extra_words(db_path.stem):
+        e_new = [(lemma, pos, json.dumps([{"g": gloss, "tags": []}], ensure_ascii=False), "")] if gloss else []
+        e_rows.extend(e_new)
+        counts["entries"] += len(e_new)
+        if gloss:
+            f_rows.append((lemma, lemma, pos, "[]"))
+            if "-" not in forms:
+                forms.append(lemma.lower())
+        f_rows.extend((form, lemma, pos, '["by-hand"]') for form in forms if form != "-")
     flush()
     con.executescript(
         """
@@ -216,6 +241,7 @@ class Lexicon:
     def __init__(self, db_path: Path):
         self.con = sqlite3.connect(str(db_path))
         self.con.row_factory = sqlite3.Row
+        self.lang = Path(db_path).stem  # data/lexicon/pl.sqlite
         try:
             row = self.con.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
         except sqlite3.OperationalError:
@@ -256,6 +282,9 @@ class Lexicon:
                     if sense["g"] not in seen:
                         seen.add(sense["g"])
                         senses.append(sense)
+            if self.lang == "pl":
+                from .polish import tidy_senses
+                senses = tidy_senses(cand, upos, senses, self)
             senses = senses[:MAX_SENSES]
             etym = next((r["etymology"] for r in pick if r["etymology"]), "")
             return {"senses": senses, "glosses": [x["g"] for x in senses],

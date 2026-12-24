@@ -12,6 +12,7 @@ Wikimedia rate-limits clients, so this is slow on purpose.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
 import sys
@@ -83,6 +84,37 @@ SPEC = [
     ("claudius-abendlied", 0, "Caspar David Friedrich - Mondaufgang am Meer - Google Art Project.jpg", "Caspar David Friedrich", "1822", "Moonrise over the Sea, a German evening landscape of the same era"),
     ("kinderlieder-fr", 0, "Jean-Antoine Watteau - Pierrot, dit autrefois Gilles.jpg", "Jean-Antoine Watteau", "c. 1718–19", "Pierrot, the moonlit figure of “Au clair de la lune”"),
     ("hebel-kannitverstan", 0, "Gezicht op het stadhuis op de Dam te Amsterdam Civilis Consilu Basilica Amstellodami So.e Vue D'Optique Répresentant L'Hotel de Ville d'Amsterdam (titel op object), RP-P-2015-5-6-4.jpg", "Unknown printmaker (Rijksmuseum)", "c. 1760–1800", "The town hall on the Dam, Amsterdam, where the story is set"),
+    # Polish texts
+    ("jachowicz-bajki", 0, "Szkolne przygody Pimpusia Sadełko page 0005.jpg", "Unknown illustrator", "1922", "A kitten, from an edition of Konopnicka's Szkolne przygody Pimpusia Sadełko"),
+    ("jachowicz-bajki", 5, "Józef Chełmoński - Pierwszy skowronek 1895.jpg", "Józef Chełmoński", "1895", "Children in a meadow listen to the first skylark"),
+    ("konopnicka-wiersze", 0, "Nowe latko ilustracja page10.png", "Piotr Stachiewicz", "1896", "A willow in the snow, from Konopnicka's Nowe latko"),
+    ("konopnicka-wiersze", 4, "Nowe latko ilustracja page25.png", "Piotr Stachiewicz", "1896", "Storks at their nest, from Konopnicka's Nowe latko"),
+    ("konopnicka-wiersze", 5, "PL Maria Konopnicka - Na jagody page017.jpg", "Unknown illustrator", "1913", "In the forest, from an edition of Konopnicka's Na jagody"),
+    ("konopnicka-wiersze", 7, "Carl Friedrich Deiker Hasen am Feldrand.jpg", "Carl Friedrich Deiker", "before 1892", "Watchful hares at the edge of a field"),
+    ("konopnicka-wiersze", 8, "Maria Konopnicka - Szczęśliwy światek (1895) page 16a.png", "Unknown illustrator", "1895", "Geese on a village road, from Konopnicka's Szczęśliwy światek"),
+    ("konopnicka-wiersze-2", 1, "Szkolne przygody Pimpusia Sadełko page 0008.jpg", "Unknown illustrator", "1922", "A kitten, from an edition of Konopnicka's Szkolne przygody Pimpusia Sadełko"),
+    ("konopnicka-wiersze-2", 5, "Nowe latko ilustracja page13.png", "Piotr Stachiewicz", "1896", "Carol singers with their star, from Konopnicka's Nowe latko"),
+    ("andersen-zapalki", 0, "Hans Andersen's Fairy Tales (1888) - p. 233.png", "Unknown illustrator", "1888", "The little match girl, from an English edition of Andersen"),
+    ("niewiadomska-legendy", 0, "Chronica Polonorum Lech & Czech.jpg", "Unknown woodcutter, for Maciej Miechowita's chronicle", "1519", "Lech and Czech, the legendary brothers"),
+    ("niewiadomska-legendy", 1, "Wawel Dragon from Cosmographia by Munster 1550.jpg", "Unknown woodcutter, for Sebastian Münster's Cosmographia", "1550", "The dragon below Wawel hill"),
+    ("niewiadomska-legendy", 3, "Chronica Polonorum, Pompilius II.jpg", "Unknown woodcutter, for Maciej Miechowita's chronicle", "1519", "King Popiel and the mice"),
+    ("niewiadomska-legendy", 4, "Paulin Gardzielewski - Angels Visiting Piast.jpg", "Paulin Gardzielewski", "around 1900", "Two strangers visit Piast"),
+    ("fredro-bajki", 1, "Constable Donkeys in the stable.JPG", "John Constable", "early 19th century", "Donkeys in a stable"),
+    ("fredro-bajki", 3, "Melchior d' Hondecoeter - Cocks Fighting - 68.015 - Rhode Island School of Design Museum.jpg", "Melchior d'Hondecoeter", "around 1663", "Two cocks fighting"),
+    ("krasicki-bajki", 4, "Nowe latko ilustracja page16.png", "Piotr Stachiewicz", "1896", "Wolves in the snow, from Konopnicka's Nowe latko"),
+    ("kraszewski-kwiat-paproci", 0, "Franciszek Kostrzewski - Sobótka 1869.jpg", "Franciszek Kostrzewski", "1869", "Midsummer bonfires on St John's Eve"),
+    ("oppman-legendy", 1, "Basilisk aldrovandi.jpg", "Unknown woodcutter, for Ulisse Aldrovandi", "1640", "A basilisk, from Aldrovandi's natural history"),
+    ("oppman-legendy", 2, "AGAD Herb Warszawy 1652.png", "Unknown painter", "1652", "The siren in the arms of Old Warsaw, on the cover of a city account book"),
+    ("mickiewicz-ballady", 0, "Franciszek Kostrzewski - Powrót z jarmarku.jpg", "Franciszek Kostrzewski", "around 1850", "Coming home from the fair, with a wayside pillar"),
+    ("mickiewicz-ballady", 1, "Ilustracja do \"Pani Twardowskiej\" Adama Mickiewicza 1858 (96538317).jpg", "William Colley Wrankmore", "1858", "The devil runs from Mrs Twardowska"),
+    ("sienkiewicz-janko", 0, "Jacek Malczewski - Janko Muzykant 1892.jpg", "Jacek Malczewski", "1892", "Janko Muzykant"),
+    ("prus-katarynka", 0, "Alois Greil Der Drehorgelspieler.jpg", "Alois Greil", "1872", "A barrel organ player and his audience"),
+    ("mickiewicz-sonety", 0, "Aivazovsky Shepherds with a flock of sheep.jpg", "Ivan Aivazovsky", "1872", "Shepherds with a flock of sheep at sunset"),
+    ("mickiewicz-sonety", 1, "A Moonlit Night on the Crimean Coast).jpg", "Ivan Aivazovsky", "19th century", "A moonlit night on the Crimean coast"),
+    ("mickiewicz-sonety", 2, "Hovhannes Aivazovsky - The Ninth Wave - Google Art Project.jpg", "Ivan Aivazovsky", "1850", "The Ninth Wave"),
+    ("mickiewicz-sonety", 3, "Carlo Bossoli Khanpalast von Bachcisaraj 1857.jpg", "Carlo Bossoli", "1857", "The khan's palace at Bakhchysarai"),
+    ("pan-tadeusz-1", 0, "Leonard Ludwik Straszyński - Zosia in th e Morning - MNK II-a-1243 - National Museum in Kraków.jpg", "Leonard Straszyński", "1863", "Zosia in the morning"),
+    ("kochanowski-wiersze", 4, "Jan Matejko - Jan Kochanowski nad zwłokami Urszulki (1862).png", "Jan Matejko", "1862", "Kochanowski mourns his daughter Urszula"),
 ]
 
 
@@ -115,6 +147,19 @@ def commons_info(titles: list[str]) -> dict:
     return out
 
 
+def as_jpeg(data: bytes) -> bytes:
+    """Commons gives PNG previews of PNG files; as JPEGs they are far smaller."""
+    if not data.startswith(b"\x89PNG"):
+        return data
+    from PIL import Image
+    im = Image.open(io.BytesIO(data)).convert("RGBA")
+    flat = Image.new("RGB", im.size, "white")
+    flat.paste(im, mask=im.getchannel("A"))
+    out = io.BytesIO()
+    flat.save(out, "JPEG", quality=85, optimize=True)
+    return out.getvalue()
+
+
 def main() -> int:
     force = "--force" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
@@ -132,7 +177,7 @@ def main() -> int:
         name = f"{text_id}-{ci}.jpg"
         if force or not (OUT / name).exists():
             try:
-                (OUT / name).write_bytes(get(ii["thumburl"], raw=True))
+                (OUT / name).write_bytes(as_jpeg(get(ii["thumburl"], raw=True)))
             except (RuntimeError, urllib.error.URLError) as e:
                 problems.append(f"download failed, run again: {title} ({e})")
                 continue

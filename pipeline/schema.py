@@ -20,7 +20,7 @@ def validate(text: Dict[str, Any]) -> List[str]:
             errs.append(f"missing top-level key: {k}")
     if errs:
         return errs
-    if text["lang"] not in ("fr", "de"):
+    if text["lang"] not in ("fr", "de", "pl"):
         errs.append(f"unsupported lang: {text['lang']}")
     if text["era"] not in ("modern", "historical"):
         errs.append(f"bad era: {text['era']}")

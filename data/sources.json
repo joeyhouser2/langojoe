@@ -104,5 +104,69 @@
  "grimm-kurz-2": {
   "source": "Wikisource, Kinder- und Hausmärchen (1857)",
   "url": "https://de.wikisource.org/wiki/Der_alte_Gro%C3%9Fvater_und_der_Enkel_(1857)"
+ },
+ "jachowicz-bajki": {
+  "source": "Wolne Lektury: bajki by Jachowicz",
+  "url": "https://wolnelektury.pl/katalog/autor/stanislaw-jachowicz/"
+ },
+ "konopnicka-wiersze": {
+  "source": "Wolne Lektury: poems by Konopnicka",
+  "url": "https://wolnelektury.pl/katalog/autor/maria-konopnicka/"
+ },
+ "konopnicka-wiersze-2": {
+  "source": "Wolne Lektury: poems by Konopnicka",
+  "url": "https://wolnelektury.pl/katalog/autor/maria-konopnicka/"
+ },
+ "andersen-zapalki": {
+  "source": "Wolne Lektury: Dziewczynka z zapałkami, translated by Cecylia Niewiadomska",
+  "url": "https://wolnelektury.pl/katalog/lektura/dziewczynka-z-zapalkami/"
+ },
+ "niewiadomska-legendy": {
+  "source": "Wolne Lektury: Legendy, podania i obrazki historyczne",
+  "url": "https://wolnelektury.pl/katalog/lektura/niewiadomska-legendy-polskie/"
+ },
+ "kraszewski-dziad-i-baba": {
+  "source": "Wolne Lektury: Dziad i baba",
+  "url": "https://wolnelektury.pl/katalog/lektura/dziad-i-baba/"
+ },
+ "fredro-bajki": {
+  "source": "Wolne Lektury: fables by Fredro",
+  "url": "https://wolnelektury.pl/katalog/autor/aleksander-fredro/"
+ },
+ "krasicki-bajki": {
+  "source": "Wolne Lektury: Bajki i przypowieści",
+  "url": "https://wolnelektury.pl/katalog/autor/ignacy-krasicki/"
+ },
+ "kraszewski-kwiat-paproci": {
+  "source": "Wolne Lektury: Kwiat paproci",
+  "url": "https://wolnelektury.pl/katalog/lektura/kwiat-paproci/"
+ },
+ "oppman-legendy": {
+  "source": "Wolne Lektury: Legendy warszawskie",
+  "url": "https://wolnelektury.pl/katalog/autor/artur-oppman/"
+ },
+ "mickiewicz-ballady": {
+  "source": "Wolne Lektury: Ballady i romanse",
+  "url": "https://wolnelektury.pl/katalog/autor/adam-mickiewicz/"
+ },
+ "sienkiewicz-janko": {
+  "source": "Wolne Lektury: Janko Muzykant",
+  "url": "https://wolnelektury.pl/katalog/lektura/janko-muzykant/"
+ },
+ "prus-katarynka": {
+  "source": "Wolne Lektury: Katarynka",
+  "url": "https://wolnelektury.pl/katalog/lektura/katarynka/"
+ },
+ "mickiewicz-sonety": {
+  "source": "Wolne Lektury: Sonety krymskie",
+  "url": "https://wolnelektury.pl/katalog/autor/adam-mickiewicz/"
+ },
+ "pan-tadeusz-1": {
+  "source": "Wolne Lektury: Pan Tadeusz",
+  "url": "https://wolnelektury.pl/katalog/lektura/pan-tadeusz/"
+ },
+ "kochanowski-wiersze": {
+  "source": "Wolne Lektury: Fraszki and Treny",
+  "url": "https://wolnelektury.pl/katalog/autor/jan-kochanowski/"
  }
 }

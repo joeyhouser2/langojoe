@@ -1,7 +1,7 @@
 // Read aloud with the browser's own voices (Web Speech API). Nothing is sent to
 // a server by this code; some browsers use online voices of their own.
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
-const LOCALES = { fr: "fr-FR", de: "de-DE", en: "en-US" };
+const LOCALES = { fr: "fr-FR", de: "de-DE", pl: "pl-PL", en: "en-US" };
 
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== "undefined";
 

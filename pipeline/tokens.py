@@ -1,4 +1,4 @@
-"""Tokenisation and sentence splitting for French and German prose."""
+"""Tokenisation and sentence splitting for French, German and Polish."""
 from __future__ import annotations
 
 import re

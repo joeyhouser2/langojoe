@@ -1,4 +1,4 @@
-"""Historical spelling normalisation for French and German.
+"""Historical spelling normalisation for French, German and Polish.
 
 Strategy: map every printed word to a modern spelling BEFORE tagging, so a
 modern tagger (Stanza) can analyse it. Both forms are kept in the output so the
@@ -106,6 +106,37 @@ DE_POETIC: Dict[str, str] = {
     "müh'": "mühe", "wang'": "wange", "gnad'": "gnade", "treu'": "treue",
     "freud'": "freude", "knab'": "knabe", "d'rum": "darum", "drum": "darum", "'s": "es",
 }
+# Polish before the 1936 reform, and forms the spelling rules in polish.py cannot reach.
+PL_VARIANTS: Dict[str, str] = {
+    "tem": "tym", "niemi": "nimi", "temi": "tymi", "swemi": "swymi", "memi": "mymi", "któremi": "którymi",
+    "wszystkiem": "wszystkim", "każdem": "każdym", "jednem": "jednym", "doktór": "doktor", "dyeta": "dieta",
+    "ostróżne": "ostrożne", "paciórek": "paciorek", "wykól": "wykol", "wypłóczę": "wypłuczę", "żórawia": "żurawia",
+    "łóżnice": "łożnicy", "zdala": "z dala", "napowrót": "na powrót", "naostatek": "na ostatek", "gdzietam": "gdzie tam",
+    "przedemną": "przede mną", "kurytarz": "korytarz", "jenerałem": "generałem", "hijeny": "hieny",
+    "niedopuszczają": "nie dopuszczają", "czemś": "czymś", "osieł": "osioł", "nadgroda": "nagroda", "znijść": "zejść", "znijdę": "zejdę",
+    "wynidź": "wyjdź", "wnijście": "wejście", "trochu": "trochę", "zcicha": "z cicha", "tj": "to jest",
+    "niém": "nim", "tryumfem": "triumfem", "wpośród": "wśród", "jachał": "jechał", "imie": "imię", "partyję": "partię",
+    "legijonu": "legionu", "legiją": "legią", "legijonistą": "legionistą", "historyje": "historie", "rosyi": "Rosji",
+    "materyjalną": "materialną", "fijołkowe": "fiołkowe", "lewkonija": "lewkonia", "krześcijańska": "chrześcijańska",
+    "krzcę": "chrzczę", "uspakajało": "uspokajało", "probuje": "próbuje", "najgorętsząm": "najgorętszą",
+    "usieść": "usiąść", "rzęd": "rząd", "mieśca": "miejsca", "szladem": "śladem", "klinocie": "klejnocie",
+    "łzam": "łzom", "wniścia": "wejścia", "wynijdzie": "wyjdzie", "znijdzie": "zejdzie", "dajem": "dajemy",
+    "pijem": "pijemy", "stoim": "stoimy", "wymościm": "wymościmy", "najdziem": "znajdziemy", "chceta": "chcecie",
+    "bójta": "bójcie", "dajta": "dajcie", "schodźta": "schodźcie", "będziewa": "będziemy", "frenzlą": "frędzlą",
+    "kapalusie": "kapeluszu", "pierwszybym": "pierwszy bym", "jużby": "już by", "toćby": "toć by",
+    "zarazby": "zaraz by", "któremby": "którym by", "tożby": "toż by", "niemające": "nie mające",
+    "trojca": "trójca", "najpierwej": "najpierw", "wszytkiś": "wszystkie", "mogłażeś": "mogłaś",
+    "pocośmy": "po co", "swojem": "swoim",
+    "mię": "mnie", "chróst": "chrust", "chróstu": "chrustu", "niema": "nie ma", "zdaleka": "z daleka",
+    "wdal": "w dal", "zczasem": "z czasem", "nakoniec": "na koniec", "codzień": "co dzień",
+    "przytem": "przy tym", "wkońcu": "w końcu", "poprostu": "po prostu", "odrazu": "od razu", "naprzykład": "na przykład",
+    # Kochanowski, 16th century
+    "sie": "się", "barzo": "bardzo", "wszytko": "wszystko", "wszytki": "wszystkie", "jesli": "jeśli",
+    "ociec": "ojciec", "nieszczesne": "nieszczęsne", "cory": "córy", "dopiro": "dopiero", "potym": "potem",
+    "ślachetne": "szlachetne", "ślachetny": "szlachetny", "ućciwym": "uczciwym", "sumnieniem": "sumieniem",
+    "pódźmy": "pójdźmy", "przydziesz": "przyjdziesz", "nawysszej": "najwyższej", "napłodniejszy": "najpłodniejszy",
+    "namilszej": "najmilszej", "rośmiać": "roześmiać", "zawżdy": "zawsze", "inszy": "inny",
+}
 POETIC = {"fr": FR_POETIC, "de": DE_POETIC}
 
 # Heuristic "th" -> "t" rule (Thür, Theil, Muth, Noth ...). Names and loanwords
@@ -130,7 +161,7 @@ def apply_case(original: str, modern: str) -> str:
 
 
 def load_variants(lang: str) -> Dict[str, str]:
-    return FR_VARIANTS if lang == "fr" else DE_VARIANTS
+    return {"fr": FR_VARIANTS, "de": DE_VARIANTS, "pl": PL_VARIANTS}[lang]
 
 
 def fold_apostrophe(text: str) -> str:

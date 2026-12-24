@@ -1,7 +1,7 @@
 """Build the SQLite lexicon from a Wiktextract JSONL dump.
 
 1. Download the language extract from https://kaikki.org (English Wiktionary
-   entries for French or German words, as JSONL).
+   entries for French, German or Polish words, as JSONL).
 2. python -m pipeline.build_lexicon --jsonl path/to/extract.jsonl --out data/lexicon/fr.sqlite
 """
 from __future__ import annotations

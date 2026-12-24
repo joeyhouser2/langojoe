@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import corrections, llm_senses, senses
+from . import corrections, llm_senses, polish, senses
 from .analyze import CONTRACTIONS, Analyzer, make_analyzer
 from .library import update_manifest, write_text
 from .lexicon import Lexicon
@@ -112,6 +112,8 @@ class LemmaRepairAnalyzer:
         return getattr(self.inner, name)
 
     def analyze(self, sentences, lang):
+        if lang == "pl":
+            return polish.analyze(self.inner, sentences, lang, self.lexicon)
         result = self.inner.analyze(sentences, lang)
         for words, analyses in zip(sentences, result):
             if lang == "fr":
@@ -175,7 +177,7 @@ def _process_unit(
                 d["n"] = mod
             if an.alts:
                 d["alts"] = an.alts
-            parts = CONTRACTIONS.get(lang, {}).get(mod.lower())
+            parts = CONTRACTIONS.get(lang, {}).get(mod.lower()) or an.parts
             if parts:
                 d["parts"] = [
                     {"l": l, "p": p, **({"m": m} if m else {})} for l, p, m in parts
@@ -197,6 +199,9 @@ def process(
     if lexicon is not None:
         analyzer = LemmaRepairAnalyzer(analyzer, lexicon)
     variants = lexicon.variants() if (lexicon and use_lexicon_variants and era == "historical") else None
+    if lang == "pl" and lexicon is not None:
+        variants = {**(variants or {}), **polish.old_spellings(re.findall(r"[^\W\d_]+", text), lexicon)}
+        variants = {k: v for k, v in variants.items() if not lexicon.has_form(k) or k in polish.ALWAYS_OLD}
     chapters: List[Dict[str, Any]] = []
     keys: set = set()
     poem = form == "poem"
@@ -265,7 +270,7 @@ def process(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lang", required=True, choices=["fr", "de"])
+    ap.add_argument("--lang", required=True, choices=["fr", "de", "pl"])
     ap.add_argument("--input", required=True, type=Path)
     ap.add_argument("--id", required=True, dest="text_id")
     ap.add_argument("--title", required=True)
