@@ -1,6 +1,8 @@
 {
  "faust-1/3": {
   "file": "faust-1-3.jpg",
+  "w": 960,
+  "h": 1410,
   "caption": "Faust in his study, from Delacroix's lithographs for Faust",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -9,6 +11,8 @@
  },
  "faust-1/4": {
   "file": "faust-1-4.jpg",
+  "w": 960,
+  "h": 736,
   "caption": "Faust and Wagner on their walk",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -17,6 +21,8 @@
  },
  "faust-1/5": {
   "file": "faust-1-5.jpg",
+  "w": 960,
+  "h": 1302,
   "caption": "Faust, Mephistopheles and the poodle",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -25,6 +31,8 @@
  },
  "faust-1/6": {
   "file": "faust-1-6.jpg",
+  "w": 960,
+  "h": 1195,
   "caption": "Mephistopheles visits Faust",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -33,6 +41,8 @@
  },
  "faust-1/9": {
   "file": "faust-1-9.jpg",
+  "w": 960,
+  "h": 1297,
   "caption": "Faust approaches Gretchen in the street",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -41,6 +51,8 @@
  },
  "faust-1/16": {
   "file": "faust-1-16.jpg",
+  "w": 960,
+  "h": 1291,
   "caption": "Gretchen at her spinning wheel",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -49,6 +61,8 @@
  },
  "faust-1/21": {
   "file": "faust-1-21.jpg",
+  "w": 960,
+  "h": 1244,
   "caption": "Gretchen in the cathedral",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -57,6 +71,8 @@
  },
  "faust-1/22": {
   "file": "faust-1-22.jpg",
+  "w": 960,
+  "h": 729,
   "caption": "Gretchen's apparition appears to Faust on Walpurgis Night",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -65,6 +81,8 @@
  },
  "faust-1/26": {
   "file": "faust-1-26.jpg",
+  "w": 960,
+  "h": 1216,
   "caption": "Faust in Gretchen's prison",
   "artist": "Eugène Delacroix",
   "year": "1828",
@@ -73,6 +91,8 @@
  },
  "candide-full/0": {
   "file": "candide-full-0.jpg",
+  "w": 960,
+  "h": 1581,
   "caption": "The Baron kicks Candide out of the castle (chapter 1)",
   "artist": "Jean-Michel Moreau le Jeune, engraved by Dambrun",
   "year": "1787",
@@ -81,6 +101,8 @@
  },
  "candide-full/4": {
   "file": "candide-full-4.jpg",
+  "w": 960,
+  "h": 570,
   "caption": "Lisbon during the earthquake of 1 November 1755 (chapter 5)",
   "artist": "Unknown engraver",
   "year": "1755",
@@ -89,6 +111,8 @@
  },
  "candide-full/8": {
   "file": "candide-full-8.jpg",
+  "w": 960,
+  "h": 1552,
   "caption": "Cunégonde finds the dead man in her room (chapter 9)",
   "artist": "Jean-Michel Moreau le Jeune, engraved by Trière",
   "year": "1787",
@@ -97,6 +121,8 @@
  },
  "candide-full/10": {
   "file": "candide-full-10.jpg",
+  "w": 960,
+  "h": 1462,
   "caption": "The old woman's tale (chapter 11)",
   "artist": "Jean-Michel Moreau le Jeune, engraved by Villerey",
   "year": "1801",
@@ -105,6 +131,8 @@
  },
  "candide-full/18": {
   "file": "candide-full-18.jpg",
+  "w": 960,
+  "h": 1578,
   "caption": "“This is the price of the sugar you eat in Europe” (chapter 19)",
   "artist": "Jean-Michel Moreau le Jeune, engraved by Baquoy",
   "year": "1787",
@@ -113,6 +141,8 @@
  },
  "candide-full/28": {
   "file": "candide-full-28.jpg",
+  "w": 960,
+  "h": 1542,
   "caption": "Candide meets Cunégonde again at Constantinople (chapter 29)",
   "artist": "Jean-Michel Moreau le Jeune, engraved by Delignon",
   "year": "1787",
@@ -121,6 +151,8 @@
  },
  "lafontaine-fables/0": {
   "file": "lafontaine-fables-0.jpg",
+  "w": 651,
+  "h": 939,
   "caption": "La Cigale et la Fourmi, from Oudry's illustrated edition",
   "artist": "After Jean-Baptiste Oudry, engraved by Sornique",
   "year": "1755–59",
@@ -129,6 +161,8 @@
  },
  "lafontaine-fables/1": {
   "file": "lafontaine-fables-1.jpg",
+  "w": 662,
+  "h": 933,
   "caption": "Le Corbeau et le Renard",
   "artist": "After Jean-Baptiste Oudry, engraved by Tardieu",
   "year": "1755–59",
@@ -137,6 +171,8 @@
  },
  "lafontaine-fables/2": {
   "file": "lafontaine-fables-2.jpg",
+  "w": 684,
+  "h": 936,
   "caption": "La Grenouille qui se veut faire aussi grosse que le Bœuf",
   "artist": "After Jean-Baptiste Oudry, engraved by Gaillard",
   "year": "1755–59",
@@ -145,6 +181,8 @@
  },
  "lafontaine-fables/3": {
   "file": "lafontaine-fables-3.jpg",
+  "w": 659,
+  "h": 942,
   "caption": "Le Rat de ville et le Rat des champs",
   "artist": "After Jean-Baptiste Oudry, engraved by Ouvrier",
   "year": "1755–59",
@@ -153,6 +191,8 @@
  },
  "lafontaine-fables/4": {
   "file": "lafontaine-fables-4.jpg",
+  "w": 960,
+  "h": 793,
   "caption": "Le Loup et l'Agneau (painting)",
   "artist": "Jean-Baptiste Oudry",
   "year": "1740s",
@@ -161,6 +201,8 @@
  },
  "lafontaine-fables-2/0": {
   "file": "lafontaine-fables-2-0.jpg",
+  "w": 663,
+  "h": 928,
   "caption": "Le Chêne et le Roseau",
   "artist": "After Jean-Baptiste Oudry, engraved by Tardieu",
   "year": "1755–59",
@@ -169,6 +211,8 @@
  },
  "lafontaine-fables-2/1": {
   "file": "lafontaine-fables-2-1.jpg",
+  "w": 682,
+  "h": 941,
   "caption": "Le Lion et le Rat",
   "artist": "After Jean-Baptiste Oudry, engraved by Legrand",
   "year": "1755–59",
@@ -177,6 +221,8 @@
  },
  "lafontaine-fables-2/2": {
   "file": "lafontaine-fables-2-2.jpg",
+  "w": 671,
+  "h": 949,
   "caption": "Le Renard et la Cigogne",
   "artist": "After Jean-Baptiste Oudry, engraved by Aubert",
   "year": "1755–59",
@@ -185,6 +231,8 @@
  },
  "lafontaine-fables-2/3": {
   "file": "lafontaine-fables-2-3.jpg",
+  "w": 677,
+  "h": 954,
   "caption": "Le Lièvre et la Tortue",
   "artist": "After Jean-Baptiste Oudry, engraved by Chedel",
   "year": "1755–59",
@@ -193,6 +241,8 @@
  },
  "lafontaine-fables-2/4": {
   "file": "lafontaine-fables-2-4.jpg",
+  "w": 686,
+  "h": 947,
   "caption": "La Laitière et le Pot au lait",
   "artist": "After Jean-Baptiste Oudry, engraved by Ryland",
   "year": "1755–59",
@@ -201,6 +251,8 @@
  },
  "perrault-chaperon/0": {
   "file": "perrault-chaperon-0.jpg",
+  "w": 800,
+  "h": 622,
   "caption": "Le petit Chaperon rouge et le loup",
   "artist": "Gustave Doré",
   "year": "1862",
@@ -209,6 +261,8 @@
  },
  "perrault-cendrillon/0": {
   "file": "perrault-cendrillon-0.jpg",
+  "w": 960,
+  "h": 769,
   "caption": "Cendrillon, from Doré's illustrations of Perrault",
   "artist": "Gustave Doré",
   "year": "1862",
@@ -217,6 +271,8 @@
  },
  "perrault-fees/0": {
   "file": "perrault-fees-0.jpg",
+  "w": 960,
+  "h": 1262,
   "caption": "Les Fées, from Doré's illustrations of Perrault",
   "artist": "Gustave Doré",
   "year": "1862",
@@ -225,6 +281,8 @@
  },
  "beaumont-belle/0": {
   "file": "beaumont-belle-0.jpg",
+  "w": 960,
+  "h": 1112,
   "caption": "From Walter Crane's picture book of the tale (English edition)",
   "artist": "Walter Crane",
   "year": "1874",
@@ -233,6 +291,8 @@
  },
  "grimm-maerchen/0": {
   "file": "grimm-maerchen-0.jpg",
+  "w": 640,
+  "h": 306,
   "caption": "Rotkäppchen",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -241,6 +301,8 @@
  },
  "grimm-maerchen/1": {
   "file": "grimm-maerchen-1.jpg",
+  "w": 308,
+  "h": 400,
   "caption": "Die Bremer Stadtmusikanten",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -249,6 +311,8 @@
  },
  "grimm-maerchen/2": {
   "file": "grimm-maerchen-2.jpg",
+  "w": 640,
+  "h": 305,
   "caption": "Hänsel und Gretel",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -257,6 +321,8 @@
  },
  "grimm-maerchen-2/0": {
   "file": "grimm-maerchen-2-0.jpg",
+  "w": 640,
+  "h": 320,
   "caption": "Der Wolf und die sieben jungen Geißlein",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -265,6 +331,8 @@
  },
  "grimm-maerchen-2/1": {
   "file": "grimm-maerchen-2-1.jpg",
+  "w": 361,
+  "h": 400,
   "caption": "Frau Holle",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -273,6 +341,8 @@
  },
  "grimm-maerchen-2/2": {
   "file": "grimm-maerchen-2-2.jpg",
+  "w": 307,
+  "h": 400,
   "caption": "Dornröschen",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -281,6 +351,8 @@
  },
  "grimm-kurz/0": {
   "file": "grimm-kurz-0.jpg",
+  "w": 640,
+  "h": 324,
   "caption": "Der süße Brei",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -289,6 +361,8 @@
  },
  "grimm-kurz/1": {
   "file": "grimm-kurz-1.jpg",
+  "w": 313,
+  "h": 400,
   "caption": "Die Sterntaler",
   "artist": "Otto Ubbelohde",
   "year": "1909",
@@ -297,6 +371,8 @@
  },
  "esope-fables/0": {
   "file": "esope-fables-0.jpg",
+  "w": 551,
+  "h": 692,
   "caption": "Le Renard et les Raisins",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -305,6 +381,8 @@
  },
  "esope-fables/1": {
   "file": "esope-fables-1.jpg",
+  "w": 960,
+  "h": 1246,
   "caption": "La Tortue et le Lièvre",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -313,6 +391,8 @@
  },
  "esope-fables/3": {
   "file": "esope-fables-3.jpg",
+  "w": 960,
+  "h": 520,
   "caption": "La Cigale et les Fourmis",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -321,6 +401,8 @@
  },
  "esope-fables/7": {
   "file": "esope-fables-7.jpg",
+  "w": 715,
+  "h": 947,
   "caption": "Borée et le Soleil",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -329,6 +411,8 @@
  },
  "esope-fables/9": {
   "file": "esope-fables-9.jpg",
+  "w": 960,
+  "h": 932,
   "caption": "Le Chien qui porte de la viande",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -337,6 +421,8 @@
  },
  "esope-fables-2/3": {
   "file": "esope-fables-2-3.jpg",
+  "w": 960,
+  "h": 1201,
   "caption": "Le Loup et le Héron",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -345,6 +431,8 @@
  },
  "esope-fables-2/7": {
   "file": "esope-fables-2-7.jpg",
+  "w": 960,
+  "h": 822,
   "caption": "Le Cheval et l’Âne",
   "artist": "Arthur Rackham",
   "year": "1912",
@@ -353,6 +441,8 @@
  },
  "montaigne-au-lecteur/0": {
   "file": "montaigne-au-lecteur-0.jpg",
+  "w": 698,
+  "h": 900,
   "caption": "Michel de Montaigne, two years before the Essais appeared",
   "artist": "Anonymous, after Dumonstier",
   "year": "1578",
@@ -361,6 +451,8 @@
  },
  "claudius-abendlied/0": {
   "file": "claudius-abendlied-0.jpg",
+  "w": 960,
+  "h": 734,
   "caption": "Moonrise over the Sea, a German evening landscape of the same era",
   "artist": "Caspar David Friedrich",
   "year": "1822",
@@ -369,6 +461,8 @@
  },
  "kinderlieder-fr/0": {
   "file": "kinderlieder-fr-0.jpg",
+  "w": 960,
+  "h": 1198,
   "caption": "Pierrot, the moonlit figure of “Au clair de la lune”",
   "artist": "Jean-Antoine Watteau",
   "year": "c. 1718–19",
@@ -377,6 +471,8 @@
  },
  "hebel-kannitverstan/0": {
   "file": "hebel-kannitverstan-0.jpg",
+  "w": 960,
+  "h": 673,
   "caption": "The town hall on the Dam, Amsterdam, where the story is set",
   "artist": "Unknown printmaker (Rijksmuseum)",
   "year": "c. 1760–1800",
@@ -385,6 +481,8 @@
  },
  "jachowicz-bajki/0": {
   "file": "jachowicz-bajki-0.jpg",
+  "w": 608,
+  "h": 575,
   "caption": "A kitten, from an edition of Konopnicka's Szkolne przygody Pimpusia Sadełko",
   "artist": "Unknown illustrator",
   "year": "1922",
@@ -393,6 +491,8 @@
  },
  "jachowicz-bajki/5": {
   "file": "jachowicz-bajki-5.jpg",
+  "w": 800,
+  "h": 501,
   "caption": "Children in a meadow listen to the first skylark",
   "artist": "Józef Chełmoński",
   "year": "1895",
@@ -401,6 +501,8 @@
  },
  "konopnicka-wiersze/0": {
   "file": "konopnicka-wiersze-0.jpg",
+  "w": 960,
+  "h": 2140,
   "caption": "A willow in the snow, from Konopnicka's Nowe latko",
   "artist": "Piotr Stachiewicz",
   "year": "1896",
@@ -409,6 +511,8 @@
  },
  "konopnicka-wiersze/4": {
   "file": "konopnicka-wiersze-4.jpg",
+  "w": 960,
+  "h": 1226,
   "caption": "Storks at their nest, from Konopnicka's Nowe latko",
   "artist": "Piotr Stachiewicz",
   "year": "1896",
@@ -417,6 +521,8 @@
  },
  "konopnicka-wiersze/5": {
   "file": "konopnicka-wiersze-5.jpg",
+  "w": 960,
+  "h": 742,
   "caption": "In the forest, from an edition of Konopnicka's Na jagody",
   "artist": "Unknown illustrator",
   "year": "1913",
@@ -425,6 +531,8 @@
  },
  "konopnicka-wiersze/7": {
   "file": "konopnicka-wiersze-7.jpg",
+  "w": 960,
+  "h": 740,
   "caption": "Watchful hares at the edge of a field",
   "artist": "Carl Friedrich Deiker",
   "year": "before 1892",
@@ -433,6 +541,8 @@
  },
  "konopnicka-wiersze/8": {
   "file": "konopnicka-wiersze-8.jpg",
+  "w": 960,
+  "h": 628,
   "caption": "Geese on a village road, from Konopnicka's Szczęśliwy światek",
   "artist": "Unknown illustrator",
   "year": "1895",
@@ -441,6 +551,8 @@
  },
  "konopnicka-wiersze-2/1": {
   "file": "konopnicka-wiersze-2-1.jpg",
+  "w": 653,
+  "h": 725,
   "caption": "A kitten, from an edition of Konopnicka's Szkolne przygody Pimpusia Sadełko",
   "artist": "Unknown illustrator",
   "year": "1922",
@@ -449,6 +561,8 @@
  },
  "konopnicka-wiersze-2/5": {
   "file": "konopnicka-wiersze-2-5.jpg",
+  "w": 960,
+  "h": 1229,
   "caption": "Carol singers with their star, from Konopnicka's Nowe latko",
   "artist": "Piotr Stachiewicz",
   "year": "1896",
@@ -457,6 +571,8 @@
  },
  "andersen-zapalki/0": {
   "file": "andersen-zapalki-0.jpg",
+  "w": 730,
+  "h": 820,
   "caption": "The little match girl, from an English edition of Andersen",
   "artist": "Unknown illustrator",
   "year": "1888",
@@ -465,6 +581,8 @@
  },
  "niewiadomska-legendy/0": {
   "file": "niewiadomska-legendy-0.jpg",
+  "w": 960,
+  "h": 983,
   "caption": "Lech and Czech, the legendary brothers",
   "artist": "Unknown woodcutter, for Maciej Miechowita's chronicle",
   "year": "1519",
@@ -473,6 +591,8 @@
  },
  "niewiadomska-legendy/1": {
   "file": "niewiadomska-legendy-1.jpg",
+  "w": 960,
+  "h": 633,
   "caption": "The dragon below Wawel hill",
   "artist": "Unknown woodcutter, for Sebastian Münster's Cosmographia",
   "year": "1550",
@@ -481,6 +601,8 @@
  },
  "niewiadomska-legendy/3": {
   "file": "niewiadomska-legendy-3.jpg",
+  "w": 960,
+  "h": 1521,
   "caption": "King Popiel and the mice",
   "artist": "Unknown woodcutter, for Maciej Miechowita's chronicle",
   "year": "1519",
@@ -489,6 +611,8 @@
  },
  "niewiadomska-legendy/4": {
   "file": "niewiadomska-legendy-4.jpg",
+  "w": 960,
+  "h": 594,
   "caption": "Two strangers visit Piast",
   "artist": "Paulin Gardzielewski",
   "year": "around 1900",
@@ -497,6 +621,8 @@
  },
  "fredro-bajki/1": {
   "file": "fredro-bajki-1.jpg",
+  "w": 949,
+  "h": 787,
   "caption": "Donkeys in a stable",
   "artist": "John Constable",
   "year": "early 19th century",
@@ -505,6 +631,8 @@
  },
  "fredro-bajki/3": {
   "file": "fredro-bajki-3.jpg",
+  "w": 960,
+  "h": 781,
   "caption": "Two cocks fighting",
   "artist": "Melchior d'Hondecoeter",
   "year": "around 1663",
@@ -513,6 +641,8 @@
  },
  "krasicki-bajki/4": {
   "file": "krasicki-bajki-4.jpg",
+  "w": 960,
+  "h": 747,
   "caption": "Wolves in the snow, from Konopnicka's Nowe latko",
   "artist": "Piotr Stachiewicz",
   "year": "1896",
@@ -521,6 +651,8 @@
  },
  "kraszewski-kwiat-paproci/0": {
   "file": "kraszewski-kwiat-paproci-0.jpg",
+  "w": 960,
+  "h": 631,
   "caption": "Midsummer bonfires on St John's Eve",
   "artist": "Franciszek Kostrzewski",
   "year": "1869",
@@ -529,6 +661,8 @@
  },
  "oppman-legendy/1": {
   "file": "oppman-legendy-1.jpg",
+  "w": 426,
+  "h": 180,
   "caption": "A basilisk, from Aldrovandi's natural history",
   "artist": "Unknown woodcutter, for Ulisse Aldrovandi",
   "year": "1640",
@@ -537,6 +671,8 @@
  },
  "oppman-legendy/2": {
   "file": "oppman-legendy-2.jpg",
+  "w": 960,
+  "h": 1059,
   "caption": "The siren in the arms of Old Warsaw, on the cover of a city account book",
   "artist": "Unknown painter",
   "year": "1652",
@@ -545,6 +681,8 @@
  },
  "mickiewicz-ballady/0": {
   "file": "mickiewicz-ballady-0.jpg",
+  "w": 960,
+  "h": 767,
   "caption": "Coming home from the fair, with a wayside pillar",
   "artist": "Franciszek Kostrzewski",
   "year": "around 1850",
@@ -553,6 +691,8 @@
  },
  "mickiewicz-ballady/1": {
   "file": "mickiewicz-ballady-1.jpg",
+  "w": 960,
+  "h": 1411,
   "caption": "The devil runs from Mrs Twardowska",
   "artist": "William Colley Wrankmore",
   "year": "1858",
@@ -561,6 +701,8 @@
  },
  "sienkiewicz-janko/0": {
   "file": "sienkiewicz-janko-0.jpg",
+  "w": 960,
+  "h": 2549,
   "caption": "Janko Muzykant",
   "artist": "Jacek Malczewski",
   "year": "1892",
@@ -569,6 +711,8 @@
  },
  "prus-katarynka/0": {
   "file": "prus-katarynka-0.jpg",
+  "w": 960,
+  "h": 697,
   "caption": "A barrel organ player and his audience",
   "artist": "Alois Greil",
   "year": "1872",
@@ -577,6 +721,8 @@
  },
  "mickiewicz-sonety/0": {
   "file": "mickiewicz-sonety-0.jpg",
+  "w": 960,
+  "h": 600,
   "caption": "Shepherds with a flock of sheep at sunset",
   "artist": "Ivan Aivazovsky",
   "year": "1872",
@@ -585,6 +731,8 @@
  },
  "mickiewicz-sonety/1": {
   "file": "mickiewicz-sonety-1.jpg",
+  "w": 960,
+  "h": 663,
   "caption": "A moonlit night on the Crimean coast",
   "artist": "Ivan Aivazovsky",
   "year": "19th century",
@@ -593,6 +741,8 @@
  },
  "mickiewicz-sonety/2": {
   "file": "mickiewicz-sonety-2.jpg",
+  "w": 960,
+  "h": 645,
   "caption": "The Ninth Wave",
   "artist": "Ivan Aivazovsky",
   "year": "1850",
@@ -601,6 +751,8 @@
  },
  "mickiewicz-sonety/3": {
   "file": "mickiewicz-sonety-3.jpg",
+  "w": 960,
+  "h": 760,
   "caption": "The khan's palace at Bakhchysarai",
   "artist": "Carlo Bossoli",
   "year": "1857",
@@ -609,6 +761,8 @@
  },
  "pan-tadeusz-1/0": {
   "file": "pan-tadeusz-1-0.jpg",
+  "w": 960,
+  "h": 1266,
   "caption": "Zosia in the morning",
   "artist": "Leonard Straszyński",
   "year": "1863",
@@ -617,6 +771,8 @@
  },
  "kochanowski-wiersze/4": {
   "file": "kochanowski-wiersze-4.jpg",
+  "w": 960,
+  "h": 759,
   "caption": "Kochanowski mourns his daughter Urszula",
   "artist": "Jan Matejko",
   "year": "1862",
@@ -625,6 +781,8 @@
  },
  "perrault-chat-botte/0": {
   "file": "perrault-chat-botte-0.jpg",
+  "w": 800,
+  "h": 996,
   "caption": "Le Chat botté calls for help for his master, from Doré's illustrations of Perrault",
   "artist": "Gustave Doré",
   "year": "1867",
@@ -633,6 +791,8 @@
  },
  "perrault-barbe-bleue/0": {
   "file": "perrault-barbe-bleue-0.jpg",
+  "w": 960,
+  "h": 1224,
   "caption": "La Barbe-Bleue hands over the keys",
   "artist": "Gustave Doré (later coloured)",
   "year": "1862",
@@ -641,6 +801,8 @@
  },
  "daudet-chevre/0": {
   "file": "daudet-chevre-0.jpg",
+  "w": 960,
+  "h": 1345,
   "caption": "The opening page in an illustrated edition of Lettres de mon moulin",
   "artist": "Flammarion edition",
   "year": "1904",
@@ -649,6 +811,8 @@
  },
  "maupassant-parure/0": {
   "file": "maupassant-parure-0.jpg",
+  "w": 450,
+  "h": 720,
   "caption": "La Parure on the cover of Gil Blas illustré",
   "artist": "Théophile Steinlen",
   "year": "1893",
@@ -657,6 +821,8 @@
  },
  "verlaine-poemes/0": {
   "file": "verlaine-poemes-0.jpg",
+  "w": 960,
+  "h": 711,
   "caption": "Paul Verlaine in a Paris café, photograph",
   "artist": "Dornac",
   "year": "1892",
@@ -665,6 +831,8 @@
  },
  "verlaine-poemes/1": {
   "file": "verlaine-poemes-1.jpg",
+  "w": 779,
+  "h": 710,
   "caption": "Verlaine in the rain, with the poem's first lines",
   "artist": "Frédéric-Auguste Cazals",
   "year": "1896",
@@ -673,6 +841,8 @@
  },
  "hugo-poemes/0": {
   "file": "hugo-poemes-0.jpg",
+  "w": 960,
+  "h": 1618,
   "caption": "Victor Hugo in exile on Jersey, photographed by his son",
   "artist": "Charles Hugo",
   "year": "c. 1853",
@@ -681,6 +851,8 @@
  },
  "hugo-poemes/1": {
   "file": "hugo-poemes-1.jpg",
+  "w": 960,
+  "h": 1371,
   "caption": "Victor Hugo in old age, photograph",
   "artist": "Atelier Nadar",
   "year": "c. 1883",
@@ -689,6 +861,8 @@
  },
  "rimbaud-poemes/0": {
   "file": "rimbaud-poemes-0.jpg",
+  "w": 446,
+  "h": 600,
   "caption": "Arthur Rimbaud at seventeen, photograph",
   "artist": "Étienne Carjat",
   "year": "c. 1872",
@@ -697,6 +871,8 @@
  },
  "dubellay-ulysse/0": {
   "file": "dubellay-ulysse-0.jpg",
+  "w": 824,
+  "h": 1348,
   "caption": "Joachim du Bellay",
   "artist": "Léonard Gaultier",
   "year": "1622",
@@ -705,6 +881,8 @@
  },
  "baudelaire-poemes/0": {
   "file": "baudelaire-poemes-0.jpg",
+  "w": 960,
+  "h": 1215,
   "caption": "Charles Baudelaire, photograph",
   "artist": "Étienne Carjat",
   "year": "c. 1863",
@@ -713,6 +891,8 @@
  },
  "grimm-maerchen-3/0": {
   "file": "grimm-maerchen-3-0.jpg",
+  "w": 960,
+  "h": 1337,
   "caption": "Aschenputtel and the doves",
   "artist": "Alexander Zick",
   "year": "19th century",
@@ -721,6 +901,8 @@
  },
  "grimm-maerchen-3/1": {
   "file": "grimm-maerchen-3-1.jpg",
+  "w": 892,
+  "h": 673,
   "caption": "Sneewittchen and the seven dwarfs",
   "artist": "Franz Jüttner",
   "year": "c. 1905–10",
@@ -729,6 +911,8 @@
  },
  "grimm-maerchen-3/2": {
   "file": "grimm-maerchen-3-2.jpg",
+  "w": 663,
+  "h": 977,
   "caption": "Rumpelstilzchen and the miller's daughter",
   "artist": "J. E. Rogers",
   "year": "1870",
@@ -737,6 +921,8 @@
  },
  "grimm-maerchen-3/3": {
   "file": "grimm-maerchen-3-3.jpg",
+  "w": 800,
+  "h": 1306,
   "caption": "The enchantress climbs up to Rapunzel",
   "artist": "Arthur Rackham",
   "year": "1909",
@@ -745,6 +931,8 @@
  },
  "heine-gedichte/0": {
   "file": "heine-gedichte-0.jpg",
+  "w": 960,
+  "h": 1144,
   "caption": "Heinrich Heine",
   "artist": "Moritz Daniel Oppenheim",
   "year": "1831",
@@ -753,6 +941,8 @@
  },
  "heine-gedichte/2": {
   "file": "heine-gedichte-2.jpg",
+  "w": 700,
+  "h": 1155,
   "caption": "The Lore-Ley above the Rhine",
   "artist": "Eduard von Steinle",
   "year": "1864",
@@ -761,6 +951,8 @@
  },
  "heine-gedichte/3": {
   "file": "heine-gedichte-3.jpg",
+  "w": 960,
+  "h": 1362,
   "caption": "Heine during his years in Paris",
   "artist": "Tony Johannot, engraved by Jakob Felsing",
   "year": "1837",
@@ -769,6 +961,8 @@
  },
  "goethe-balladen/0": {
   "file": "goethe-balladen-0.jpg",
+  "w": 960,
+  "h": 660,
   "caption": "The Erlkönig reaches for the child",
   "artist": "Moritz von Schwind",
   "year": "c. 1830",
@@ -777,6 +971,8 @@
  },
  "goethe-balladen/1": {
   "file": "goethe-balladen-1.jpg",
+  "w": 960,
+  "h": 1059,
   "caption": "The sorcerer's apprentice and the broom",
   "artist": "Ferdinand Barth",
   "year": "1882",
@@ -785,6 +981,8 @@
  },
  "rilke-gedichte/0": {
   "file": "rilke-gedichte-0.jpg",
+  "w": 375,
+  "h": 600,
   "caption": "Rainer Maria Rilke, photograph",
   "artist": "Unknown photographer",
   "year": "1900",
@@ -793,6 +991,8 @@
  },
  "rilke-gedichte/1": {
   "file": "rilke-gedichte-1.jpg",
+  "w": 331,
+  "h": 444,
   "caption": "Rilke in Moscow, painted from memory",
   "artist": "Leonid Pasternak",
   "year": "1928",
@@ -801,6 +1001,8 @@
  },
  "kafka-parabeln/0": {
   "file": "kafka-parabeln-0.jpg",
+  "w": 494,
+  "h": 794,
   "caption": "Franz Kafka as a young doctor of law, photograph",
   "artist": "Atelier Jacobi",
   "year": "1906",
@@ -809,6 +1011,8 @@
  },
  "kafka-parabeln/1": {
   "file": "kafka-parabeln-1.jpg",
+  "w": 960,
+  "h": 1303,
   "caption": "Franz Kafka, photograph",
   "artist": "Unknown photographer",
   "year": "1917",
@@ -817,6 +1021,8 @@
  },
  "hoffmann-struwwelpeter/0": {
   "file": "hoffmann-struwwelpeter-0.jpg",
+  "w": 542,
+  "h": 802,
   "caption": "Der böse Friederich, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -825,6 +1031,8 @@
  },
  "hoffmann-struwwelpeter/1": {
   "file": "hoffmann-struwwelpeter-1.jpg",
+  "w": 603,
+  "h": 810,
   "caption": "Paulinchen, Minz and Maunz, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -833,6 +1041,8 @@
  },
  "hoffmann-struwwelpeter/2": {
   "file": "hoffmann-struwwelpeter-2.jpg",
+  "w": 492,
+  "h": 679,
   "caption": "The hare takes aim at the hunter, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -841,6 +1051,8 @@
  },
  "hoffmann-struwwelpeter/3": {
   "file": "hoffmann-struwwelpeter-3.jpg",
+  "w": 539,
+  "h": 814,
   "caption": "Konrad and the tailor, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -849,6 +1061,8 @@
  },
  "hoffmann-struwwelpeter/4": {
   "file": "hoffmann-struwwelpeter-4.jpg",
+  "w": 576,
+  "h": 807,
   "caption": "Suppen-Kaspar, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -857,6 +1071,8 @@
  },
  "hoffmann-struwwelpeter/5": {
   "file": "hoffmann-struwwelpeter-5.jpg",
+  "w": 551,
+  "h": 736,
   "caption": "Zappel-Philipp pulls down the tablecloth, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -865,6 +1081,8 @@
  },
  "hoffmann-struwwelpeter/6": {
   "file": "hoffmann-struwwelpeter-6.jpg",
+  "w": 503,
+  "h": 801,
   "caption": "Hanns Guck-in-die-Luft, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -873,6 +1091,8 @@
  },
  "hoffmann-struwwelpeter/7": {
   "file": "hoffmann-struwwelpeter-7.jpg",
+  "w": 580,
+  "h": 830,
   "caption": "The flying Robert, from the author's own picture book",
   "artist": "Heinrich Hoffmann",
   "year": "1858",
@@ -881,6 +1101,8 @@
  },
  "busch-max-moritz/0": {
   "file": "busch-max-moritz-0.jpg",
+  "w": 960,
+  "h": 767,
   "caption": "Max und Moritz",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -889,6 +1111,8 @@
  },
  "busch-max-moritz/1": {
   "file": "busch-max-moritz-1.jpg",
+  "w": 960,
+  "h": 435,
   "caption": "Witwe Bolte's hens in the apple tree",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -897,6 +1121,8 @@
  },
  "busch-max-moritz/2": {
   "file": "busch-max-moritz-2.jpg",
+  "w": 960,
+  "h": 445,
   "caption": "Witwe Bolte blames the dog",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -905,6 +1131,8 @@
  },
  "busch-max-moritz/3": {
   "file": "busch-max-moritz-3.jpg",
+  "w": 960,
+  "h": 553,
   "caption": "Schneider Böck in the water",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -913,6 +1141,8 @@
  },
  "busch-max-moritz/4": {
   "file": "busch-max-moritz-4.jpg",
+  "w": 960,
+  "h": 584,
   "caption": "Lehrer Lämpel lights his pipe",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -921,6 +1151,8 @@
  },
  "busch-max-moritz/5": {
   "file": "busch-max-moritz-5.jpg",
+  "w": 960,
+  "h": 662,
   "caption": "Onkel Fritz and the beetles",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -929,6 +1161,8 @@
  },
  "busch-max-moritz/6": {
   "file": "busch-max-moritz-6.jpg",
+  "w": 960,
+  "h": 672,
   "caption": "Into the oven",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -937,6 +1171,8 @@
  },
  "busch-max-moritz/7": {
   "file": "busch-max-moritz-7.jpg",
+  "w": 960,
+  "h": 584,
   "caption": "Bauer Mecke finds the boys in the grain",
   "artist": "Wilhelm Busch",
   "year": "1865",
@@ -945,6 +1181,8 @@
  },
  "busch-max-moritz/8": {
   "file": "busch-max-moritz-8.jpg",
+  "w": 960,
+  "h": 427,
   "caption": "What the ducks were given",
   "artist": "Wilhelm Busch",
   "year": "1865",

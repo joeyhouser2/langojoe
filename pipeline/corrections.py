@@ -39,6 +39,13 @@ FR_POSSESSIVES = {form: lemma for lemma, forms in {
 FR_WRONG_LEMMAS = {"moi", "toi", "soi", "lui", "le", "il", "ils", "elle", "son", "leur"}
 DE_PRONOUNS = {"mich": "ich", "mir": "ich", "dich": "du", "dir": "du", "uns": "wir", "euch": "ihr",
                "ihn": "er", "ihm": "er"}
+# The tagger often calls du, dich and dir "1st person". These forms leave no doubt, so they are set outright.
+SURE_FEATS = {
+    "de": {"ich": {"Person": "1", "Case": "Nom"}, "mich": {"Person": "1", "Case": "Acc"}, "mir": {"Person": "1", "Case": "Dat"},
+           "du": {"Person": "2", "Case": "Nom"}, "dich": {"Person": "2", "Case": "Acc"}, "dir": {"Person": "2", "Case": "Dat"}},
+    "fr": {**{f: {"Person": "1"} for f in ("je", "j'", "me", "m'", "moi")},
+           **{f: {"Person": "2"} for f in ("tu", "te", "t'", "toi")}},
+}
 DE_ALL = {"all", "alle", "alles", "aller", "allen", "allem"}
 
 
@@ -74,6 +81,21 @@ def rule_lemma(tok: dict, lang: str, lex: Optional[Lexicon]) -> str:
     return lemma
 
 
+def fix_feats(tok: dict, lang: str) -> bool:
+    """Set the person (and case) of pronouns whose form allows only one; True when that changed something."""
+    form = (tok.get("n") or tok["t"]).lower().replace("\u2019", "'")
+    sure = SURE_FEATS.get(lang, {}).get(form)
+    if not sure or tok["p"] != "PRON" or not tok.get("m"):
+        return False
+    feats = dict(f.split("=", 1) for f in tok["m"].split("|"))
+    feats.update(sure)
+    new = "|".join(f"{k}={v}" for k, v in sorted(feats.items(), key=lambda f: f[0].lower()))
+    if new == tok["m"]:
+        return False
+    tok["m"] = new
+    return True
+
+
 def apply(text: Dict[str, Any], lex: Optional[Lexicon] = None,
           corrections: Optional[Dict[str, List[dict]]] = None) -> List[dict]:
     """Change the tokens in place; returns the ones that changed. Lexicon entries are up to the caller."""
@@ -90,6 +112,7 @@ def apply(text: Dict[str, Any], lex: Optional[Lexicon] = None,
                 tok["m"] = fix["m"]
             elif before[1] != fix["p"]:
                 tok.pop("m", None)
+        fix_feats(tok, text["lang"])
         if (tok["l"], tok["p"]) != before:
             changed.append(tok)
     return changed

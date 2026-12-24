@@ -403,7 +403,7 @@ async function renderReader(id, chapterIndex) {
         () => A.speak(A.spokenText(chapter.paragraphs[selected.para].slice(ca, cb + 1)), lang)),
       A.hasVoice(lang) ? null : h("span", { class: "why" }, ` No ${LANG_REVIEW[lang]} voice found on this device; the default voice is used.`)) : null;
 
-    fill(margin, 
+    const body = h("div", { class: "margin-body" },
       h("p", { class: "head", lang }, tok.t),
       listen,
       tok.n && tok.n !== tok.t
@@ -434,9 +434,12 @@ async function renderReader(id, chapterIndex) {
           "",
         ].join("\n")),
         target: "_blank", rel: "noopener" }, "Report this word")));
+    fill(margin, h("button", { type: "button", class: "close", "aria-label": "Close word details", onclick: closePanel }, "\u00d7"), body);
     margin.hidden = false;
     placeMargin();
   }
+
+  function closePanel() { selected = null; refresh(); renderPanel(); }
 
   // Where the word panel is a sheet along the bottom; the English column needs its place sooner.
   // Keep in step with the same widths in style.css.
@@ -458,16 +461,18 @@ async function renderReader(id, chapterIndex) {
     selected = { el, para: +el.dataset.p, idx: +el.dataset.i };
     refresh();
     renderPanel();
-    // When the panel is a bottom sheet, keep the chosen word visible above it.
+    // When the panel is a bottom sheet, keep the chosen word and the next line or two visible above it.
     if (isSheet()) {
-      const limit = window.innerHeight - margin.offsetHeight - 16;
-      const bottom = el.getBoundingClientRect().bottom;
-      if (bottom > limit) window.scrollBy({ top: bottom - limit + 24 });
+      const word = el.getBoundingClientRect();
+      const limit = margin.getBoundingClientRect().top - 2.5 * parseFloat(getComputedStyle(page).lineHeight);
+      if (word.bottom > limit) window.scrollBy({ top: Math.min(word.bottom - limit, Math.max(0, word.top - 16)) });
     }
   }
 
   page.addEventListener("click", (e) => {
     const el = e.target.closest(".w");
+    // On a sheet, tapping the page beside the words, or the chosen word again, puts it away.
+    if (isSheet() && selected && (!el || el === selected.el)) { closePanel(); return; }
     if (!el) return;
     page.focus({ preventScroll: true });
     select(el);
@@ -485,7 +490,7 @@ async function renderReader(id, chapterIndex) {
       const ctxText = V.contextAround(chapter.paragraphs[selected.para], selected.idx, text.form);
       setStatusFor(tok, { "0": "new", "1": "learning", "2": "known" }[e.key], ctxText);
     } else if (e.key === "Escape") {
-      selected = null; refresh(); renderPanel();
+      closePanel();
     }
   });
   if (resizeHandler) window.removeEventListener("resize", resizeHandler);
@@ -533,7 +538,7 @@ async function renderReader(id, chapterIndex) {
 
   const pic = art[`${id}/${ci}`];
   const figure = pic ? h("figure", { class: "plate" },
-    h("img", { src: `art/${pic.file}`, alt: pic.caption, loading: "lazy" }),
+    h("img", { src: `art/${pic.file}`, alt: pic.caption, width: pic.w, height: pic.h, loading: "lazy" }),
     h("figcaption", {}, `${pic.caption}. ${pic.artist}, ${pic.year}. `,
       h("a", { href: pic.source, target: "_blank", rel: "noopener" }, pic.licence))) : null;
 
@@ -946,7 +951,7 @@ function renderGuide() {
         h("li", {}, h("b", {}, "what the ending means"), ": singular feminine, 3rd person present indicative, and so on; in Polish also the case and whether the verb is perfective;"),
         h("li", {}, h("b", {}, "Here:"), " the meaning that fits this sentence, with the other meanings one click away under ", h("i", {}, "Other meanings"), ";"),
         h("li", {}, h("b", {}, "Origin"), ": where the word comes from. When it goes back to Greek, Latin or Old English, links take you to the sister readers ", h("a", { href: "https://kevilex.com/", target: "_blank", rel: "noopener" }, "Kevilex"), " and ", h("a", { href: "https://lectio.studiuminstitute.org/", target: "_blank", rel: "noopener" }, "Lectio"), ".")),
-      p("On a keyboard, ", key("←"), " and ", key("→"), " move to the previous or next word, and ", key("Esc"), " closes the panel."),
+      p("On a keyboard, ", key("←"), " and ", key("→"), " move to the previous or next word, and ", key("Esc"), " closes the panel. On a phone, tap × or a blank part of the page to close it."),
       p(h("span", { class: "guide-note" }, "The meanings are chosen automatically and have not all been checked by a person. If one looks wrong, open Other meanings."))),
 
     step(3, "Older spellings",

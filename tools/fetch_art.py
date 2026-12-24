@@ -224,8 +224,10 @@ def main() -> int:
                 problems.append(f"download failed, run again: {title} ({e})")
                 continue
             time.sleep(12)
+        with Image.open(OUT / name) as im:
+            width, height = im.size
         art[f"{text_id}/{ci}"] = {
-            "file": name, "caption": caption, "artist": artist, "year": year,
+            "file": name, "w": width, "h": height, "caption": caption, "artist": artist, "year": year,
             "licence": lic, "source": ii["descriptionurl"]}
     (OUT / "art.json").write_text(json.dumps(art, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(art)} images in {OUT}")

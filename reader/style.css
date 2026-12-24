@@ -125,6 +125,13 @@ a { color: var(--verdigris); }
   font-family: var(--sans); font-size: 0.95rem;
 }
 .margin[hidden] { display: none; }
+.margin .close {
+  position: absolute; top: 0.4rem; right: 0.5rem; z-index: 1; width: 2.75rem; height: 2.75rem; padding: 0;
+  font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer;
+  color: var(--margin-ink); background: var(--page); border: 0; border-radius: 4px;
+}
+.margin .close:hover { color: var(--ink); }
+.margin-body > .head { padding-right: 2.75rem; }
 .margin .head { font-family: var(--serif); font-size: 2rem; line-height: 1.1; margin: 0; font-weight: 500; }
 .margin .modern { color: var(--margin-ink); margin: 0.25rem 0 0; }
 .margin .modern b { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); font-weight: 500; }
@@ -165,12 +172,16 @@ a { color: var(--verdigris); }
 
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1fr; padding-top: 1.75rem; }
-  .reader-grid { padding-right: 0; padding-bottom: 14rem; }
+  .reader-grid { padding-right: 0; }
   .margin {
-    position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto;
-    max-height: 55vh; overflow-y: auto; border-left: 0; border-top: 3px solid var(--verdigris);
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto; padding: 0;
+    border-left: 0; border-top: 3px solid var(--verdigris);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
   }
+  .margin-body { max-height: 42vh; overflow-y: auto; padding: 0.8rem 1.15rem 0; }
+  /* Learning and Known stay in reach while the meanings scroll. */
+  .margin-body .setters { position: sticky; bottom: 0; background: var(--page); padding: 0.5rem 0 0.7rem; margin-top: 0.4rem; }
+  .margin-body .report { padding-bottom: 0.8rem; }
   .hint { display: none; }
   .row { grid-template-columns: 1fr; }
   .row .facts { text-align: left; }
@@ -299,7 +310,7 @@ table.sources td { color: var(--margin-ink); }
 .guide-start .btn { text-decoration: none; padding: 0.55rem 1.1rem; font-size: 1rem; }
 @media (max-width: 900px) {
   .guide-demo { grid-template-columns: 1fr; padding: 1rem; }
-  .guide-demo .guide-demo-panel { position: static !important; max-height: none; box-shadow: none; border-top: 0; border-left: 3px solid var(--verdigris); }
+  .guide-demo .guide-demo-panel { position: static !important; padding: 1rem 1.15rem 1.1rem; box-shadow: none; border-top: 0; border-left: 3px solid var(--verdigris); }
 }
 
 /* ---- support ---- */
@@ -334,12 +345,25 @@ table.sources td { color: var(--margin-ink); }
   .with-en { max-width: none; }
 }
 @media (min-width: 901px) and (max-width: 1359px) {
-  .with-en { padding-right: 0; padding-bottom: 20rem; }
+  .with-en { padding-right: 0; }
   .with-en .margin {
-    position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto;
-    max-height: 45vh; overflow-y: auto; border-left: 0; border-top: 3px solid var(--verdigris);
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15); columns: 2; column-gap: 2.5rem; padding: 1rem 2rem;
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto; padding: 0;
+    border-left: 0; border-top: 3px solid var(--verdigris);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
   }
+  .with-en .margin-body { max-height: 42vh; overflow-y: auto; columns: 2; column-gap: 2.5rem; padding: 1rem 4rem 1rem 2rem; }
+}
+/* While the word panel is a sheet, the page can scroll far enough to bring its last line above it. */
+@media (max-width: 900px) {
+  html:has(.reader-grid > .margin:not([hidden])) { scroll-padding-bottom: 48vh; }
+  .shell:has(.reader-grid > .margin:not([hidden])) { padding-bottom: 52vh; }
+}
+@media (max-width: 1359px) {
+  html:has(.with-en > .margin:not([hidden])) { scroll-padding-bottom: 48vh; }
+  .shell:has(.with-en > .margin:not([hidden])) { padding-bottom: 52vh; }
+}
+@supports not selector(:has(a)) {
+  @media (max-width: 1359px) { .reader-grid { padding-bottom: 52vh; } }
 }
 .page .en {
   font-family: var(--sans, system-ui, sans-serif); font-size: calc(0.95rem * var(--scale)); line-height: 1.5;

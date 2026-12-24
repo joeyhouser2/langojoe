@@ -41,6 +41,15 @@ def make_lexicon(folder, entries, forms):
 
 
 class Rules(unittest.TestCase):
+    def test_du_dich_dir_and_te_are_second_person(self):
+        toks = [W("dir", "du", "PRON", "Case=Nom|Number=Sing|Person=1|PronType=Prs"), W("Du", "du", "PRON", "Case=Nom|Number=Sing|Person=2|PronType=Prs")]
+        corrections.apply(text(toks, lang="de"))
+        self.assertEqual(toks[0]["m"], "Case=Dat|Number=Sing|Person=2|PronType=Prs")
+        self.assertEqual(toks[1]["m"], "Case=Nom|Number=Sing|Person=2|PronType=Prs")
+        te = [W("t\u2019", "te", "PRON", "Number=Sing|Person=1|PronType=Prs")]
+        corrections.apply(text(te))
+        self.assertEqual(te[0]["m"], "Number=Sing|Person=2|PronType=Prs")
+
     def test_french_pronouns_and_possessives_keep_their_own_entry(self):
         toks = [W("Je", "moi", "PRON"), W("j\u2019", "moi", "PRON"), W("elle", "lui", "PRON"), W("la", "lui", "PRON"),
                 W("lui", "lui", "PRON"), W("ma", "son", "DET"), W("vostre", "son", "DET", n="votre"), W("sa", "son", "DET"),
