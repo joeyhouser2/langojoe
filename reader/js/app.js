@@ -175,7 +175,14 @@ async function renderSources() {
   let sources = {};
   try { sources = await getJSON("../data/sources.json"); } catch { /* list texts without sources */ }
   if (!art) art = await getJSON("art/art.json").catch(() => ({}));
-  const rows = library.texts.map((t) => {
+  // French, German, Polish: the same order as the library
+  const place = (t) => (t ? Object.keys(LANG_NAMES).indexOf(t.lang) : 99);
+  const texts = [...library.texts].sort((a, b) => place(a) - place(b));
+  const pictures = Object.entries(art || {}).map(([key, a]) => {
+    const [tid, ch] = key.split("/");
+    return { tid, ch, a, t: library.texts.find((x) => x.id === tid) };
+  }).sort((x, y) => place(x.t) - place(y.t));
+  const rows = texts.map((t) => {
     const src = sources[t.id] || {};
     return h("tr", {},
       h("td", { lang: t.lang }, h("a", { href: `#/read/${t.id}/0` }, t.title)),
@@ -199,9 +206,7 @@ async function renderSources() {
       "taken from Wikimedia Commons, the Cleveland Museum of Art and the Rijksmuseum. Each caption names the artist and links to the file's page, which gives its licence."),
     h("div", { class: "table-wrap" }, h("table", { class: "sources" },
       h("thead", {}, h("tr", {}, h("th", {}, "Text"), h("th", {}, "Picture"), h("th", {}, "Licence"))),
-      h("tbody", {}, Object.entries(art || {}).map(([key, a]) => {
-        const [tid, ch] = key.split("/");
-        const t = library.texts.find((x) => x.id === tid);
+      h("tbody", {}, pictures.map(({ tid, ch, a, t }) => {
         return h("tr", {},
           h("td", {}, h("a", { href: `#/read/${tid}/${ch}` }, t ? t.title : tid)),
           h("td", {}, link(a.source, `${a.caption} (${a.artist}, ${a.year})`)),

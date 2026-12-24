@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .senses import NON_LEXICAL, parse_feats, senses_of
+from .tokens import ABBREVIATIONS
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
@@ -161,7 +162,8 @@ def _unit_ranges(para: List[dict], poem: bool) -> List[Tuple[int, int]]:
         return [(0, len(para))] if para else []
     ranges, start, i = [], 0, 0
     while i < len(para):
-        if para[i].get("p") == "PUNCT" and para[i].get("t") in SENT_END:
+        abbreviated = i > 0 and para[i].get("t") == "." and para[i - 1].get("t") in ABBREVIATIONS  # M. Seguin
+        if para[i].get("p") == "PUNCT" and para[i].get("t") in SENT_END and not abbreviated:
             j = i + 1
             while j < len(para) and para[j].get("t") in CLOSERS:
                 j += 1

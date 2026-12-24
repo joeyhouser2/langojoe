@@ -6,6 +6,7 @@ export const BOXES = [0, 1, 3, 7, 14, 30, 60]; // days until the next review, pe
 const AGAIN_DELAY = 10 * 60 * 1000;
 const GRAMMAR_POS = new Set(["DET", "ADP", "PRON", "CCONJ", "SCONJ", "AUX", "PART"]);
 const SENT_END = new Set([".", "!", "?", "\u2026"]);
+const ABBREVIATIONS = new Set(["M", "Mme", "Mlle", "MM", "Dr", "Hr", "Nr", "St", "Fr", "Prof"]); // as in pipeline/tokens.py
 const CLOSERS = new Set(['"', "\u00bb", "\u201d", "\u2019", ")", "\u201c"]);
 
 export const keyOf = (lang, lemma, pos) => `${lang}:${lemma}|${pos}`;
@@ -130,10 +131,12 @@ export function tokenText(tok, modern) {
 // The sentence containing tokens[i], as plain text, for review cards.
 // Index range [a, b] of the sentence containing tokens[i].
 export function sentenceRange(tokens, i) {
+  // the full stop of "M. Seguin" ends nothing
+  const ends = (k) => SENT_END.has(tokens[k].t) && !(tokens[k].t === "." && k > 0 && ABBREVIATIONS.has(tokens[k - 1].t));
   let a = i;
-  while (a > 0 && !SENT_END.has(tokens[a - 1].t) && !CLOSERS.has(tokens[a - 1].t)) a--;
+  while (a > 0 && !ends(a - 1) && !CLOSERS.has(tokens[a - 1].t)) a--;
   let b = i;
-  while (b < tokens.length - 1 && !SENT_END.has(tokens[b].t)) b++;
+  while (b < tokens.length - 1 && !ends(b)) b++;
   while (b < tokens.length - 1 && CLOSERS.has(tokens[b + 1].t)) b++;
   return [a, b];
 }

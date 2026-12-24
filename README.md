@@ -37,7 +37,16 @@ The hosted site leaves out the excerpts and pastiches except Montaigne, and name
 | Perrault, *Cendrillon* (1697, B1) | Grimm, *Rotkäppchen*, *Die Bremer Stadtmusikanten*, *Hänsel und Gretel* (1812, A2) |
 | Perrault, *Les Fées* (1697, A2) | Grimm, *Der Wolf und die sieben jungen Geißlein*, *Frau Holle*, *Dornröschen* (1812, A2) |
 | La Fontaine, five more fables, from *Le Chêne et le Roseau* to *La Laitière et le Pot au lait* (1668 to 1678, verse, B1) | Hebel, *Kannitverstan* (1808, B1) |
-| Leprince de Beaumont, *La Belle et la Bête* (1756, 1806 edition, B1) | |
+| Leprince de Beaumont, *La Belle et la Bête* (1756, 1806 edition, B1) | Hoffmann, *Der Struwwelpeter*, 8 stories (1845, verse, A2) |
+| Perrault, *Le Chat botté* (1697, A2) | Grimm, *Aschenputtel*, *Sneewittchen*, *Rumpelstilzchen*, *Rapunzel* (1857 text, A2) |
+| Perrault, *La Barbe-Bleue* (1697, B1) | Busch, *Max und Moritz* (1865, verse, B1) |
+| Daudet, *La chèvre de monsieur Seguin* (1866, B1) | Heine, 4 poems with *Die Lore-Ley* (1827, B1) |
+| Verlaine, 3 poems with *Chanson d’automne* (1866, B1) | Goethe, *Erlkönig*, *Der Zauberlehrling* (1782, B2) |
+| Hugo, *Demain, dès l’aube*, *Vieille chanson du jeune temps* (1856, B1) | Rilke, 4 poems with *Der Panther* (1907, B2) |
+| Maupassant, *La Parure* (1884, B2) | Kafka, *Vor dem Gesetz*, *Eine kaiserliche Botschaft* (1915, C1) |
+| Rimbaud, *Le Dormeur du val*, *Ma Bohême* (1870, B2) | |
+| Du Bellay, *Heureux qui, comme Ulysse* (1558, original spelling, B2) | |
+| Baudelaire, *L’Albatros*, *L’Invitation au voyage* (1857, C1) | |
 
 The Polish shelf, below French and German in the library:
 

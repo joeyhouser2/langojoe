@@ -1,0 +1,40 @@
+# Words the Wiktionary extract lacks, written by hand for the texts in this library.
+# lemma | part of speech | meaning | other printed forms   (same format as pl.txt)
+# No meaning: only adds forms to a word the dictionary has.
+Mme|noun|Mrs, Madame (abbreviation of madame)|mme
+côté-ci|noun|this side (de ce côté-ci: on this side)|
+jour-là|noun|that day (ce jour-là: on that day)|
+clef-ci|noun|this key (cette clef-ci: this key here)|
+rumeur-là|noun|that murmur (cette rumeur-là: that sound)|
+saison-ci|noun|this season (cette saison-ci: this season)|
+demi-quart|noun|half a quarter (half of a quarter of an hour: about seven minutes)|
+fais-leur|verb|make them, have them (fais + leur)|
+épleuré|adj|in tears (usual spelling: éploré)|épleurée
+zébré|adj|striped|zébrée zébrés zébrées
+buissière|noun|box-tree thicket|buissières
+nippé|adj|dressed, rigged out (familiar)|nippée
+par-là|adv|over there; by that|
+cabro|noun|goat (Provençal: chèvre)|
+moussu|noun|Mr (Provençal: monsieur)|
+battégue|verb|fought (Provençal: battit)|
+touto|adj|all, whole (Provençal: toute)|
+neui|noun|night (Provençal: nuit)|
+emé|prep|with (Provençal: avec)|
+piei|adv|then (Provençal: puis)|
+Mê|intj|baa! (a goat's cry)|mê
+Grande-Ourse|name|the Great Bear, the Plough (constellation)|
+Palais-Royal|name|the Palais-Royal, a palace and arcade in Paris known for its shops|
+Harfleur|name|Harfleur, a port on the Seine in Normandy|
+Lyré|name|Liré, Du Bellay's home village in Anjou|
+Carabas|name|Carabas, the title the cat invents for his master|
+Gringoire|name|Gringoire, the poor poet to whom the story is told|
+Loisel|name|Loisel (surname)|
+Apollo|name|Apollo, god of poetry|
+Brébant|name|Brébant, a fashionable restaurant in Paris|
+Esméralda|name|Esmeralda, the Gypsy girl with a goat in Hugo's Notre-Dame de Paris|
+Ramponneau|name|Ramponneau (surname)|
+sofa||| sophas
+hou|intj|howl! (the wolf)|Hou
+lasseron|noun|sow thistle, a wild plant rabbits like|lasserons
+longe|noun|tether, lead rope|longes
+soûl|adj|drunk|soûle soûls soûles

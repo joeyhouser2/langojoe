@@ -54,6 +54,10 @@ class TranslateTest(unittest.TestCase):
         self.assertEqual([(u[0], u[1], u[2], u[3]) for u in units], [(0, 0, 0, 3), (0, 0, 3, 6), (1, 0, 0, 3)])
         self.assertEqual(units[0][4], "Un renard.")
 
+    def test_an_abbreviated_title_does_not_end_a_unit(self):
+        para = [tok("Voici"), tok("M", False), punct("."), tok("Seguin", False), punct(".")]
+        self.assertEqual(llm_senses._unit_ranges(para, False), [(0, 5)])
+
     def test_verse_units_are_stanzas_with_line_breaks(self):
         poem = dict(PROSE, form="poem", chapters=[{"title": "x", "paragraphs": [
             [tok("Vogel"), tok("singt", False), {"t": "", "p": "BR"}, tok("Kind"), tok("lacht", False)]]}])

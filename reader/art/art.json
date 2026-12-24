@@ -622,5 +622,333 @@
   "year": "1862",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Jan_Matejko_-_Jan_Kochanowski_nad_zw%C5%82okami_Urszulki_(1862).png"
+ },
+ "perrault-chat-botte/0": {
+  "file": "perrault-chat-botte-0.jpg",
+  "caption": "Le Chat botté calls for help for his master, from Doré's illustrations of Perrault",
+  "artist": "Gustave Doré",
+  "year": "1867",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lechatbotte1.jpg"
+ },
+ "perrault-barbe-bleue/0": {
+  "file": "perrault-barbe-bleue-0.jpg",
+  "caption": "La Barbe-Bleue hands over the keys",
+  "artist": "Gustave Doré (later coloured)",
+  "year": "1862",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Barbebleue1.jpg"
+ },
+ "daudet-chevre/0": {
+  "file": "daudet-chevre-0.jpg",
+  "caption": "The opening page in an illustrated edition of Lettres de mon moulin",
+  "artist": "Flammarion edition",
+  "year": "1904",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Ch%C3%A8vre_de_monsieur_Seguin_de_Daudet.jpg"
+ },
+ "maupassant-parure/0": {
+  "file": "maupassant-parure-0.jpg",
+  "caption": "La Parure on the cover of Gil Blas illustré",
+  "artist": "Théophile Steinlen",
+  "year": "1893",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Parure_-_Gil_Blas.jpg"
+ },
+ "verlaine-poemes/0": {
+  "file": "verlaine-poemes-0.jpg",
+  "caption": "Paul Verlaine in a Paris café, photograph",
+  "artist": "Dornac",
+  "year": "1892",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Dornac_Paul_Verlaine_1892.jpg"
+ },
+ "verlaine-poemes/1": {
+  "file": "verlaine-poemes-1.jpg",
+  "caption": "Verlaine in the rain, with the poem's first lines",
+  "artist": "Frédéric-Auguste Cazals",
+  "year": "1896",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Verlaine_by_Cazals_(Il_pleure_dans_mon_coeur).jpg"
+ },
+ "hugo-poemes/0": {
+  "file": "hugo-poemes-0.jpg",
+  "caption": "Victor Hugo in exile on Jersey, photographed by his son",
+  "artist": "Charles Hugo",
+  "year": "c. 1853",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Hugo_-_Victor_Hugo_on_the_Rock_of_the_Exiles_-_Google_Art_Project.jpg"
+ },
+ "hugo-poemes/1": {
+  "file": "hugo-poemes-1.jpg",
+  "caption": "Victor Hugo in old age, photograph",
+  "artist": "Atelier Nadar",
+  "year": "c. 1883",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Atelier_Nadar_-_Victor_Hugo_(1802-1885),_Schriftsteller_(Zeno_Fotografie).jpg"
+ },
+ "rimbaud-poemes/0": {
+  "file": "rimbaud-poemes-0.jpg",
+  "caption": "Arthur Rimbaud at seventeen, photograph",
+  "artist": "Étienne Carjat",
+  "year": "c. 1872",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Carjat_Arthur_Rimbaud_1872.jpg"
+ },
+ "dubellay-ulysse/0": {
+  "file": "dubellay-ulysse-0.jpg",
+  "caption": "Joachim du Bellay",
+  "artist": "Léonard Gaultier",
+  "year": "1622",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Joachim_du_Bellay_-_Gaultier,_L%C3%A9onard_-_btv1b105812319.jpg"
+ },
+ "baudelaire-poemes/0": {
+  "file": "baudelaire-poemes-0.jpg",
+  "caption": "Charles Baudelaire, photograph",
+  "artist": "Étienne Carjat",
+  "year": "c. 1863",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Baudelaire_MET_DP109640.jpg"
+ },
+ "grimm-maerchen-3/0": {
+  "file": "grimm-maerchen-3-0.jpg",
+  "caption": "Aschenputtel and the doves",
+  "artist": "Alexander Zick",
+  "year": "19th century",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aschenputtel.jpg"
+ },
+ "grimm-maerchen-3/1": {
+  "file": "grimm-maerchen-3-1.jpg",
+  "caption": "Sneewittchen and the seven dwarfs",
+  "artist": "Franz Jüttner",
+  "year": "c. 1905–10",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Franz_J%C3%BCttner_Schneewittchen_5.jpg"
+ },
+ "grimm-maerchen-3/2": {
+  "file": "grimm-maerchen-3-2.jpg",
+  "caption": "Rumpelstilzchen and the miller's daughter",
+  "artist": "J. E. Rogers",
+  "year": "1870",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:J._E._Rogers,_Rumpelstiltzchen.jpg"
+ },
+ "grimm-maerchen-3/3": {
+  "file": "grimm-maerchen-3-3.jpg",
+  "caption": "The enchantress climbs up to Rapunzel",
+  "artist": "Arthur Rackham",
+  "year": "1909",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_Rapunzel.jpg"
+ },
+ "heine-gedichte/0": {
+  "file": "heine-gedichte-0.jpg",
+  "caption": "Heinrich Heine",
+  "artist": "Moritz Daniel Oppenheim",
+  "year": "1831",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Moritz_Daniel_Oppenheim_Portrait_Heinrich_Heine.jpeg"
+ },
+ "heine-gedichte/2": {
+  "file": "heine-gedichte-2.jpg",
+  "caption": "The Lore-Ley above the Rhine",
+  "artist": "Eduard von Steinle",
+  "year": "1864",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Eduard_Jakob_von_Steinle_-_The_Lorelei_-_WGA21781.jpg"
+ },
+ "heine-gedichte/3": {
+  "file": "heine-gedichte-3.jpg",
+  "caption": "Heine during his years in Paris",
+  "artist": "Tony Johannot, engraved by Jakob Felsing",
+  "year": "1837",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Heinrich_Heine_1837.jpg"
+ },
+ "goethe-balladen/0": {
+  "file": "goethe-balladen-0.jpg",
+  "caption": "The Erlkönig reaches for the child",
+  "artist": "Moritz von Schwind",
+  "year": "c. 1830",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Moritz_von_Schwind_-_Der_Erlk%C3%B6nig_-_615_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+ },
+ "goethe-balladen/1": {
+  "file": "goethe-balladen-1.jpg",
+  "caption": "The sorcerer's apprentice and the broom",
+  "artist": "Ferdinand Barth",
+  "year": "1882",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tovenaarsleerling_S_Barth.png"
+ },
+ "rilke-gedichte/0": {
+  "file": "rilke-gedichte-0.jpg",
+  "caption": "Rainer Maria Rilke, photograph",
+  "artist": "Unknown photographer",
+  "year": "1900",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rainer_Maria_Rilke_1900.jpg"
+ },
+ "rilke-gedichte/1": {
+  "file": "rilke-gedichte-1.jpg",
+  "caption": "Rilke in Moscow, painted from memory",
+  "artist": "Leonid Pasternak",
+  "year": "1928",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rilke_in_Moscow_by_L.Pasternak_(1928).jpg"
+ },
+ "kafka-parabeln/0": {
+  "file": "kafka-parabeln-0.jpg",
+  "caption": "Franz Kafka as a young doctor of law, photograph",
+  "artist": "Atelier Jacobi",
+  "year": "1906",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kafka1906.jpg"
+ },
+ "kafka-parabeln/1": {
+  "file": "kafka-parabeln-1.jpg",
+  "caption": "Franz Kafka, photograph",
+  "artist": "Unknown photographer",
+  "year": "1917",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Franz_Kafka_1917.jpg"
+ },
+ "hoffmann-struwwelpeter/0": {
+  "file": "hoffmann-struwwelpeter-0.jpg",
+  "caption": "Der böse Friederich, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_04.jpg"
+ },
+ "hoffmann-struwwelpeter/1": {
+  "file": "hoffmann-struwwelpeter-1.jpg",
+  "caption": "Paulinchen, Minz and Maunz, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_07.jpg"
+ },
+ "hoffmann-struwwelpeter/2": {
+  "file": "hoffmann-struwwelpeter-2.jpg",
+  "caption": "The hare takes aim at the hunter, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_14.jpg"
+ },
+ "hoffmann-struwwelpeter/3": {
+  "file": "hoffmann-struwwelpeter-3.jpg",
+  "caption": "Konrad and the tailor, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_17.jpg"
+ },
+ "hoffmann-struwwelpeter/4": {
+  "file": "hoffmann-struwwelpeter-4.jpg",
+  "caption": "Suppen-Kaspar, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_18.jpg"
+ },
+ "hoffmann-struwwelpeter/5": {
+  "file": "hoffmann-struwwelpeter-5.jpg",
+  "caption": "Zappel-Philipp pulls down the tablecloth, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_20.jpg"
+ },
+ "hoffmann-struwwelpeter/6": {
+  "file": "hoffmann-struwwelpeter-6.jpg",
+  "caption": "Hanns Guck-in-die-Luft, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_22.jpg"
+ },
+ "hoffmann-struwwelpeter/7": {
+  "file": "hoffmann-struwwelpeter-7.jpg",
+  "caption": "The flying Robert, from the author's own picture book",
+  "artist": "Heinrich Hoffmann",
+  "year": "1858",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:H_Hoffmann_Struwwel_25.jpg"
+ },
+ "busch-max-moritz/0": {
+  "file": "busch-max-moritz-0.jpg",
+  "caption": "Max und Moritz",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_001.png"
+ },
+ "busch-max-moritz/1": {
+  "file": "busch-max-moritz-1.jpg",
+  "caption": "Witwe Bolte's hens in the apple tree",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_010.png"
+ },
+ "busch-max-moritz/2": {
+  "file": "busch-max-moritz-2.jpg",
+  "caption": "Witwe Bolte blames the dog",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_024.png"
+ },
+ "busch-max-moritz/3": {
+  "file": "busch-max-moritz-3.jpg",
+  "caption": "Schneider Böck in the water",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_034.png"
+ },
+ "busch-max-moritz/4": {
+  "file": "busch-max-moritz-4.jpg",
+  "caption": "Lehrer Lämpel lights his pipe",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_045.png"
+ },
+ "busch-max-moritz/5": {
+  "file": "busch-max-moritz-5.jpg",
+  "caption": "Onkel Fritz and the beetles",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_060.png"
+ },
+ "busch-max-moritz/6": {
+  "file": "busch-max-moritz-6.jpg",
+  "caption": "Into the oven",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_076.png"
+ },
+ "busch-max-moritz/7": {
+  "file": "busch-max-moritz-7.jpg",
+  "caption": "Bauer Mecke finds the boys in the grain",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_084.png"
+ },
+ "busch-max-moritz/8": {
+  "file": "busch-max-moritz-8.jpg",
+  "caption": "What the ducks were given",
+  "artist": "Wilhelm Busch",
+  "year": "1865",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_092.png"
  }
 }

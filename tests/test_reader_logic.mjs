@@ -326,6 +326,13 @@ test("long sentences are spoken in pieces without losing words", () => {
   assert.deepEqual(L.pieces("Oui."), ["Oui."]);
 });
 
+test("an abbreviated title does not end the sentence", () => {
+  const w = (t, s = true) => ({ t, s });
+  const t = [w("La"), w("chèvre"), w("de"), w("M", false), w("."), w("Seguin", false), w("."), w("Fin", false), w(".", false)];
+  assert.equal(V.sentenceAround(t, 1), "La chèvre de M. Seguin.");
+  assert.equal(V.sentenceAround(t, 5), "La chèvre de M. Seguin.");
+});
+
 test("etymology trees become words, a line of ancestors and clean roots", () => {
   const o = readOrigin("Etymology tree\nAncient Greek σχολή (skholḗ)bor.\nLatin scholabor.\nOld Polish szkoła\nPolish szkoła\nInherited from Old Polish szkoła.", "Polish", "szkoła");
   assert.equal(o.prose, "Inherited from Old Polish szkoła.");

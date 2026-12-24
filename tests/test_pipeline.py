@@ -121,7 +121,8 @@ class PipelineTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_build_counts(self):
-        self.assertEqual(self.counts["entries"], 8)
+        by_hand = sum(1 for _, _, gloss, _ in lexicon.extra_words("fr") if gloss)
+        self.assertEqual(self.counts["entries"] - by_hand, 8)
         self.assertEqual(self.counts["variants"], 1)
 
     def test_tags_to_feats(self):
@@ -174,6 +175,11 @@ class PipelineTests(unittest.TestCase):
 
 
 class HelperTests(unittest.TestCase):
+    def test_a_poem_named_after_its_first_line_keeps_the_line(self):
+        text = "Mignonne\n\nMignonne\nQui ce matin\n\nOde\n\nLa nuit\n"
+        self.assertEqual([(t, b.split()) for t, b in split_chapters(text, "^(Mignonne|Ode)$", "x")],
+                         [("Mignonne", ["Mignonne", "Qui", "ce", "matin"]), ("Ode", ["La", "nuit"])])
+
     def test_split_chapters(self):
         text = "CHAPITRE I\nun deux\n\nCHAPITRE II\ntrois\n"
         ch = split_chapters(text, r"^CHAPITRE [IVX]+$", "Titre")

@@ -48,7 +48,12 @@ def split_chapters(text: str, pattern: Optional[str], default_title: str) -> Lis
     if not pattern:
         return [(default_title, text)]
     rx = re.compile(pattern, re.M)
-    matches = list(rx.finditer(text))
+    matches: List[re.Match] = []
+    for m in rx.finditer(text):
+        # A poem named after its first line: the repeat right below the heading is the line, not a heading.
+        if matches and m.group().strip() == matches[-1].group().strip() and not text[matches[-1].end():m.start()].strip():
+            continue
+        matches.append(m)
     if not matches:
         return [(default_title, text)]
     chapters: List[Tuple[str, str]] = []

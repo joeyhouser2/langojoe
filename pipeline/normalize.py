@@ -58,6 +58,9 @@ FR_VARIANTS: Dict[str, str] = {
     "présens": "présents", "parens": "parents", "nétoyer": "nettoyer",
     "touchoit": "touchait", "touchoient": "touchaient", "seroit": "serait",
     "disoit": "disait", "avint": "advint",
+    # Du Bellay, 1558
+    "helas": "hélas", "cheminee": "cheminée", "sejour": "séjour", "aage": "âge", "basty": "bâti", "ayeux": "aïeux", "loyre": "loire",
+    "cestui": "celui", "plaist": "plaît", "reverray-je": "reverrai-je",
 }
 
 # German before the 1901/1996 reforms (Goethe, Lessing, Kant, Grimm prints).
@@ -81,6 +84,10 @@ DE_VARIANTS: Dict[str, str] = {
     "todtenkleid": "totenkleid", "waaren": "waren", "rauhen": "rauen", "rauh": "rau",
     "fiengen": "fingen", "vergiengen": "vergingen", "gethan": "getan", "todtenbettchen": "totenbettchen",
     "secunden": "sekunden", "secunde": "sekunde", "nüßchen": "nüsschen", "munterm": "munterem",
+    "erschrack": "erschrak", "anfieng": "anfing", "vergieng": "verging", "hieng": "hing", "empfieng": "empfing",
+    "bethören": "betören", "angethan": "angetan", "übermüthig": "übermütig", "rothe": "rote", "rothen": "roten", "gemüs": "gemüse",
+    "athme": "atme", "gieb": "gib", "giebt": "gibt", "entzwey": "entzwei", "oeffnete": "öffnete", "düstern": "düsteren", "trocknes": "trockenes",
+    "arzenei": "arznei", "bittre": "bittere", "stühl": "stühle", "peitsch": "peitsche", "leut": "leute",
 }
 
 # Poetic elisions and contractions. Keys use a straight apostrophe; lookups fold
@@ -105,6 +112,9 @@ DE_POETIC: Dict[str, str] = {
     "erd'": "erde", "seel'": "seele", "stund'": "stunde", "ruh'": "ruhe",
     "müh'": "mühe", "wang'": "wange", "gnad'": "gnade", "treu'": "treue",
     "freud'": "freude", "knab'": "knabe", "d'rum": "darum", "drum": "darum", "'s": "es",
+    "gold'nes": "goldenes", "gold'nem": "goldenem", "heit'res": "heiteres", "verstorb'nen": "verstorbenen", "kist'": "kiste",
+    "bäckersleut'": "bäckersleute", "dacht'": "dachte", "kron'": "krone", "g'rad": "gerade", "thu'": "tue", "eh'": "ehe", "höh'": "höhe",
+    "brauch'": "brauche", "merkt'": "merkte", "lechzt'": "lechzte", "werd'": "werde", "sollt'": "sollte", "spiel'": "spiele", "d'raus": "daraus",
 }
 # Polish before the 1936 reform, and forms the spelling rules in polish.py cannot reach.
 PL_VARIANTS: Dict[str, str] = {

@@ -71,6 +71,20 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
+      "id": "goethe-balladen",
+      "title": "Zwei Balladen: Erlkönig, Der Zauberlehrling",
+      "author": "Johann Wolfgang von Goethe",
+      "lang": "de",
+      "year": 1782,
+      "era": "historical",
+      "form": "poem",
+      "level": "B2",
+      "file": "goethe-balladen.json",
+      "chapters": 2,
+      "words": 632,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "faust-1",
       "title": "Faust I",
       "author": "Johann Wolfgang von Goethe",
@@ -141,6 +155,20 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
+      "id": "heine-gedichte",
+      "title": "Vier Gedichte: Im wunderschönen Monat Mai, Ein Fichtenbaum steht einsam, Die Lore-Ley, Nachtgedanken",
+      "author": "Heinrich Heine",
+      "lang": "de",
+      "year": 1827,
+      "era": "historical",
+      "form": "poem",
+      "level": "B1",
+      "file": "heine-gedichte.json",
+      "chapters": 4,
+      "words": 418,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "hey-fabeln",
       "title": "Fabeln für Kinder (Auswahl)",
       "author": "Wilhelm Hey",
@@ -169,6 +197,34 @@
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
+      "id": "hoffmann-struwwelpeter",
+      "title": "Der Struwwelpeter (Auswahl)",
+      "author": "Heinrich Hoffmann",
+      "lang": "de",
+      "year": 1845,
+      "era": "historical",
+      "form": "poem",
+      "level": "A2",
+      "file": "hoffmann-struwwelpeter.json",
+      "chapters": 8,
+      "words": 1462,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "grimm-maerchen-3",
+      "title": "Vier Märchen: Aschenputtel, Sneewittchen, Rumpelstilzchen, Rapunzel",
+      "author": "Brüder Grimm",
+      "lang": "de",
+      "year": 1857,
+      "era": "historical",
+      "form": "prose",
+      "level": "A2",
+      "file": "grimm-maerchen-3.json",
+      "chapters": 4,
+      "words": 7563,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
       "id": "grimm-kurz-2",
       "title": "Vier kurze Märchen: Der alte Großvater und der Enkel, Der goldene Schlüssel, Das eigensinnige Kind, Das Hirtenbüblein",
       "author": "Brüder Grimm",
@@ -194,6 +250,48 @@
       "file": "grimm-kurz.json",
       "chapters": 2,
       "words": 520,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "busch-max-moritz",
+      "title": "Max und Moritz",
+      "author": "Wilhelm Busch",
+      "lang": "de",
+      "year": 1865,
+      "era": "historical",
+      "form": "poem",
+      "level": "B1",
+      "file": "busch-max-moritz.json",
+      "chapters": 9,
+      "words": 2088,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "rilke-gedichte",
+      "title": "Vier Gedichte: Herbsttag, Herbst, Der Panther, Das Karussell",
+      "author": "Rainer Maria Rilke",
+      "lang": "de",
+      "year": 1907,
+      "era": "historical",
+      "form": "poem",
+      "level": "B2",
+      "file": "rilke-gedichte.json",
+      "chapters": 4,
+      "words": 415,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "kafka-parabeln",
+      "title": "Vor dem Gesetz, Eine kaiserliche Botschaft",
+      "author": "Franz Kafka",
+      "lang": "de",
+      "year": 1915,
+      "era": "historical",
+      "form": "prose",
+      "level": "C1",
+      "file": "kafka-parabeln.json",
+      "chapters": 2,
+      "words": 906,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
@@ -235,7 +333,21 @@
       "level": "B1",
       "file": "ronsard-mignonne.json",
       "chapters": 1,
-      "words": 94,
+      "words": 100,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "dubellay-ulysse",
+      "title": "Heureux qui, comme Ulysse",
+      "author": "Joachim du Bellay",
+      "lang": "fr",
+      "year": 1558,
+      "era": "historical",
+      "form": "poem",
+      "level": "B2",
+      "file": "dubellay-ulysse.json",
+      "chapters": 1,
+      "words": 117,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
@@ -292,6 +404,34 @@
       "file": "perrault-cendrillon.json",
       "chapters": 1,
       "words": 2183,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "perrault-barbe-bleue",
+      "title": "La Barbe-Bleue",
+      "author": "Charles Perrault",
+      "lang": "fr",
+      "year": 1697,
+      "era": "modern",
+      "form": "prose",
+      "level": "B1",
+      "file": "perrault-barbe-bleue.json",
+      "chapters": 1,
+      "words": 1787,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "perrault-chat-botte",
+      "title": "Le Chat botté",
+      "author": "Charles Perrault",
+      "lang": "fr",
+      "year": 1697,
+      "era": "modern",
+      "form": "prose",
+      "level": "A2",
+      "file": "perrault-chat-botte.json",
+      "chapters": 1,
+      "words": 1576,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
@@ -363,6 +503,90 @@
       "chapters": 1,
       "words": 28,
       "annotation": "hand-annotated sample, senses:rules+hand"
+    },
+    {
+      "id": "hugo-poemes",
+      "title": "Deux poèmes: Demain, dès l’aube, Vieille chanson du jeune temps",
+      "author": "Victor Hugo",
+      "lang": "fr",
+      "year": 1856,
+      "era": "modern",
+      "form": "poem",
+      "level": "B1",
+      "file": "hugo-poemes.json",
+      "chapters": 2,
+      "words": 307,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "baudelaire-poemes",
+      "title": "Deux poèmes: L’Albatros, L’Invitation au voyage",
+      "author": "Charles Baudelaire",
+      "lang": "fr",
+      "year": 1857,
+      "era": "modern",
+      "form": "poem",
+      "level": "C1",
+      "file": "baudelaire-poemes.json",
+      "chapters": 2,
+      "words": 307,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "daudet-chevre",
+      "title": "La chèvre de monsieur Seguin",
+      "author": "Alphonse Daudet",
+      "lang": "fr",
+      "year": 1866,
+      "era": "modern",
+      "form": "prose",
+      "level": "B1",
+      "file": "daudet-chevre.json",
+      "chapters": 1,
+      "words": 2042,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "verlaine-poemes",
+      "title": "Trois poèmes: Chanson d’automne, Il pleure dans mon cœur, Le ciel est, par-dessus le toit",
+      "author": "Paul Verlaine",
+      "lang": "fr",
+      "year": 1866,
+      "era": "modern",
+      "form": "poem",
+      "level": "B1",
+      "file": "verlaine-poemes.json",
+      "chapters": 3,
+      "words": 208,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "rimbaud-poemes",
+      "title": "Deux poèmes: Le Dormeur du val, Ma Bohême",
+      "author": "Arthur Rimbaud",
+      "lang": "fr",
+      "year": 1870,
+      "era": "modern",
+      "form": "poem",
+      "level": "B2",
+      "file": "rimbaud-poemes.json",
+      "chapters": 2,
+      "words": 239,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
+    },
+    {
+      "id": "maupassant-parure",
+      "title": "La Parure",
+      "author": "Guy de Maupassant",
+      "lang": "fr",
+      "year": 1884,
+      "era": "modern",
+      "form": "prose",
+      "level": "B2",
+      "file": "maupassant-parure.json",
+      "chapters": 1,
+      "words": 2786,
+      "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
       "id": "esope-fables",
@@ -515,7 +739,7 @@
       "level": "B1",
       "file": "fredro-bajki.json",
       "chapters": 5,
-      "words": 549,
+      "words": 553,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {
@@ -585,7 +809,7 @@
       "level": "A1",
       "file": "konopnicka-wiersze.json",
       "chapters": 10,
-      "words": 728,
+      "words": 731,
       "annotation": "lemmarepair+wiktionary, unreviewed, senses:rules"
     },
     {

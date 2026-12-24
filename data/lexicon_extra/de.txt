@@ -1,0 +1,225 @@
+# Words the Wiktionary extract lacks, written by hand for the texts in this library.
+# lemma | part of speech | meaning | other printed forms   (same format as pl.txt)
+# No meaning: only adds forms to a word the dictionary has.
+Müllerstochter|noun|miller's daughter|
+Haselbäumchen|noun|little hazel tree|
+Haselbaum|noun|hazel tree|
+Haselreis|noun|hazel twig|
+Haselbusch|noun|hazel bush|
+Schnürriemen|noun|lace, bodice lace|
+Hintertüre|noun|back door|Hinterthüre
+Küchenfenster|noun|kitchen window|
+Küchenmagd|noun|kitchen maid|
+Öllämpchen|noun|little oil lamp|
+Holzschuh|noun|wooden shoe, clog|
+Brautleute|noun|bride and groom, bridal couple|
+Hirschfänger|noun|hunting knife|
+Gäblein|noun|little fork|
+Gemüschen|noun|little portion of vegetables|
+Dälle|noun|dent, hollow|
+Abendzeit|noun|evening, evening time|
+Krämerfrau|noun|pedlar woman|
+Bauersfrau|noun|farmer's wife|
+Bauersmann|noun|farmer, peasant|
+Zwergenhaus|noun|dwarfs' house|
+Apfelgrütz|noun|piece of apple core|
+Kohlenfeuer|noun|coal fire|
+Rippenbiest|name|Rippenbiest ("Ribs-beast"), an odd name the queen guesses|
+Hammelswade|name|Hammelswade ("Mutton-calf"), an odd name the queen guesses|
+Schnürbein|name|Schnürbein ("Lace-leg"), an odd name the queen guesses|
+Waldecke|noun|corner of the forest|
+Haarflechte|noun|braid, plait of hair|Haarflechten
+Schneeweißchen|name|Snow-white|
+Sneewittchen|name|Snow White|Sneewittchens
+Gothel|name|Gothel, the enchantress's name (dialect for "godmother")|
+Schuck|noun|shoe (rhyming form of Schuh)|
+ruckediguh|intj|roo-coo! (the doves' cooing)|
+verbuttet|adj|stunted, puny|verbuttetes
+ausgestickt|adj|embroidered|ausgestickte
+ersinnlich|adj|imaginable, conceivable|ersinnliche
+mutterseelig|adj|utterly (mutterseelig allein: all alone)|
+überlaut|adj|very loud, out loud|
+goldgierig|adj|greedy for gold|goldgieriger
+rotglühend||| rothglühenden rotglühenden
+unkenntlich|adj|unrecognisable|
+drittenmal|noun|third time (zum drittenmal: for the third time)|
+zweitenmal|noun|second time (zum zweitenmal: for the second time)|zweytenmale
+lüstern|verb|to have a craving for (es lüstert mich)|lusterte lustern
+fortschlafen|verb|to go on sleeping|
+hineintreten|verb|to step in|hineintrat
+hineinfahren|verb|to go in, to sink in|hineinfuhr
+herabspringen|verb|to jump down|herabgesprungen
+hinabspringen|verb|to jump down|hinabsprang
+herabziehen|verb|to pull down|herabgezogen
+herabklettern|verb|to climb down|herabgeklettert
+heraufsteigen|verb|to climb up|heraufgestiegen
+heraufziehen|verb|to pull up|heraufzuziehen
+heraufheben|verb|to lift up|heraufgehoben
+herausquellen|verb|to well out, to pour out|herausquoll
+herabreißen|verb|to tear down, to pull down|herabgerissen
+herbeilaufen|verb|to come running|herbeigelaufen
+auskratzen|verb|to scratch out|
+verspinnen|verb|to spin up, to use up by spinning|versponnen
+dünken|||däuchte
+ritsch|intj|rip! snip!|
+Has|noun|hare (short for Hase)|
+Nas|noun|nose (short for Nase)|
+Brill|noun|spectacles (short for Brille)|
+Stub|noun|room (short for Stube)|
+Scher|noun|scissors (short for Schere)|
+Flasch|noun|bottle (short for Flasche)|
+Flinte||| Flint
+Kaffeetaß|noun|coffee cup (short for Kaffeetasse)|
+Jägersmann|noun|huntsman|
+Blätterhaus|noun|house of leaves|
+Daumen-Lutscher-Bub|noun|thumb-sucking boy|
+Suppenschüssel|noun|soup tureen|
+kugelrund|adj|round as a ball|
+trappeln|verb|to patter with the feet, to stamp|trappelt
+kerzengrad|adj|bolt upright, straight as a candle|
+streckens|verb|they stretch (strecken + das)|
+niederbrausen|verb|to come roaring down|niederbraust
+durchsausen|verb|to roar through|durchsaust
+niederbeugen|verb|to bend down|niederbeugt
+Guck-in-die-Luft|name|Look-in-the-air (Hanns's nickname)|
+Hännslein|name|little Hanns|
+Hännschen|name|little Hanns|
+Paulinchen|name|little Pauline|
+Minz|name|Minz, a cat|
+Maunz|name|Maunz, a cat|
+bauz|intj|crash! bang!|Bauz
+perdauz|intj|crash! (someone falling)|
+wei|intj|(o wei!) oh dear!|
+hei|intj|hey! oh!|Hei
+Übeltätigkeit|noun|wrongdoing|
+Übeltäterei|noun|wrongdoing, villainy|
+abmalen|verb|to paint, to portray|abgemalt Abgemalt
+Kikikerikih|intj|cock-a-doodle-doo!|
+tak|intj|cluck!|Tak
+herje|intj|oh dear!|
+herjemineh|intj|oh dear, oh dear!|
+herrjeh|intj|good gracious!|
+tiefbetrübt|adj|deeply saddened|Tiefbetrübt
+sorgenschwer|adj|weighed down with cares|
+Trauerblick|noun|mournful look|
+abgerupft|adj|plucked|Abgerupft
+angewurzelt|adj|rooted to the spot|Angewurzelt
+Sauerkohl|noun|sauerkraut|Sauerkohle
+Hühnerschmaus|noun|chicken feast|
+Schnupdiwup|intj|whoosh! up it goes!|
+rawau|intj|woof!|Rawau
+Numro|noun|number (old form of Nummer)|
+Alltagsrock|noun|everyday coat|Alltagsröcke
+Sonntagsrock|noun|Sunday coat|Sonntagsröcke
+Kleidungssachen|noun|clothes, garments|
+anstücken|verb|to sew a piece on|anzustücken
+Gebraus|noun|roaring, rushing|Gebrause
+ritzeratze|intj|zip, zap! (sound of sawing)|Ritzeratze
+rickeracke|intj|clickety-clack! (sound of the mill)|Rickeracke
+meck|intj|maa! (a goat's bleat, mocking the tailor)|Meck
+Ziegen-Böck|name|Billy-goat Böck (a taunt)|
+kracks|intj|crack!|Kracks
+Gänsepaar|noun|pair of geese|
+Todeshast|noun|mortal haste|
+Magendrücken|noun|stomach ache|
+A-B-C|noun|ABC, alphabet|
+Rechnungssachen|noun|arithmetic, sums|
+Meerschaumpfeife|noun|meerschaum pipe|
+Flintenpulverflasche|noun|flask of gunpowder|
+Pfeifenkopf|noun|bowl of a pipe|
+Notenheft|noun|music book|Notenheften
+Amtsgeschäft|noun|official duty|Amtsgeschäften
+heimatlich|adj|of home, native|heimatlichen
+Kaffeetopf|noun|coffee pot|
+Tabaksdose|noun|tobacco box|
+Sorgensitz|noun|easy chair (jokingly: seat of cares)|
+Pulverblitz|noun|flash of gunpowder|
+Amtestätigkeit|noun|official duty|Amtestätigkeiten
+Fidibus|noun|spill, twist of paper for lighting a pipe|
+allsogleich|adv|at once, straight away|
+Düte|noun|paper bag (now Tüte)|
+Zippelmütze|noun|pointed nightcap|
+kritze|intj|scritch! (kritze, kratze: scritch, scratch)|
+Ungetier|noun|nasty creature, monster|
+guckste|verb|you see! (guckst du)|Guckste
+Käferkrabbelei|noun|crawling about of beetles|
+Osterzeit|noun|Easter time|
+Bäckersleute|noun|baker and his family, bakers|
+Zuckersachen|noun|sweets, sugary things|
+Jammerbild|noun|picture of misery|
+Zuckerlecker|noun|sugar thief, sweet tooth|
+ruff|intj|whoosh! in it goes!|Ruff
+Ofenloch|noun|oven opening|
+perdü|adj|lost, gone (from French perdu)|
+Knasper|intj|crunch! (knusper, knasper: munch, crunch)|knasper
+Maltersack|noun|sack holding a malter of grain|Maltersäcke
+Zapperment|intj|good heavens!|
+rabs|intj|grab! snatch!|Rabs
+Lumpenpack|noun|pack of rascals|
+Geknacke|noun|cracking, crunching|
+wat|pron|what (Low German: was)|Wat
+geiht|verb|goes, concerns (Low German: geht)|
+Bolte|name|Bolte (surname)|
+Böck|name|Böck (surname)|
+Lämpel|name|Lämpel (surname)|
+Mecke|name|Mecke (surname)|
+schläfern|verb|to make sleepy (ihn schläfert: he is sleepy)|schläfert
+Felsenwand|noun|rock face|
+Felsenriff|noun|rocky reef|Felsenriffe
+Lore-Ley|name|the Lorelei, siren of the rock above the Rhine|
+Mutterherz|noun|mother's heart|
+verflossen|adj|past, gone by|
+ächzend|adj|groaning|ächzende
+Geistesstärke|noun|strength of mind|
+Lumpenhülle|noun|covering of rags|Lumpenhüllen
+Wassertopf|noun|water pot|
+Blitzesschnelle|noun|lightning speed|
+vollgemessen|adj|full, in full measure|Vollgemessen
+Ausgeburt|noun|spawn, monstrous product|
+Wasserstrom|noun|stream of water|Wasserströme
+verneinend|adj|denying, refusing|verneinender
+allerkleinste|adj|very smallest|allerkleinsten
+allerschönste|adj|most beautiful of all|
+aufschnallen|verb|to strap on; to unbuckle|aufgeschnallt
+Pferdesprung|noun|horse's leap|Pferdesprunge
+vorbeisenden|verb|to send past|vorbeigesendet
+herwenden|verb|to turn this way|hergewendet
+begonnen|adj|begun|begonnenes
+manchesmal|adv|sometimes, now and then|
+Spitznase|noun|pointed nose|
+tartarisch|adj|Tartar|tartarischen
+Pelzkragen|noun|fur collar|
+unverlöschlich|adj|inextinguishable|
+hinunterneigen|verb|to bend down|
+Größenunterschied|noun|difference in height|
+vergehend|adj|fading, dying|vergehendes
+wiedersagen|verb|to repeat, to say back|
+Kopfnicken|noun|nod of the head|
+Gesagte|noun|what was said|Gesagten
+Zuschauerschaft|noun|body of spectators, audience|
+hindernd|adj|obstructing|hindernden
+schwingend|adj|sweeping, swinging|schwingenden
+Freitreppe|noun|open staircase, flight of steps|Freitreppen
+Wohnstätte|noun|dwelling|Wohnstätten
+umschließend|adj|enclosing, surrounding|umschließende
+Residenzstadt|noun|royal capital|
+hochgeschüttet|adj|heaped high|
+herzu|adv|up to, near, this way|
+Federvieh|noun|poultry|
+giengs|verb|it went (ging + es)|
+wars|verb|it was, was it (war + es)|
+hochachten|verb|to esteem highly|
+Diener||| Dienern
+di|intj|(rucke di guck) roo-coo, the doves' cooing|
+abgeschnitten|adj|cut off|abgeschnittenen
+klapp|intj|clap! snap!|
+Alte|noun|old woman|
+Hoffen|noun|hoping, hope|
+Sehnen|noun|longing, yearning|
+rums|intj|bang! boom!|
+bedacht|adj|(auf etwas bedacht) mindful of, intent on|
+bau|intj|ow! (Uncle Fritz’s cry)|
+ratsch|intj|whoosh! rip!|
+knacks|intj|crack! snap!|
+knusper|intj|crunch! munch!|
+knasper|intj|crunch! munch!|

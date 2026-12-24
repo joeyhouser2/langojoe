@@ -168,5 +168,69 @@
  "kochanowski-wiersze": {
   "source": "Wolne Lektury: Fraszki and Treny",
   "url": "https://wolnelektury.pl/katalog/autor/jan-kochanowski/"
+ },
+ "perrault-chat-botte": {
+  "source": "Wikisource, Contes de Perrault (éd. 1902)",
+  "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/Le_maître_Chat_ou_le_Chat_botté"
+ },
+ "perrault-barbe-bleue": {
+  "source": "Wikisource, Contes de Perrault (éd. 1902)",
+  "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(éd._1902)/La_Barbe-Bleue"
+ },
+ "daudet-chevre": {
+  "source": "Wikisource, Lettres de mon moulin",
+  "url": "https://fr.wikisource.org/wiki/Lettres_de_mon_moulin/La_chèvre_de_monsieur_Seguin"
+ },
+ "maupassant-parure": {
+  "source": "Wikisource, Contes du jour et de la nuit (1885)",
+  "url": "https://fr.wikisource.org/wiki/Contes_du_jour_et_de_la_nuit_(éd._Flammarion,_1885)/La_Parure"
+ },
+ "hugo-poemes": {
+  "source": "Wikisource, Les Contemplations",
+  "url": "https://fr.wikisource.org/wiki/Les_Contemplations"
+ },
+ "verlaine-poemes": {
+  "source": "Wikisource (Poèmes saturniens, Romances sans paroles, Sagesse)",
+  "url": "https://fr.wikisource.org/wiki/Poèmes_saturniens_(1866)/Chanson_d’automne"
+ },
+ "rimbaud-poemes": {
+  "source": "Wikisource, Poésies (éd. Vanier, 1895)",
+  "url": "https://fr.wikisource.org/wiki/Poésies_(Rimbaud)/éd._Vanier,_1895/Le_Dormeur_du_val"
+ },
+ "baudelaire-poemes": {
+  "source": "Wikisource, Les Fleurs du mal (1861)",
+  "url": "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)/L’Albatros"
+ },
+ "dubellay-ulysse": {
+  "source": "Wikisource, Les Regrets",
+  "url": "https://fr.wikisource.org/wiki/Les_Regrets_(du_Bellay)"
+ },
+ "hoffmann-struwwelpeter": {
+  "source": "Project Gutenberg eBook #24571",
+  "url": "https://www.gutenberg.org/ebooks/24571"
+ },
+ "busch-max-moritz": {
+  "source": "Project Gutenberg eBook #17161",
+  "url": "https://www.gutenberg.org/ebooks/17161"
+ },
+ "grimm-maerchen-3": {
+  "source": "Wikisource, Kinder- und Hausmärchen (1857)",
+  "url": "https://de.wikisource.org/wiki/Aschenputtel_(1857)"
+ },
+ "heine-gedichte": {
+  "source": "Wikisource, Buch der Lieder (1827) and Neue Gedichte",
+  "url": "https://de.wikisource.org/wiki/Ich_weiß_nicht,_was_soll_es_bedeuten"
+ },
+ "goethe-balladen": {
+  "source": "Wikisource (Erlkönig, Der Zauberlehrling)",
+  "url": "https://de.wikisource.org/wiki/Erlkönig"
+ },
+ "rilke-gedichte": {
+  "source": "Wikisource (Das Buch der Bilder, Neue Gedichte)",
+  "url": "https://de.wikisource.org/wiki/Der_Panther"
+ },
+ "kafka-parabeln": {
+  "source": "Wikisource (Vor dem Gesetz, Eine kaiserliche Botschaft)",
+  "url": "https://de.wikisource.org/wiki/Vor_dem_Gesetz"
  }
 }

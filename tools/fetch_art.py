@@ -115,6 +115,48 @@ SPEC = [
     ("mickiewicz-sonety", 3, "Carlo Bossoli Khanpalast von Bachcisaraj 1857.jpg", "Carlo Bossoli", "1857", "The khan's palace at Bakhchysarai"),
     ("pan-tadeusz-1", 0, "Leonard Ludwik Straszyński - Zosia in th e Morning - MNK II-a-1243 - National Museum in Kraków.jpg", "Leonard Straszyński", "1863", "Zosia in the morning"),
     ("kochanowski-wiersze", 4, "Jan Matejko - Jan Kochanowski nad zwłokami Urszulki (1862).png", "Jan Matejko", "1862", "Kochanowski mourns his daughter Urszula"),
+    # French and German classics added in December 2026
+    ("perrault-chat-botte", 0, "Lechatbotte1.jpg", "Gustave Doré", "1867", "Le Chat botté calls for help for his master, from Doré's illustrations of Perrault"),
+    ("perrault-barbe-bleue", 0, "Barbebleue1.jpg", "Gustave Doré (later coloured)", "1862", "La Barbe-Bleue hands over the keys"),
+    ("daudet-chevre", 0, "La Chèvre de monsieur Seguin de Daudet.jpg", "Flammarion edition", "1904", "The opening page in an illustrated edition of Lettres de mon moulin"),
+    ("maupassant-parure", 0, "La Parure - Gil Blas.jpg", "Théophile Steinlen", "1893", "La Parure on the cover of Gil Blas illustré"),
+    ("verlaine-poemes", 0, "Dornac Paul Verlaine 1892.jpg", "Dornac", "1892", "Paul Verlaine in a Paris café, photograph"),
+    ("verlaine-poemes", 1, "Paul Verlaine by Cazals (Il pleure dans mon coeur).jpg", "Frédéric-Auguste Cazals", "1896", "Verlaine in the rain, with the poem's first lines"),
+    ("hugo-poemes", 0, "Charles Hugo - Victor Hugo on the Rock of the Exiles - Google Art Project.jpg", "Charles Hugo", "c. 1853", "Victor Hugo in exile on Jersey, photographed by his son"),
+    ("hugo-poemes", 1, "Atelier Nadar - Victor Hugo (1802-1885), Schriftsteller (Zeno Fotografie).jpg", "Atelier Nadar", "c. 1883", "Victor Hugo in old age, photograph"),
+    ("rimbaud-poemes", 0, "Carjat Arthur Rimbaud 1872.jpg", "Étienne Carjat", "c. 1872", "Arthur Rimbaud at seventeen, photograph"),
+    ("dubellay-ulysse", 0, "Joachim du Bellay - Gaultier, Léonard - btv1b105812319.jpg", "Léonard Gaultier", "1622", "Joachim du Bellay"),
+    ("baudelaire-poemes", 0, "Charles Baudelaire MET DP109640.jpg", "Étienne Carjat", "c. 1863", "Charles Baudelaire, photograph"),
+    ("grimm-maerchen-3", 0, "Aschenputtel.jpg", "Alexander Zick", "19th century", "Aschenputtel and the doves"),
+    ("grimm-maerchen-3", 1, "Franz Jüttner Schneewittchen 5.jpg", "Franz Jüttner", "c. 1905–10", "Sneewittchen and the seven dwarfs"),
+    ("grimm-maerchen-3", 2, "J. E. Rogers, Rumpelstiltzchen.jpg", "J. E. Rogers", "1870", "Rumpelstilzchen and the miller's daughter"),
+    ("grimm-maerchen-3", 3, "Arthur Rackham Rapunzel.jpg", "Arthur Rackham", "1909", "The enchantress climbs up to Rapunzel"),
+    ("heine-gedichte", 0, "Moritz Daniel Oppenheim Portrait Heinrich Heine.jpeg", "Moritz Daniel Oppenheim", "1831", "Heinrich Heine"),
+    ("heine-gedichte", 2, "Eduard Jakob von Steinle - The Lorelei - WGA21781.jpg", "Eduard von Steinle", "1864", "The Lore-Ley above the Rhine"),
+    ("heine-gedichte", 3, "Heinrich Heine 1837.jpg", "Tony Johannot, engraved by Jakob Felsing", "1837", "Heine during his years in Paris"),
+    ("goethe-balladen", 0, "Moritz von Schwind - Der Erlkönig - 615 - Österreichische Galerie Belvedere.jpg", "Moritz von Schwind", "c. 1830", "The Erlkönig reaches for the child"),
+    ("goethe-balladen", 1, "Tovenaarsleerling S Barth.png", "Ferdinand Barth", "1882", "The sorcerer's apprentice and the broom"),
+    ("rilke-gedichte", 0, "Rainer Maria Rilke 1900.jpg", "Unknown photographer", "1900", "Rainer Maria Rilke, photograph"),
+    ("rilke-gedichte", 1, "Rilke in Moscow by L.Pasternak (1928).jpg", "Leonid Pasternak", "1928", "Rilke in Moscow, painted from memory"),
+    ("kafka-parabeln", 0, "Kafka1906.jpg", "Atelier Jacobi", "1906", "Franz Kafka as a young doctor of law, photograph"),
+    ("kafka-parabeln", 1, "Franz Kafka 1917.jpg", "Unknown photographer", "1917", "Franz Kafka, photograph"),
+    ("hoffmann-struwwelpeter", 0, "H Hoffmann Struwwel 04.jpg", "Heinrich Hoffmann", "1858", "Der böse Friederich, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 1, "H Hoffmann Struwwel 07.jpg", "Heinrich Hoffmann", "1858", "Paulinchen, Minz and Maunz, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 2, "H Hoffmann Struwwel 14.jpg", "Heinrich Hoffmann", "1858", "The hare takes aim at the hunter, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 3, "H Hoffmann Struwwel 17.jpg", "Heinrich Hoffmann", "1858", "Konrad and the tailor, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 4, "H Hoffmann Struwwel 18.jpg", "Heinrich Hoffmann", "1858", "Suppen-Kaspar, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 5, "H Hoffmann Struwwel 20.jpg", "Heinrich Hoffmann", "1858", "Zappel-Philipp pulls down the tablecloth, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 6, "H Hoffmann Struwwel 22.jpg", "Heinrich Hoffmann", "1858", "Hanns Guck-in-die-Luft, from the author's own picture book"),
+    ("hoffmann-struwwelpeter", 7, "H Hoffmann Struwwel 25.jpg", "Heinrich Hoffmann", "1858", "The flying Robert, from the author's own picture book"),
+    ("busch-max-moritz", 0, "Max und Moritz (Busch) 001.png", "Wilhelm Busch", "1865", "Max und Moritz"),
+    ("busch-max-moritz", 1, "Max und Moritz (Busch) 010.png", "Wilhelm Busch", "1865", "Witwe Bolte's hens in the apple tree"),
+    ("busch-max-moritz", 2, "Max und Moritz (Busch) 024.png", "Wilhelm Busch", "1865", "Witwe Bolte blames the dog"),
+    ("busch-max-moritz", 3, "Max und Moritz (Busch) 034.png", "Wilhelm Busch", "1865", "Schneider Böck in the water"),
+    ("busch-max-moritz", 4, "Max und Moritz (Busch) 045.png", "Wilhelm Busch", "1865", "Lehrer Lämpel lights his pipe"),
+    ("busch-max-moritz", 5, "Max und Moritz (Busch) 060.png", "Wilhelm Busch", "1865", "Onkel Fritz and the beetles"),
+    ("busch-max-moritz", 6, "Max und Moritz (Busch) 076.png", "Wilhelm Busch", "1865", "Into the oven"),
+    ("busch-max-moritz", 7, "Max und Moritz (Busch) 084.png", "Wilhelm Busch", "1865", "Bauer Mecke finds the boys in the grain"),
+    ("busch-max-moritz", 8, "Max und Moritz (Busch) 092.png", "Wilhelm Busch", "1865", "What the ducks were given"),
 ]
 
 
@@ -181,7 +223,7 @@ def main() -> int:
             except (RuntimeError, urllib.error.URLError) as e:
                 problems.append(f"download failed, run again: {title} ({e})")
                 continue
-            time.sleep(5)
+            time.sleep(12)
         art[f"{text_id}/{ci}"] = {
             "file": name, "caption": caption, "artist": artist, "year": year,
             "licence": lic, "source": ii["descriptionurl"]}

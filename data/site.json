@@ -32,6 +32,14 @@
     "sienkiewicz-janko": ["story", "stories"],
     "prus-katarynka": ["story", "stories"],
     "mickiewicz-sonety": ["sonnet", "sonnets"],
-    "pan-tadeusz-1": ["book", "books"]
+    "pan-tadeusz-1": ["book", "books"],
+    "perrault-chat-botte": ["tale", "tales"],
+    "perrault-barbe-bleue": ["tale", "tales"],
+    "daudet-chevre": ["story", "stories"],
+    "maupassant-parure": ["story", "stories"],
+    "grimm-maerchen-3": ["tale", "tales"],
+    "hoffmann-struwwelpeter": ["story", "stories"],
+    "goethe-balladen": ["ballad", "ballads"],
+    "kafka-parabeln": ["parable", "parables"]
   }
 }
